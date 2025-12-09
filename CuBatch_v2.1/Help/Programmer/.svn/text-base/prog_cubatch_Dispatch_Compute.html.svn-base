@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\Dispatch_Compute.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Dispatch_Compute</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\private\Dispatch_Compute.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">batch</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+ Dispatch_Compute;<br>
+<br>
+<u>Description</u>:<br>
+According to the tag of the calling menu it calls the appropriate function 
+handling the GUI for the specific model associated to that menu. The latter 
+function need not be in the CuBatch directory, but it must indeed be in the 
+current path. As an option it is of course possible to have this batch-file call 
+a function which simply computes the desired model without opening a GUI.</font><font face="Verdana">
+</font>
+<font face="Verdana" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+None<br></font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+None<br></font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_CuBatch.html">CuBatch</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_ctag.html">ctag</a>, <span lang="it">acp, acpvi, 
+<a href="prog_defaultplot.html">defaultplot</a>, <a href="prog_nPLS1Model.html">npls1model</a>, 
+<a href="prog_opaseb.html">opaseb</a>, <a href="prog_opa3d1.html">opa3d1</a>, 
+<a href="prog_PARAFACModel.html">parafacmodel</a>, <a href="prog_PARAFAC2b.html">parafac2b</a>, tucker, tuckervi</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 11-Oct-2002 20:41:02<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

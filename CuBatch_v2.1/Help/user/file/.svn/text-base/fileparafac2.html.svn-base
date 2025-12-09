@@ -1,0 +1,104 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<HEAD>
+<TITLE>The Cubatch help : Frames definition for Menu-browsing</TITLE>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="generator" CONTENT="Programmer's File Editor">
+<META NAME="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+<META NAME="Description" CONTENT="Cubatch Help">
+<META NAME="Keywords" CONTENT="Cubatch Help"
+<META NAME="Author" CONTENT="Sébastien Gourvénec">
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+<body text="#000000" bgcolor="#ffcc33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<b><font face="Verdana,Helvetica,Arial" size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF PARAFAC2 METHOD</font></b> 
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial"><b>Historic:</b>
+<br>
+<br>
+R.A Harshman proposed the PARAFAC2 model in 1972, but it was not until 1993 that an algorithm for fitting the model was published by H.A.L. Kiers.
+This algorithm is quite complicated due to the special characteristics of the model, and later Kiers et al. (1998) proosed another simpler algorithm that is the one used in CuBatch and described below.<br>
+<br>
+<b>Aim:</b>
+<br>
+<br>
+The aim of PARAFAC2 is to model n-way data.
+In some cases a data set (ideally trilinear) does not conform to the PARAFAC model. 
+The reason can be sampling problems or physical artifacts. Another problem occurs when the slabs of the array are not of the
+same row (or column) dimension. An example could be that in a longitudinal analysis certain subjects did not go along all the way (some persons
+died before the analysis ended, some batches were stopped due to breakdown etc.). 
+Both these problems can be, in certain cases, be solved with the use of the PARAFAC2 model.
+<br>
+<br>
+<b>Criterion:</b>
+<br>
+<br>
+The PARAFAC2 loss function is: min Sum (Xk - A Dk (Pk B)t)2
+<br>
+<br>
+<b>Algorithm:</b>
+<br><bR>
+The PARAFAC2 model can be considered as an advanced variant of the 
+normal PARAFAC1 model. 
+<bR>It handles slab-wise deviations between components
+in one mode as long as the cross-product of the components stays 
+reasonably fixed. This can be utilized for modeling chromatographic 
+data with retention time shifts, modeling certain batch data of 
+varying length etc.
+<br>
+<br><u>The PARAFAC2 model</u> is given
+<br>  
+<bR>Xk = A*Dk*(Pk*H)' + Ek, k = 1, .., K
+<br> Xk is a slab of data (I x J) in which J may actually vary with K.
+<br> K is the number of slabs.
+<br> A (I x F) are the scores or first-mode loadings.
+<br> Dk is a diagonal matrix that holds the k'th row of C in its diagonal.
+<br> C   (K x F) is the third mode loadings
+<br> H is an F x F matrix
+<br> Pk is a J x F orthogonal matrix (J may actually vary from k to k. 
+<br>
+<br>
+<br><u>The PARAFAC2 Alternating Least Squares (ALS) algorithm</u> is the following
+<br><br>1- Initialiaze A, B and C
+<br><br>2- For every k, k=1...K
+<br> Qk=Xkt A Dk Bt
+<br> Pk=Qk(QktQk)-.5
+<br><br>3- For every k, k=1...K
+<br> Yk=XkPk
+<br><br>4- Determine A, B and C from one iteration of a PARAFAC-ALS on Y_
+<br><br>5- Go to step 1 until relative change in fit is small
+<br>
+<br>
+<b>Code:</b>
+<br>
+<br>
+Matlab code is from the N-Way toolbox or Andersson and Bro - Danmark
+<br>
+<br>
+<p><b>Applications: </b>
+<br>
+<br>
+Batch process data, Chromatographic data ...
+<br>
+<br>
+<b>Dataset reference:</b> 
+<br>
+<br>
+VUBdatatest.mat
+<br>
+<br>
+<b>References:</b> 
+<br>
+<br>[1] - Kiers H.A.L., Ten Berge J.M.F., Bro R., "Parafac2 - Part 1: A direct fitting algorithm for the Parafac2 model", J. of Chemometrics, Vol 13, Issue 3-4, 1999, 275-294
+<br><br>[2] - Bro R., Andersson C.A., Kiers H.A.L., "Parafac2 - Part 2: Modeling chromatographic data with retention time shifts", J. of Chemometrics, Vol 13, Issue 3-4,1999, 295-309
+<br><br>[3] - J. Riu and R. Bro. Jack-knife for estimation of standard errors and outlier detection in PARAFAC models. Chemom.Intell.Lab.Syst., 2002, in press
+Faber, K., Bro, R., and Hopke, P.K. Recent developments in CANDECOMP/PARAFAC algorithm. A critial review.  2002. Submitted
+<br> 
+<br>
+<br>
+<p><a href="../file/fileparafac.html"><img src="../../pics/Rewind24.gif" alt="Go to PARAFAC description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

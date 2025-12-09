@@ -1,0 +1,447 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="it">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>New Page 0</title>
+</head>
+
+<body>
+
+<p><font face="Verdana"><u><b><font size="5">Label object</font></b></u><br>
+<br>
+<u>File</u>: label.m<br>
+<u>Location</u>: ..\cubatch\label.m</font></p>
+<p><font face="Verdana"><font color="#0000FF">function</font> <i>Labels</i> = 
+label(<i>Lab</i>,<i>DefLab</i>,<i>Scalars</i>,<i>AxisLabels</i>,<i>Name</i>,<i>MeasUn</i>)<br>
+&nbsp;</font></p>
+<p><u>Inputs:</u><br>
+<font face="Verdana"><i>Lab</i>: can be char array or cell vector of chars or 
+vector of doubles. In the latter case <br>
+the labels are in the form [DefLab number]. If scalars is defined this field is 
+not necessary<br>
+<i>DefLab</i>: default: 'Var.'<br>
+<i>Scalars</i>: scalars to plot against. If Lab is empty the labels are in the 
+form [scalar MeasUn]<br>
+<i>MeasUn</i>: default: <font color="#800000">''</font><br>
+<i>AxisLabels</i>: char array or cell vector of arrays<br>
+<i>Name</i>: name of the label object<br>
+<br>
+<u>Outputs</u>:<br>
+<i>Labels</i>: label object</font></p>
+<p><font face="Verdana"><u>Description</u>:<br>
+A label object can refer to any dimension in a multidimensional array. <br>
+Assuming that one has a data set of dimensions 20 x 4 x 10, where the first 
+dimension represents the samples, <br>
+the second the concentration of 4 different compounds and the third the 
+measurement times (from 1 to 28 seconds <br>
+every third second).<br>
+One can than create three label objects respectively having length 20, 4 and 10.</font></p>
+<blockquote>
+  <p><font face="Verdana">»Lab1 = label(1:20,<font color="#800000">'Sam'</font>,[],<font color="#800000">'Samples'</font>,<font color="#800000">'Samples'</font>);<br>
+  »Lab2 = label({<font color="#800000">'Tryptophan'</font>,<font color="#800000">'DOPA'</font>,<font color="#800000">'Tyrosine'</font>,<font color="#800000">'Phenilalanine'</font>},<font color="#800000">'Comp.'</font>,[],<font color="#800000">...<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+  'Compounds'</font>,<font color="#800000">'Compounds'</font>);<br>
+  »Lab3 = label([],<font color="#800000">''</font>,1:3:28,<font color="#800000">'Time 
+  (s)'</font>,<font color="#800000">'Time'</font>,<font color="#800000">'s'</font>);<br>
+  »Lab1,Lab2,Lab3 <br>
+&nbsp;</font></p>
+  <table border="1" cellspacing="1" id="AutoNumber1" width="707">
+    <tr>
+      <td width="219">
+      <p align="center"><font size="4">Lab1</font></td>
+      <td width="271">
+      <p align="center"><font size="4">Lab2</font></td>
+      <td width="199">
+      <p align="center"><font size="4">Lab3</font></td>
+    </tr>
+    <tr>
+      <td nowrap valign="top" width="219"><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      : Samples<br>
+      Meas. unit: <br>
+      Def. label: Sam <br>
+      Axis label: Samples<br>
+      Labels&nbsp;&nbsp;&nbsp; : Sam 1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 4 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 5 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 6 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 7 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 8 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 9 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 10<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 11<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 12<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 13<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 14<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 15<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 16<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 17<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 18<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 19<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 20</font></td>
+      <td valign="top" nowrap width="271"><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+      : Compounds<br>
+      Meas. unit: <br>
+      Def. label: Comp. <br>
+      Axis label: Compounds<br>
+      Labels&nbsp;&nbsp;&nbsp; : Tryptophan <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DOPA <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tyrosine <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Phenilalanine</font></td>
+      <td nowrap valign="top" width="199"><font face="Courier">Name : Time<br>
+      Meas. unit: s<br>
+      Def. label: <br>
+      Axis label: Time (s)<br>
+      Labels : 1 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 13 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 16 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 19 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 22 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 25 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 28 s</font></td>
+    </tr>
+  </table>
+</blockquote>
+<p><font face="Verdana"><br>
+The label object can be treated as a normal vector: </font></p>
+<blockquote>
+  <p><font face="Verdana">» t = Lab1(1:2:end) <br>
+  <br>
+  </font><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Samples<br>
+  Meas. unit: <br>
+  Def. label: Sam <br>
+  Axis label: Samples<br>
+  Labels&nbsp;&nbsp;&nbsp; : Sam 1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 5 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 7 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 9 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 11<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 13<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 15<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 17<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 19</font></p>
+</blockquote>
+<p><font face="Verdana">and t is a 10 x 1 label object:</font></p>
+<blockquote>
+  <p><font face="Courier">» </font><font face="Verdana">whos t</font><font face="Courier"><br>
+&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp; Size&nbsp;&nbsp;&nbsp;&nbsp; Bytes&nbsp;&nbsp;&nbsp;&nbsp; 
+  Class<br>
+  <br>
+&nbsp;t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10x1&nbsp;&nbsp;&nbsp;&nbsp; 
+  2116&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; label object</font></p>
+</blockquote>
+<p><font face="Verdana">To access labels, scalars and the other properties of 
+the label object one can use a dot as for structures:</font></p>
+<blockquote>
+  <p><font face="Verdana">» Lab1.labels<br>
+  <br>
+  </font><font face="Courier">ans = <br>
+  <br>
+&nbsp;&nbsp;&nbsp; 'Sam 1'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 2'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 3'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 4'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 5'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 6'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 7'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 8'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 9'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 10'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 11'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 12'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 13'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 14'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 15'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 16'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 17'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 18'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 19'<br>
+&nbsp;&nbsp;&nbsp; 'Sam 20'</font></p>
+  <p><font face="Verdana">» Lab3.scalars<br>
+  </font><font face="Courier"><br>
+&nbsp;&nbsp;&nbsp; ans =<br>
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 13<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 16<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 19<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 22<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 25<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 28</font><font face="Verdana"><br>
+  <br>
+  » Lab2.axislabels<br>
+  <br>
+  </font><font face="Courier">&nbsp;&nbsp;&nbsp; ans = <br>
+&nbsp;&nbsp;&nbsp; <br>
+  </font><font color="#800000" face="Courier">&nbsp;&nbsp;&nbsp; 'Compounds'</font><font face="Verdana"><br>
+  <br>
+  » Lab2.deflab<br>
+  <br>
+  </font><font face="Courier">&nbsp;&nbsp;&nbsp; ans =<br>
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; Comp. <br>
+  </font><font face="Verdana"><br>
+  » Lab2.name<br>
+  <br>
+&nbsp;&nbsp;&nbsp; </font><font face="Courier">ans =<br>
+  <br>
+&nbsp;&nbsp;&nbsp; Compounds</font></p>
+</blockquote>
+<p><font face="Verdana">Complex constructions are also allowed for reference, 
+e.g.</font></p>
+<blockquote>
+  <p><font face="Verdana">» Lab1(1:2:end).labels</font></p>
+  <blockquote>
+    <p><font face="Verdana">ans = <br>
+    <br>
+    <font color="#800000">'Sam 1'<br>
+    'Sam 3'<br>
+    'Sam 5'<br>
+    'Sam 7'<br>
+    'Sam 9'<br>
+    'Sam 11'<br>
+    'Sam 13'<br>
+    'Sam 15'<br>
+    'Sam 17'<br>
+    'Sam 19'</font></font></p>
+  </blockquote>
+</blockquote>
+<p><font face="Verdana">The scalars and the labels are kept together:<br>
+&nbsp;</font></p>
+<blockquote>
+  <table border="1" cellspacing="1" id="AutoNumber2" width="497" height="192">
+    <tr>
+      <td align="center" nowrap valign="top" width="273" height="19">
+      <font face="Verdana">» p = Lab3(1:5)</font></td>
+      <td align="center" nowrap valign="top" width="211" height="19">
+      <font face="Verdana">» p.scalars</font></td>
+    </tr>
+    <tr>
+      <td align="left" nowrap valign="top" width="273" height="163">
+      <blockquote>
+        <p><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Time<br>
+        Meas. unit: s<br>
+        Def. label: <br>
+        Axis label: Time (s)<br>
+        Labels&nbsp;&nbsp;&nbsp; :&nbsp; 1 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 13 s</font></p>
+      </blockquote>
+      </td>
+      <td align="left" nowrap valign="top" width="211" height="163">
+      <blockquote>
+        <p><font face="Courier">ans =<br>
+        <br>
+&nbsp;&nbsp;&nbsp;&nbsp; 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp; 4<br>
+&nbsp;&nbsp;&nbsp;&nbsp; 7<br>
+&nbsp;&nbsp;&nbsp; 10<br>
+&nbsp;&nbsp;&nbsp; 13</font></p>
+      </blockquote>
+      </td>
+    </tr>
+  </table>
+</blockquote>
+<p><font face="Verdana"><br>
+The <font color="#800000">'Def. label'</font> (default label) is used to 
+reconstruct undefined labels:<br>
+&nbsp;</font></p>
+<blockquote>
+  <p><font face="Verdana">» Lab(11:15)=Lab1(1:5)<br>
+  <br>
+  </font><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : <br>
+  Meas. unit: <br>
+  Def. label: Var. <br>
+  Axis label: <br>
+  Labels&nbsp;&nbsp;&nbsp; : Var. 1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 4 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 5 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 6 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 7 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 8 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 9 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 10<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 4 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 5 </font>
+  </p>
+</blockquote>
+<p><font face="Verdana">because the default value for <font color="#800000">
+'Def. label'</font> is <font color="#800000">'Var.'</font> and Lab is an empty 
+undefined matrix</font></p>
+<blockquote>
+  <p><font face="Verdana">» Lab1(25)=<font color="#800000">'Sample 30'</font><br>
+  <br>
+  </font><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Samples<br>
+  Meas. unit: <br>
+  Def. label: Sam <br>
+  Axis label: Samples<br>
+  Labels&nbsp;&nbsp;&nbsp; : Sam 1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 4 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 5 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 20 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 21 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 22 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 23 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sam 24 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sample 30</font></p>
+</blockquote>
+<p><font face="Verdana">The labels between 21 and 24 are created automatically 
+according to <font color="#800000">'Def. label'</font> (for Lab1:
+<font color="#800000">'Sam'</font>)<br>
+&nbsp;</font></p>
+<p><font face="Verdana">The assigned value can either be a char array, a cell 
+vector containing only strings or another label object. </font></p>
+<blockquote>
+  <p><font face="Verdana">E.g.:</font></p>
+  <blockquote>
+    <p><font face="Verdana">» t={<font color="#800000">'Fluoranthene'</font>,<font color="#800000">'Nonylphenol'</font>}';<br>
+    » Lab2(6:7)=t<br>
+    <br>
+    </font><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Compounds<br>
+    Meas. unit: <br>
+    Def. label: Comp. <br>
+    Axis label: Compounds<br>
+    Labels&nbsp;&nbsp;&nbsp; : Tryptophan <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DOPA <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tyrosine <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Phenilalanine<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comp. 5 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fluoranthene
+    <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Nonylphenol
+    </font></p>
+  </blockquote>
+</blockquote>
+<p><font face="Verdana">Note that t must be a column cell vector otherwise the 
+operation will return the original label object<br>
+There is no filling in for the scalars themselves, which are instead turned 
+automatically to 1:length(label) in<br>
+case the filling for the labels by means of <font color="#800000">'Def. label'</font> 
+is applied. Hence if one defines the labels by scalars <br>
+it is basically not possible to update the label object without updating all the 
+scalars at the same time, <br>
+otherwise all the scalars are lost:</font></p>
+<blockquote>
+  <p><font face="Verdana">» Lab3.scalars = [2:3:29]</font><font face="Courier"><br>
+  <br>
+  Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Time<br>
+  Meas. unit: s<br>
+  Def. label: <br>
+  Axis label: Time (s)<br>
+  Labels&nbsp;&nbsp;&nbsp; : 2 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 17 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 20 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 23 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 26 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 29 s</font></p>
+</blockquote>
+<p><font face="Verdana">The length on the two sides of an assignment must be the 
+same:<br>
+» Lab3.scalars = [2:3:22]<br>
+??? Error using ==&gt; label/subsasgn<br>
+Unequal lengths<br>
+<br>
+If one redefines one or more of the actual labels of a label object defined by 
+scalars, the label update based on the automatic scheme [number 
+measurement-unit] stops working, hence upon modification of the scalars, the 
+labels remain the same:</font></p>
+<blockquote>
+  <p><font face="Verdana">» Lab3(1)=<font color="#800000">'Null'</font><br>
+  <br>
+  </font><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Time<br>
+  Meas. unit: s<br>
+  Def. label: <br>
+  Axis label: Time (s)<br>
+  Labels&nbsp;&nbsp;&nbsp; : Null<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 17 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 20 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 23 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 26 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 29 s</font><font face="Verdana"><br>
+  <br>
+  » Lab3.scalars = 1:3:28<br>
+  <br>
+  </font><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Time<br>
+  Meas. unit: s<br>
+  Def. label: <br>
+  Axis label: Time (s)<br>
+  Labels&nbsp;&nbsp;&nbsp; : Null<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8 s <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 14 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 17 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 20 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 23 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 26 s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 29 s</font></p>
+</blockquote>
+<p>&nbsp;</p>
+<p><font face="Verdana"><u>Methods</u>:<br>
+Only a few functions are defined on the label object:</font></p>
+<ul>
+  <li><font face="Verdana" size="4">char</font></li>
+  <li><font face="Verdana"><font size="4">display</font></font></li>
+  <li><font face="Verdana"><font size="4">end</font>, allows the use of &quot;end&quot; in 
+  subsref and subsasgn</font></li>
+  <li><font face="Verdana"><font size="4">length</font>, returns the number of 
+  labels of the labels object</font></li>
+  <li><font face="Verdana"><font size="4">size</font>, returns the number of 
+  labels in the first mode and 1 in the second mode</font></li>
+  <li><font face="Verdana"><font size="4">subsasgn</font></font></li>
+  <li><font face="Verdana"><font size="4">subsindex</font>, label objects cannot 
+  be used as indexes therefore it returns an error message</font></li>
+  <li><font face="Verdana"><font size="4">subsref</font> </font></li>
+</ul>
+<p><font face="Verdana"><u>Related objects</u>:
+<a href="file:///D:/MatLab/CuBatch/help/Programmer/Content%20Object/prog_Content.htm">
+Content</a>, <a href="../CBDataSet%20Object/prog_cbdataset.htm">CBDataSet</a></font></p>
+<p><font face="Verdana"><u>Author</u>:<u><br>
+</u></font>
+<font face="Verdana,Helvetica,Arial" color="#000000">Giorgio Tomasi
+<br>Royal Agricultural and Veterinary University
+<br>MLI, LMT, Chemometrics group
+<br>Rolighedsvej 30
+<br>DK-1958 Frederiksberg C
+<br>Danmark
+<br>
+<br><U>Last modified</U>: 17 Aug. 2002   
+<br>
+<br><U>Contact</U>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a>
+<br>
+&nbsp;</font></p>
+
+</body>
+
+</html>

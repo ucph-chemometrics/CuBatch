@@ -1,0 +1,140 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>Model PLS</title>
+</head>
+<body text="#000000" bgcolor="#FFCC33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<b><font size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF PLS METHOD</font></b> 
+<p><font face="Verdana"><b>History</b></font><p><font face="Verdana">The idea of 
+PLS (<i>Partial Least Squares</i>) is relatively recent but has been employed in 
+the field of analytical chemistry for several decades. There are several 
+algorithms for fitting this model to an array, but essentially they can be reduced to 
+two types: with orthogonal scores [1,3] or with non-orthogonal scores&nbsp; Martens &amp; Næs [4].</font><p>
+<font face="Verdana">The two algorithms are identical in the predictions they 
+yield, but the actual scores and weight differ and in the computation for the former method  a loading matrix <b>P </b>
+(necessary to render the scores <b>T </b>orthogonal) is introduced.</font><p>
+<font face="Verdana">The statistical and geometrical properties of these 
+algorithms have been investigated in many works ([2,3] among  others) along the years and almost any 
+recent book with a multivariate - calibration chapter contains a description  of this method.</font><p><font face="Verdana">The 
+PLS regression model has been successfully employed in many fields. In particular in recent years 
+some works on batch process monitoring has appeared where it is employed on 
+multi-way (namely three-way) arrays that are opportunely rearranged in a matrix 
+[5-6] 
+to predict quality variables as well as to monitor the process itself.<br>
+</font>
+<p><font face="Verdana"><b>Aim:</b> <br>
+PLS is a bilinear calibration model 
+computed on a matrix <b>X</b> of dimension <i>n</i> x <i>p</i> (which can be a 
+matricised multi-way array <b> <u>X</u></b>, in which case <i>p</i>=<i>JK...</i>) 
+to predict the one or more variables present in a <b>Y</b> matrix of 
+dimensions <i>n</i> x <i>r</i> (which can also be a multi-way array).<br>
+For PLS1, which is the model implemented in CuBatch, the predicted matrix Y is 
+actually a vector (<i>r=</i>1) and thus, henceforth, identified with <b>y</b>.<br>
+For a the three-way array <u><b>X</b></u> and a predicted variable <b>y</b>, the 
+model is then stated as:<br>
+</font>
+<img border="0" src="../../pics/Eq_nPLS1_16.gif" vspace="10" width="158" height="76"><font face="Verdana"><br>
+where <b>W</b> are the weights, <b>E<sub>x</sub></b> are the residuals for <b>X</b>, <b>B</b> is the matrix with 
+the internal regression coefficients and<b> e</b><i><sub>Y</sub></i> are the 
+residuals for the <b>y</b> vector.</font></p>
+<p><font face="Verdana"><b>Criterion:</b> <br>
+  While for PCA and other decomposition models, the aim is to maximise the 
+captured variance (that is, to minimise the distance between the data and the 
+model used to describe them), in the case of PLS1 the objective 
+function is to maximise the covariance between the scores <b>t</b>&nbsp; for one 
+component (as they components are extracted one at a time)&nbsp; and the 
+unexplained part of the predicted variable <b>
+y</b>.</font></p>
+<p><font face="Verdana">The problem to solve is then the following:<br>
+<img border="0" src="../../pics/Eq_nPLS1_17.gif" width="263" height="83" vspace="8"></font></p>
+<p><font face="Verdana"><b>Algorithm:</b> <br>
+The algorithm here employed is the same as for the <a href="filenpls.html">
+multilinear-PLS</a> and thus includes the definition of a core. In the specific 
+case of a 2-way <b>X</b> this matrix will be    diagonal.</font></p>
+<p><font face="Verdana">As for <a href="filenpls.html#Algorithm">multilinear-PLS</a> 
+the components are still extracted one at a time; deflation is applied to the <b>
+y</b>.</font></p>
+<p><font face="Verdana">In order to be applicable the array <u><b>X</b></u> has 
+to be rearranged into a matrix as the first step; different possibilities have 
+been proposed for the matricisation step and 
+the one here employed is the one suggested in [5].</font></p>
+<table border="0" width="100%" id="AutoNumber1" cellpadding="4">
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">i.</font></td>
+    <td width="96%">
+    <font face="Verdana">f = 1, <b>e</b> = <b>y</b></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">ii</font></td>
+    <td width="96%">
+    <img border="0" src="../../pics/Eq_nPLS1_18.gif" width="91" height="28"></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">iv.</font></td>
+    <td width="96%"><font face="Verdana">compute<b> w</b><i><sub>f</sub></i> 
+    (i.e. the <i>f</i>-th column of the weights) 
+    as the  first left singular vectors of <b>Z</b></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">v.</font></td>
+    <td width="96%">
+    <img border="0" src="../../pics/Eq_nPLS1_19.gif" width="101" height="33"></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">vi.</font></td>
+    <td width="96%"><font face="Verdana">compute the regression coefficients<br>
+    <img border="0" src="../../pics/Eq_nPLS1_9.gif" width="170" height="50"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">vii.</font></td>
+    <td width="96%"><font face="Verdana">update the residuals<br>
+    <img border="0" src="../../pics/Eq_nPLS1_10.gif" width="115" height="30"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">viii.</font></td>
+    <td width="96%"><font face="Verdana">Repeat from ii. until the desired 
+    number of components have been extracted</font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">ix.</font></td>
+    <td width="96%"><font face="Verdana">Compute the core:<br>
+    <img border="0" src="../../pics/Eq_nPLS1_20.gif" width="128" height="26"><br>
+    where + is the Moore-Penrose inverse</font></td>
+  </tr>
+</table>
+<blockquote>
+<p>&nbsp;</blockquote>
+<p><font face="Verdana"><b>Code:</b> <br>
+The code for PLS is the one from the n-way toolbox [8], whose version 2.1 is included in the software.<br>
+Updates (but CuBatch is not 
+guaranteed to work with them) can be downloaded at
+<a href="http://www.models.kvl.dk">www.models.kvl.dk</a></font><p>
+<font face="Verdana"><b>Applications:<br>
+</b> 
+Multivariate calibration, batch process monitoring, regression...<b> </b> 
+</font> 
+<p><font face="Verdana"><b>Dataset reference:<br>
+</b>Fluorescence.mat</font><p><font face="Verdana"><b><a name="References">References</a>:<br>
+</b>[1]&nbsp; Wold S et al<font SIZE="2">, </font><i>Siam Journal on 
+Scientific and Statistical Computing</i>, <b>5 </b>(1984), 
+735-743<br>
+[2]&nbsp; Höskuldsson A, <i>Journal of Chemometrics</i>, <b>2</b> (1988), 
+211-228<br>
+[3]&nbsp; Phatak A, de Jong S, <i>Journal of Chemometrics</i>, <b>11</b> (1997), 
+311-338<br>
+[4]&nbsp; Martens H, Næs T, &quot;Methods for calibration&quot; in <i>Multivariate 
+Calibration</i>, John Wiley &amp; Sons, Chicester, 1989<br>
+[5]&nbsp; Nomikos P, Mac Gregor JF, <i>Chemometrics and Intelligent Laboratory Systems</i>
+<b>30</b> (1995), 97-108<br>
+[6]&nbsp; Gurden SP et al, <i>Chemometrics and Intelligent Laboratory Systems</i>
+<b>59</b> (2001), 121-136<br>
+[7]&nbsp; Bro R, PhD dissertation, University of Amsterdam (1998)<br>
+[8]&nbsp; Andersson CA, Bro R,</font><font face="Verdana" color="#000000"><i> 
+Chemometrics and Intelligent Laboratory Systems</i>,<b> 52</b> (2000), 1-4</font><p>&nbsp;<p>&nbsp;
+<p><a href="../win/winpls.html"><img src="../../pics/Rewind24.gif" alt="Go to PLS window description" width="24" height="24" border="0"></a>
+</body>
+</html>

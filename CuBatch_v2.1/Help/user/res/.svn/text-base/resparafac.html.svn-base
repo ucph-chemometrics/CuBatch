@@ -1,0 +1,601 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Language" content="en-gb">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+
+<title>PARAFAC: results</title>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+</head>
+
+<body bgcolor="#CCCCFF" link="#0000FF" vlink="#0000FF">
+<font face="Verdana">
+<font size="+2"><strong><a name="Results of Parafac">Results of Parafac</a></strong></font> </font>
+<p><font face="Verdana">The PARAFAC model is a decomposition method that allows 
+for both exploratory purposes and curve resolution.<br>
+The same model can also been applied to monitoring schemes for batch processes.<br>
+&nbsp;Quantitative determination (i.e. regression) is available in theory, but 
+it has not been implemented as yet.<span lang="it"> </span></font></p>
+<p><span lang="it"><font face="Verdana">For more information see
+<a href="../file/fileparafac.html#References">literature</a>.</font></span></p>
+<p><font face="Verdana">Several plots are of interest depending on the purpose 
+of the analysis.</font></p>
+<ul>
+  <li><font face="Verdana"><a href="#Score/Loadings">Score/Loadings</a> plots</font></li>
+  <li><font face="Verdana"><a href="#Explained Variance, PRESS, RMSE">Explained Varia<span lang="it">tion</span>, PRESS, RMSE</a></font></li>
+  <li><a href="#Q-Statistic"><span lang="da"><font face="Verdana">Residuals Sum 
+  of Squares</font></span></a><font face="Verdana"> (<span lang="da"><i>Q-statistics</i></span>), 
+  slab-wise congruence and <a href="#Residual and Model Landscape">residuals landscape</a> (currently available only for 
+  three-way arrays)</font></li>
+  <li><font face="Verdana"><a href="#D-statistic">D-statistic</a><span lang="it">
+  </span>(Hotelling T<sup>2</sup>)</font></li>
+  <li><font face="Verdana"><a href="#Residual and Model Landscape">Model landscapes</a> (currently available only for 
+  three-way arrays)</font></li>
+</ul>
+<p><font face="Verdana">Some other plots become available only in specific 
+cases: </font></p>
+<ul>
+  <li><font face="Verdana">If some resampling validation method was used (leave 
+  one out or bootstrap):</font><ul>
+    <li><font face="Verdana"><a href="#IMP">Identity Match Plot</a> (IMP)</font></li>
+    <li><font face="Verdana"><a href="#RIP">Resampling Influence Plot</a> (RIP)</font></li>
+    <li><font face="Verdana"><a href="#Risk plot">Risk</a></font></li>
+  </ul>
+  </li>
+  <li><font face="Verdana">If the last mode is <font color="#800000">'time'</font>, on-line monitoring 
+  statistics become available:</font><ul>
+    <li><font face="Verdana"><a href="#D-statistic on-line">D-statistic on-line</a><span lang="it">
+    </span>(Hotelling T<sup>2</sup>)</font></li>
+    <li><font face="Verdana"><a href="#Q-statistic on-line">Q-statistic on-line</a><span lang="it"> 
+    (<i>Residual Sum of Squares</i>)</span></font></li>
+    <li><font face="Verdana"><a href="#SPE">SPE</a> (<i>Squared Prediction Error</i>)</font></li>
+  </ul>
+  </li>
+</ul>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber11" cellpadding="6">
+  <tr>
+    <td width="50%" align="justify" valign="top"><font face="Verdana"><b>NB</b> 
+    Some plots allow for several model<span lang="da">s</span> to be present; 
+    when this is not the case (like for the Score/Loadings plots), the user is 
+    requested to choose which model to plot:<br>
+    <br>
+    <span lang="it">Whenever projections are presents the corresponding results 
+    are given precedence with respect to the calibration (which can be 
+    displayed, as an option) and the validation. </span></font></td>
+    <td width="50%"><font face="Verdana">
+    <img border="0" src="../../pics/windowselectmodel.jpg" hspace="10" width="198" height="423"></font></td>
+  </tr>
+</table>
+<p><font face="Verdana" color="#000000"><a href="resopa3D.html">
+<img src="../../pics/back24b.gif" width="24" height="24" border="0" alt="Go to OPA3D"></a>
+<a href="resparafac2.html">
+<img src="../../pics/forward24b.gif" alt="Go to PARAFAC2" width="24" height="24" border="0"></a> 
+<p><a href="../results.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a>
+</font>
+<p>&nbsp;</p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Score/Loadings">Score/Loadings</a></font></b></p>
+<p><font face="Verdana">Loadings and scores can be displayed in up to 
+tridimensional plots (1D, 2D or 3D)<br>
+<br>
+<img border="0" src="../../pics/menusparafacloadingresults.jpg" width="295" height="112"></font></p>
+<p><span lang="it"><font face="Verdana">If the number of components is 
+insufficient certain plot's dimensions will be inactive (i.e. for a two 
+dimensional PARAFAC the 3D plots are not available).</font></span><font face="Verdana"><span lang="da"><br>
+After the desired menu is selected, a</span> <a name="PARAFAC Plot Control">&quot;PARAFAC Plot Control&quot;</a> 
+window opens:<br>
+<img border="0" src="../../pics/windowparafaccontrol.jpg" width="800" height="350"><br>
+<b>The &quot;Axes&quot; frame</b> </font></p>
+<p><font face="Verdana">It allows to choose which component, if any, is to be 
+plot along which axis:</font></p>
+<ol>
+  <li><font face="Verdana">1D plot, the X-axis are the scalars for the selected 
+  mode, the scores/loadings are on the Y-axis. Only one menu is in the &quot;Axes&quot; 
+  frame<br>
+  It is possible<span lang="it">,</span> by choosing <span lang="it">&quot;</span>All<span lang="it">&quot;</span> to plot all the components at the same time<br>
+&nbsp;</font><table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
+    <tr>
+      <td width="400" align="left" valign="top"><font face="Verdana">
+      <img border="0" src="../../pics/menuselectplotcompall.jpg" align="center" width="393" height="284" hspace="10" vspace="10"></font></td>
+      <td width="67%" align="left" valign="top">
+      <font face="Verdana">
+      <img border="0" src="../../pics/resparafac1.jpg" width="544" height="445" align="center" hspace="10" vspace="10"></font></td>
+    </tr>
+  </table>
+  </li>
+  <li><font face="Verdana">2D plots, the first menu from the left refers to the 
+  X-axis and the second to the Y-axis. The &quot;all&quot; option is not available.</font></li>
+  <li><font face="Verdana">3D plots, the first menu from the left refers to the 
+  X-axis,the central one to the Y-axis and the last to the Z-axis.<br>
+  The &quot;all&quot; option is not available.</font></li>
+</ol>
+<p><font face="Verdana"><b>NB</b>. Unless the PARAFAC model were calculated with 
+orthogonality constraints, the the axes in the plot are then not orthogonal in 
+reality (read Kiers... for more informations).</font></p>
+<p><font face="Verdana"><br>
+</font>
+<b><font face="Verdana">The &quot;Validation &amp; prediction&quot; frame </font></b></p>
+<p><font face="Verdana">Its content varies depending on the type of validation 
+(if any) or if the model is applied on external data :</font></p>
+<ul>
+  <li><font face="Verdana"><b>Leave One Out</b> </font>
+  <ul>
+    <li><font face="Verdana"><i>replicates</i> are the scores/loadings computed 
+    at each replicate (i.e. leaving out one sample)</font></li>
+    <li><font face="Verdana"><i>predictions</i> are available only if the 
+    selected mode is the first (namely for the scores) and are the scores 
+    obtained by projecting the left out sample/batch on the PARAFAC model 
+    computed on the remaining samples.</font></li>
+  </ul>
+  </li>
+  <li><b><font face="Verdana">Boostrap</font></b><ul>
+    <li><font face="Verdana"><i>replicates</i> are the scores/loadings computed 
+    at each bootstrap replicate</font></li>
+  </ul>
+  </li>
+  <li><b><font face="Verdana">Test set</font></b><ul>
+    <li><font face="Verdana"><i>predictions</i> are available only for the first 
+    mode (that is for the scores) and are the scores obtained by projecting the 
+    test set samples/batches on the PARAFAC model computed on the calibration 
+    set.</font></li>
+    <li><font face="Verdana">the frame is empty otherwise</font></li>
+  </ul>
+  </li>
+  <li><font face="Verdana"><b>Projection</b></font><ul>
+    <li><font face="Verdana">the frame is empty</font></li>
+  </ul>
+  </li>
+  <li><b><font face="Verdana">No validation</font></b><ul>
+    <li><font face="Verdana">the frame is empty</font></li>
+  </ul>
+  </li>
+</ul>
+<p><font face="Verdana">Choosing to plot <i>replicates</i>/<i>predictions</i> 
+deactivate the &quot;All&quot; option in the 1D plots.</font></p>
+<p><font face="Verdana"><br>
+<b>The &quot;Display options&quot; frame and the preferences menu</b><br>
+<br>
+The first menu in the frame allows to choose the type of marker:</font></p>
+<ul>
+  <li><b><font face="Verdana">N</font></b><font face="Verdana"><b>o-marker</b>, 
+  no marker is used</font></li>
+  <li><font face="Verdana"><b>Marker</b>, the default is point, alternatives are 
+  available in the <font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'marker'</font> 
+  menu.</font></li>
+  <li><b><font face="Verdana">L</font></b><font face="Verdana"><b>abel</b>, use 
+  the labels for the selected mode</font></li>
+  <li><b><font face="Verdana">I</font></b><font face="Verdana"><b>nteger</b>, 
+  use as labels the scalars for the selected mode. <br>
+  <i>Note</i>: integer is misleading and will be changed in future version as 
+  these scalars need not be integers. </font></li>
+</ul>
+<p><font face="Verdana">The second menu specify whether the a line should link 
+the points (<b>Continuous</b>) or not (<b>Discrete</b>)</font></p>
+<p><font face="Verdana">The submenus in the <font color="#800000">'Preferences'</font> 
+menu are activated/deactivated depending on the choices made on the main control 
+window:</font></p>
+<ul>
+  <li><font face="Verdana">if <i>replicates</i>/<i>predictions</i> are plot the
+  <font color="#800000">'Show model'</font> menu is activated so that the model 
+  can be plot on top of the validation values<br>
+&nbsp;</font><div align="center">
+    <center>
+    <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber3">
+      <tr>
+        <td width="50%" align="center" valign="top"><font face="Verdana">
+        <font color="#800000">'Show model'</font> -&gt; <font color="#800000">
+        'labels'</font> with <i>replicates</i> displayed as<br>
+        green points<br>
+        <img border="0" src="../../pics/resparafac3.jpg" align="center" vspace="10" width="541" height="457"></font></td>
+        <td width="50%" align="center" valign="top"><font face="Verdana">
+        <font color="#800000">'Show model'</font> -&gt; <font color="#800000">'no'
+        </font>with <i>replicates</i> displayed as<br>
+        scalars<font color="#800000"><br>
+        <img border="0" src="../../pics/resparafac4.jpg" align="center" vspace="10" width="540" height="458"></font></font></td>
+      </tr>
+    </table>
+    </center>
+  </div>
+  </li>
+  <li><font face="Verdana">if <i>projections</i> are plot (i.e. scores for a new 
+  set of data) the <font color="#800000">'Show model'</font> menu is activated 
+  so that the model can be plot on top of the <span lang="it">projections</span>.</font></li>
+  <li><font face="Verdana">if the plot is <b>Continuous</b> the
+  <font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'linestyle'</font> 
+  menu becomes active</font></li>
+  <li><font face="Verdana">if the type of marker is <b>Marker</b> the
+  <font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'marker'</font> 
+  menu becomes active.</font><ul>
+    <li><font face="Verdana">if, additionally, <i>replicates</i> are selected, 
+    convex hulls can be used for the replicates of the same sample/batch or 
+    variable (<font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'marker'</font>-&gt;<font color="#800000">'polygons'</font>)<br>
+&nbsp;</font><table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="90%" id="AutoNumber2">
+      <tr>
+        <td width="50%"><font face="Verdana">
+        <img border="0" src="../../pics/resparafac2.jpg" align="center" hspace="10" vspace="10" width="545" height="460"></font></td>
+        <td width="50%" align="left" valign="top"><font face="Verdana">The 
+        <span lang="da">coloured</span> hulls are relative 
+        to the <i>replicates<span lang="da"> </span></i><span lang="da">for a 
+        100 replicates bootstrap of a rank 4 PARAFAC model</span>. The black labels represent the final model's 
+        scores.</font></td>
+      </tr>
+    </table>
+    </li>
+  </ul>
+  </li>
+</ul>
+<p><font face="Verdana">The other submenus are:</font></p>
+<ul>
+  <li><font face="Verdana"><font color="#800000">'grid'</font>, turns on and off 
+  the grid</font></li>
+  <li><font face="Verdana"><font color="#800000">'colour'</font>, defines the 
+  colour for the plot. 'Standard' means that the MatLab default colour sequence 
+  is not overridden by any colour selection.</font></li>
+</ul>
+<p><font face="Verdana">Before the changes become visible it is necessary to 
+press the button <font color="#800000">'Plot'</font>.</font></p>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><font face="Verdana"><b><a name="Explained Variance, PRESS, RMSE">Explained 
+Varia<span lang="it">tion</span>, PRESS, RMSE</a></b><br>
+&nbsp;</font></p>
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber4" height="310">
+  <tr>
+    <td width="50%" valign="top" rowspan="2" height="310"><font face="Verdana">Explained Varia<span lang="it">tion</span> (expressed as a % of 
+    the total variation in the set), <i>Prediction REsiduals Sum of Squares </i>
+    and <i>Root Mean Squared Error</i> reflect all the goodness of the fit, in 
+    particular:<br>
+    <img border="0" src="../../pics/Eq_ExpVar.gif" width="365" height="96" vspace="10"><br>
+    where the PRESS refers to the calibration or to the validation 
+    samples/batches and TSS stands for <i>Total Sum of Squares</i>.<br>
+    The RMSE is linked to the PRESS by the relation:<br>
+    <img border="0" src="../../pics/Eq_RMSE.gif" width="283" height="75" vspace="10"><br>
+    where <i>n</i> is the number of <span lang="it">&quot;non-missing&quot; </span>elements in the array.<br>
+    They give then the same type of information, albeit in different measurement 
+    units.</font><p><span lang="da"><font face="Verdana">To plot the overall 
+    explained variation the following menu has to be selected</font></span></p>
+    <p>
+    <img border="0" src="../../pics/resparafac29.jpg" width="357" height="333"></p>
+    <p><span lang="da">The other submenus will have the EV% plotted against a 
+    specific axis (see figure on the side). <a href="#2) Choose subsets">Subsets 
+    can be chosen, as for the residual sum of squares</a>. </span></td>
+    <td width="50%" align="center" valign="top" height="258"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac5.jpg" align="right" width="542" height="460"></font></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top" height="52"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac21.jpg" align="top" hspace="10" vspace="6" width="580" height="526"></font></td>
+  </tr>
+</table>
+<p align="left"><font face="Verdana"><span lang="da">When the model is validated 
+using full cross-validation, the EV can be computed both on the complete model 
+or on the predictions of the samples left out at each step. The choice is made 
+through a requester</span><span lang="it"> that appears when subsets are 
+selected in the first mode</span><span lang="da">:<br>
+<img border="0" src="../../pics/resparafac15.jpg" width="321" height="129" vspace="10"><br>
+</span><span lang="it">The default is &quot;Calibration&quot;.<br>
+A similar choice is to be made when displaying the </span><span lang="da">
+explained v</span><span lang="it"> versus one mode that is not the first when 
+test set validation is employed. In this case it is asked wheter the residuals 
+shall refer to the calibration or to the test set.<br>
+Again the default is &quot;Calibration&quot;.</span></font></p>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><span lang="da"><a name="Q-Statistic"><font face="Verdana">Residuals</font></a><font face="Verdana"> 
+sum of squares (Q-statistics)</font></span><font face="Verdana"><br>
+<br>
+</font></b><font face="Verdana"><span lang="da">This plot involves many 
+selections, besides the choice of the model's rank:<br>
+&nbsp;</span></font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber12">
+  <tr>
+    <td width="29%" valign="top"><font face="Verdana"><span lang="da">
+    <img border="0" src="../../pics/resparafac16.jpg" align="center" hspace="10" vspace="10" width="352" height="369"></span></font><p>
+    <font face="Verdana"><span lang="da">1) Select mode to plot against in the
+    <font color="#800000">'Results'</font> -&gt; <font color="#800000">'Residuals'</font> 
+    menu</span></font></td>
+    <td width="25%"><font face="Verdana">
+    <br>
+    <a name="2) Choose subsets">
+    <span lang="da">2) </span><span lang="it">Choose subsets</span></a><span lang="it"> in the various 
+    modes.</span><span lang="da"><br>
+    </span>
+    <img border="0" src="../../pics/resparafac19.jpg" align="top" hspace="10" vspace="10" width="156" height="197"><img border="0" src="../../pics/resparafac17.jpg" hspace="10" vspace="10" width="198" height="449"></font></td>
+  </tr>
+  </table>
+<p><font face="Verdana"><span lang="da">When the model is validated using full 
+cross-validation, the  </span><span lang="it">residuals</span><span lang="da"> can be computed both on the complete model or 
+on the predictions of the samples left out at each step. The choice is made 
+through a  requester</span><span lang="it"> that appears when subsets are 
+selected in the first mode</span><span lang="da">:<br>
+<img border="0" src="../../pics/resparafac15.jpg" width="321" height="129" vspace="10"><br>
+</span><span lang="it">The default is &quot;Calibration&quot;.<br>
+A similar choice is to be made when displaying the Q statistic versus one mode 
+that is not the first when test set validation is employed. In this case it is 
+asked wheter the residuals shall refer to the calibration or to the test set.<br>
+Again the default is &quot;Calibration&quot;.</span></font></p>
+<p><font face="Verdana"><span lang="it">If more than one sample is selected and the desired mode is 
+not the first, one plot per sample is displayed. It is possible to see the 
+sample label by clicking on the plot with the left mouse button. <br>
+T</span><span lang="da">he 
+confidence limits for the Q-statistic are computed on the basis of Jackson and 
+Mudholkar and displayed as </span><span lang="it">light blue</span><span lang="da"> 
+solid/dashed lines. The NOC batches/samples </span><span lang="it">
+(the calibration set) </span><span lang="da">are used to compute these limits.<br>
+</span>
+    <img border="0" src="../../pics/resparafac22.jpg" align="top" hspace="10" vspace="12" width="615" height="499"></font></p>
+<p><font face="Verdana"><span lang="da"><b>Note</b>: if </span><span lang="it">
+subsets are selected in </span><span lang="da">modes </span><span lang="it">
+other than the first</span><span lang="da"> th</span><span lang="it">e 
+non-normalised residuals</span><span lang="da"> plot actually displays the 
+contribution plot to the Q-statistic.</span></font></p>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Slab-wise congruence">Slab-wise congruence</a></font></b><font face="Verdana"><br>
+<span lang="da"><br>
+The congruence (i.e. the cosine) between the real data and the model is plotted 
+versus the scalars in the selected modes.<br>
+A value of 1 of the congruence means that the corresponding slab is perfectly 
+recovered by the model, although, due to the noise, this limit is hardly ever 
+attained.</span></font></p>
+<p><font face="Verdana"><span lang="da">When the model is validated using full 
+cross-validation, the congruence can be computed both on the complete model or 
+on the predictions of the samples left out at each step. The choice is made 
+through a  requester:<br>
+<img border="0" src="../../pics/resparafac15.jpg" width="321" height="129" vspace="10"><br>
+</span><span lang="it">The default is &quot;Calibration&quot;.<br>
+A similar choice is to be made when displaying the Q statistic versus one mode 
+that is not the first when test set validation is employed. In this case it is 
+asked wheter the residuals shall refer to the calibration or to the test set.<br>
+Again the default is &quot;Calibration&quot;.</span></font></p>
+<p><font face="Verdana"><span lang="da">Figure a) shows the congruence for the 
+15 samples of the Fluorescence data set for the rank 3 model. Sample 8 is not 
+well described by this model and the analysis of the <a href="#Scores">scores</a> 
+and of the concentrations can show how this sample contains only one compound, 
+explicitely the one described by the fourth component, here not present.</span></font></p>
+<p><font face="Verdana"><span lang="da">Figure b) shows the congruence for the 
+different emission wavelengths, also for the rank 3 model. The lowest emission 
+wavelengths are not well described and this also shows some systematicness as 
+the four factor model (not displayed here) describes these wavelengths much 
+better (although still quite far from congruence 1).</span></font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber10">
+  <tr>
+    <td width="50%"><font face="Verdana"><span lang="da">a)<img border="0" src="../../pics/resparafac13.jpg" align="top" hspace="10" vspace="10" width="538" height="457"></span></font></td>
+    <td width="50%"><font face="Verdana"><span lang="da">b)<img border="0" src="../../pics/resparafac14.jpg" align="top" hspace="10" vspace="10" width="546" height="453"></span></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="D-statistic">D-statistic</a><br>
+<br>
+</font></b><font face="Verdana">The D statistic <span lang="it">is the Hotelling 
+T<sup>2</sup></span> <span lang="it">statistic when a reduced spaces with R 
+components is used instead of <b>x</b> with JK (or JKL, etc) variables; in other 
+terms it is the Mahalanobis distance </span>of a 
+certain sample/batch from the origin of the axes in the model space.<br>
+It is used as a diagnostic tool especially in the field of Multivariate 
+Statistics Process Control (MSPC): if the D-statistics for a certain batch is 
+larger than a threshold determined on the basis of an F-distribution<span lang="it">,</span> the batch 
+is considered a faulty batch (post-batch analysis). <span lang="da">The 
+D-statistics limits (set at 95 and 99%) depend on the number of samples in the 
+NOC (<i>Normal Operating Conditions</i>) data and on the rank of the model.</span><br>
+&nbsp;</font></p>
+<ul>
+  <li><font face="Verdana"><span lang="da">A listbox requester appears asking 
+  for the sample/batches which D-statistics is to be plot. One or more 
+  sample/batches can be selected (1)</span></font><div align="center">
+    <center>
+    <table border="0" cellspacing="1" width="89%" id="AutoNumber9">
+      <tr>
+        <td width="30%"><font face="Verdana"><span lang="da">1)<img border="0" src="../../pics/resparafac12.jpg" align="top" hspace="10" vspace="10" width="198" height="449"></span></font></td>
+        <td width="116%"><span lang="da"><font face="Verdana">2)<img border="0" src="../../pics/resparafac11.jpg" align="top" hspace="10" vspace="10" width="544" height="455"></font></span></td>
+      </tr>
+    </table>
+    </center>
+  </div>
+  </li>
+  <li><font face="Verdana"><span lang="da">The limits are shown as red solid 
+  (95%) or dashed (99%) lines. The samples exceeding the 95% limits are in 
+  green. If they exceed the 99% limit the bar is plot in red (2).</span><span lang="it"> 
+  Test set samples/batches are displayed in a different shade of the same 
+  colours.</span></font></li>
+</ul>
+<p><span lang="it"><font face="Verdana">[1] Nomikos P., Mac Gregor J.F., 
+&quot;Monitoring batch process using multiway principal component analysis&quot;, AIChE 
+journal, Vol 40, n°8, 1994, 1361-1373<br>
+[2] </font></span>Westerhuis,J.A.; Gurden,S.P.; Smilde,A.K.<span lang="it">,&quot;</span><font FACE="Verdana">Generalized 
+contribution plots in multivariat statistical process monitoring</font><span lang="it">&quot;, 
+Chemometrics and Intelligent Laboratory Systems, Vol 51, 2000, 96-114</span></p>
+<p align="center">
+  <font face="Verdana"><a href="#Results of Parafac">
+  <img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Residual and Model Landscape">Residual and 
+Model Landscape</a></font></b></p>
+<p><font face="Verdana">Residuals in particular are very powerful diagnostic 
+tools. Most of the models work under the assumption that the residuals should be 
+ind<span lang="da">e</span>pendent and identically distributed, possibly according to a normal 
+distribution centred in 0.<br>
+The presence of systematic variation in the residuals may reflect an 
+inappropriate choice of the rank or more simply an inadequacy of the model in 
+explaining the data at hand.</font></p>
+<table border="1" cellspacing="1" width="1245" id="AutoNumber5">
+  <tr>
+    <td width="597" align="center" valign="top"><font face="Verdana">A three 
+    factor model on the fluorescence data (rank 4), yields very systematic 
+    residuals: the model is inadequate.<br>
+    <img border="0" src="../../pics/resparafac6.jpg" align="center" vspace="10" width="544" height="457"></font></td>
+    <td width="645" align="left" valign="top">
+    <p align="center"><font face="Verdana">A four factor model, on the same 
+    data, yields better predictions and the residuals are relatively 
+    non-systematic.<br>
+    <img border="0" src="../../pics/resparafac7.jpg" align="center" vspace="10" width="544" height="460"><br>
+    The residuals look less systematic and are much smaller than in the three 
+    factor model: the ridge marked in red is some scattering that could not be 
+    removed via the pretreatment.<br>
+    This part of the fluorescence data, not being trilinear, cannot be modelled 
+    by PARAFAC. This part of data is fortunately really small and the model can 
+    still be used.</font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="IMP">IMP</a></font></b></p>
+<table border="0" cellspacing="0" width="100%" id="AutoNumber6" cellpadding="6" style="border-collapse: collapse" bordercolor="#111111">
+  <tr>
+    <td width="44%" align="justify" valign="top"><font face="Verdana">The 
+    Identity Match Plot is available only when the leave one out cross 
+    validation.<br>
+    The scores obtained in prediction (i.e. projecting the left-out 
+    sample/sample on the model computed on the others) are plot versus the 
+    scores of the complete model.<br>
+    Because of the uniqueness property of PARAFAC the scores should be identical 
+    and this plot represent<span lang="it">s</span> an excellent diagnostic tool for identifying 
+    outliers. See literature...<br>
+    <span lang="it">A</span> &quot;<a href="#PARAFAC Plot Control">PARAFAC Plot Control</a>&quot; window is 
+    opened (with <span lang="it">an </span>empty &quot;Validation frame&quot;) to choose the display options and 
+    which factor's scores are to be plot.</font></td>
+    <td width="570" align="center" valign="top"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac8.jpg" width="546" height="459"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="RIP">RIP</a></font></b></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber7">
+  <tr>
+    <td width="44%" align="justify" valign="top"><font face="Verdana">The 
+    Resample Influence Plot is currently available for the leave one out 
+    validation case only.<br>
+    Via the calling menu is possible to decide to which mode (apart from the 
+    first, which should refer to the sample batches) the plot refers to.&nbsp;
+    <br>
+    It shows the MSE (<i>Mean Squared Error</i>) for the loadings in a specific 
+    mode versus the sum of squares of the residuals for the left out 
+    sample/batch when this is projected on the model computed on the remaining 
+    samples/batches.<br>
+    The samples/batches in the top right corner, yields high residuals and when 
+    eliminated lead to very different loadings. This may be a strong indication 
+    for these samples/batches to be outliers.<br>
+    More is to be found in the literature.<br>
+    <br>
+    <b>NB</b>. The calculation of the correct MSE requires the solving of an 
+    optimisation problem and this procedure may be very expensive. Therefore a 
+    requester asks the user if she/he wants to proceed.<br>
+    The same function calculates also the risk.</font></td>
+    <td width="571%" align="center" valign="top"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac9.jpg" width="541" height="460"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Risk plot">Risk plot</a></font></b><font face="Verdana"><br>
+This plot is available only when resampling methods (leave one out or bootstrap) 
+have been used to validate the model.<br>
+The risk 
+    function for dimension <i>F</i> is defined as<span lang="it">:<br>
+</span>
+    <img border="0" src="../../pics/Eq_risk.gif" width="666" height="70"></font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber8">
+  <tr>
+    <td width="50%" align="left" valign="top"><font face="Verdana">Thanks to the uniqueness properties of PARAFAC the models obtained by 
+    leaving out one or more sample should be &quot;identical&quot;. The sum of the 
+    congruences between two different models (the <i>r</i>th replicate of leave 
+    one out or bootstrap and the complete model) should be equal to <i>F</i> if 
+    they yield the same factors (provided that the permutational indeterminacy 
+    has been removed). <i>RF</i><sup>-1</sup> is a normalisation factor.<br>
+    <br>
+    The figure on the side shows the risk plot for models computed on the 
+    Fluorescence data set with 1 to 5 components.<br>
+    The 5 components model is less &quot;stable&quot; (i.e. the extracted components' 
+    loadings vary more depending on the composition of the data set employed to 
+    compute the model). It is not visible in this figure, but the risk for 6 
+    components is even higher (~0.038). The minimum is attained for 4 
+    components, which is the correct dimensionality for the problem<span lang="it"> 
+    at hand (Fluorescence data set)</span>.</font></td>
+    <td width="50%" valign="bottom"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac10.jpg" align="center" hspace="10" vspace="10" width="535" height="456"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="D-statistic on-line">D-statistic on-line</a></font></b><font face="Verdana"><br>
+<br>
+<span lang="da">The D-statistic can be computed in an on-line fashion by filling 
+in the incomplete sample/batch. It is possible then to detect the occurrence of 
+a fault during the evolution of the batch itself.<br>
+There are several options for filling in the batches, CuBatch supports two:
+<font color="#800000">'zero'</font> and <font color="#800000">'current 
+deviation'</font>. In the first one the sample/batch is treated as if it 
+proceded like the NOC samples/batches, in the second it is assumed that the 
+difference of the current batch from the NOC samples/batches remains constant 
+for the rest of the batch. For more info</span><span lang="it">rmation</span><span lang="da"> see literature.<br>
+</span><span lang="it">The fill-in method is asked every time the plot is 
+requested in the<font color="#800000"> 'advanced'</font> mode and <u>never</u></span><span lang="da"> </span>
+<span lang="it">in the <font color="#800000">'plant'</font> mode.</span><span lang="da"><br>
+The two figures show two possible evolutions, in figure a) no fault occurs, in 
+figure b) the fault occurs at the very beginning of the batch.</span></font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber14">
+  <tr>
+    <td width="50%"><font face="Verdana"><span lang="da">a)</span><img border="0" src="../../pics/resparafac25.jpg" align="top" hspace="10" vspace="6" width="546" height="458"></font></td>
+    <td width="50%"><font face="Verdana"><span lang="da">b)</span><img border="0" src="../../pics/resparafac26.jpg" align="top" hspace="10" vspace="6" width="545" height="451"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Q-statistic on-line">Q-statistic on-line</a></font></b><font face="Verdana"><br>
+&nbsp;</font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber15">
+  <tr>
+    <td width="52%" align="justify" valign="top"><font face="Verdana">
+    <span lang="da">The Q-statistic can be computed (as well as the D-statistic) 
+    in an on-line fashion by adequately filling in the incomplete batches (see 
+    the <a href="#D-statistic">D-statistics</a> for more details or the 
+    literature).<br>
+    This plot is started by the menu <font color="#800000">'Residuals'</font>-&gt;<font color="#800000">'Mode 
+    #: Time'</font>-&gt;<font color="#800000">'On-line'</font><br>
+    </span>
+    <img border="0" src="../../pics/resparafac27.jpg" hspace="10" vspace="6" width="449" height="174"><span lang="da"><br>
+    The evolution of the Q-statistic is displayed versus the time scalars.<br>
+    The confidence limits for the RSS-online are based on the Jackson and 
+    Mudholkar work.<br>
+    </span></font><span lang="da"><font face="Verdana">This plot is available 
+    (as the other &quot;on-line&quot; plots) only if the last mode is given name:
+    <font color="#800000">'Time'</font> (case insensitive)<br>
+&nbsp;</font></span></td>
+    <td width="48%" align="center" valign="top"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac23.jpg" align="center" hspace="10" vspace="6" width="545" height="456"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="SPE">SPE</a></font></b></p>
+<p><span lang="da"><font face="Verdana">The SPE is the Sum of Squares of the 
+Residuals calculated only at time <i>t</i>.<br>
+The evolution of the SPE is plot versus the scalars in the time mode.<br>
+The confidence limits are based again on the Jackson and Mudholkar work.<br>
+This plot is available (as the other &quot;on-line&quot; plots) only if the last mode is 
+given name: <font color="#800000">'Time'</font> (case insensitive)</font></span></p>
+<table border="1" cellspacing="1" width="100%" id="AutoNumber16">
+  <tr>
+    <td width="40%"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac27.jpg" width="449" height="174"></font></td>
+    <td width="60%"><span lang="da"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac24.jpg" hspace="10" vspace="10" width="546" height="459"></font></span></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+</body>
+</html>

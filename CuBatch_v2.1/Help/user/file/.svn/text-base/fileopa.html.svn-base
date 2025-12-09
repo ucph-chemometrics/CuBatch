@@ -1,0 +1,72 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Mozilla/4.7 [fr] (Win95; U) [Netscape]">
+   <title>tucker</title>
+</head>
+<body text="#000000" bgcolor="#ffcc33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<b><font face="Verdana,Helvetica,Arial" size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF OPA METHOD</font></b> 
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial"><b>Historic:</b>
+<br>
+<br>
+The Orthogonal Projection Approach (OPA) was set by F.C. Sanchez, D.L. Massart et al. in 1996
+<br>
+<br>
+<b>Aim:</b>
+<br>
+<br>
+Under the assumption that the studied mixture matrix is bilinear, the aim is to recover the responses of every component (chemical species) in the different orders of
+measurement: qualitative information, identification...etc (i.e. bilinear resolution of the data matrix)
+<br>
+<br>
+<b>Algorithm:</b>
+<br>
+<br>
+OPA uses the Alternating Least Squares (ALS) algorithm (Optional constraints are applied at each iteration) 
+<br><br>1- Initial estimates of C or S are obtained from OPA on a single matrix
+<br><br>2- From S coming from OPA, C is estimated with C = X.S.(ST.S)-1
+<br><br>3- C can be constrained according to selected constraints (=Cnew)
+<br><br>4- new S are then calculated according to Snew = XT.Cnew.(CnewT.Cnew)-1
+<br><br>5- Residuals are calculated: R = X - Cnew.SnewT
+<br><br>6- The Sum of squares of the residuals (SSR) and the change between 2 successive iterations are evaluated.
+<br><br>7- Go to step 1 till the maximum number of iterations is reached or till the change between 2 iterations is lower than a predefined threshold.
+<br>
+<br>
+<b>Code:</b>
+<br>
+<br>
+Matlab code is originally coming from the ChemoAC toolbox - Vrije Universiteit Brussel (VUB) - Belgium
+<br>
+<br>
+<p><b>Applications: </b>
+<br>
+<br>
+Batch process data, Chromatographic data ...
+<br>
+<br>
+<b>Dataset reference:</b> 
+<br>
+<br>
+VUBdatatest.mat
+<br>
+<br>
+<b>References:</b> 
+<br>
+<br>
+<br>[1] - F.C. Sánchez, J.Toft, B. Van den Bogaert, D.L. Massart, Anal. Chem., 68, 79-85 (1996)
+<br>[2] - F.C. Sánchez, B.G.M. Vandeginste, T.M. Hancewicz, D.L. Massart, Anal. Chem., 69, 1477-1484 (1997)
+<br>[3] - K. De Braekeleer, D.L. Massart, Chemom. Intell. Lab. Sys., 39, 127-141 (1997)
+<br>[4] - F.C. Sánchez, S.C. Rutan, M.D. Gil Garcia, D.L. Massart, Chemom. Intell. Lab. Sys., 36, 153-164 (1997)
+<br>[5] - S. Gourvénec, D.L. Massart, D.N. Rutledge, Chemom. Intell. Lab. Sys., 61, Issue 1-2, 51-61 (2002)
+
+<br>
+<br>
+<p><a href="../file/filepca.html"><img src="../../pics/Rewind24.gif" alt="Go to PCA description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

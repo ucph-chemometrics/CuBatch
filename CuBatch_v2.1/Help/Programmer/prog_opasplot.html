@@ -1,0 +1,57 @@
+<html>
+<HEAD>
+<TITLE>The Cubatch Programmer</TITLE>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="generator" CONTENT="Programmer's File Editor">
+<META NAME="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+<META NAME="Description" CONTENT="Cubatch Help">
+<META NAME="Keywords" CONTENT="Cubatch Help"
+<META NAME="Author" CONTENT="Sébastien Gourvénec">
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+
+<body bgcolor="#FFFFFF" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+<font size ='+2' face="Verdana,Helvetica,Arial" color="#000000"><U><B>Opasplot</B></font></U><br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000"><U>File</U>: opasplot.m
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000"><U>Location</U>: ..\Cubatch\model_OPA
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">This m-file is the file that is called for all plots related to OPA<br>
+<br>
+When the user wants to get a graphical result from the "Results " menu, this file is used.
+Both, the interfaced part to choose the parameters of the plot, and the plot itself are done through this m-file
+<br>
+<br>function opasplot(typ,spl,mi,mo,c,d);
+<br>
+<br><U>Inputs</U>:
+<table border="0" width="100%" cellspacing="0">
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">typ (stands for "type")				:</td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Type of the graphic that could chosen. Could be 'gra','mod','exv','res','xmo'</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">spl ("Plot Structure")					:</td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Contains all parameters and settings necessary to on plot(like for instance, colors,widths of lines ...etc)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">mi (<a href="prog_modelinstructure.html">ModelIn</a>)	:</td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Structure for inputs (before modelling step)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">mo (<a href="prog_modeloutstructure.html">ModelOut</a>)	:</td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Structure for outputs (after modelling step)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">c (<a href="prog_content.html">Content</a>)			:</td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Content object</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">d (<a href="prog_cbdataset.html">CBdataset</a>)		:</td><td><font face="Verdana,Helvetica,Arial" color="#000000"> CBdataset object</td></tr>
+</table><br>
+<br><U>Outputs</U>:
+<br>
+<br><U>Subroutines</U>
+<br>
+<br>
+<br><U>Author</U>: 
+<br>Sébastien Gourvénec
+<br>ChemoAC, V.U.B., Laarbeeklaan 103,
+<br>B-1090  Brussel
+<br>Belgium
+<br>Date: July 2002
+<br>    
+<br><U>Contact</U>: Sébastien Gourvénec: <A HREF="mailto:sebastien.gourvenec@vub.ac.be">sebastien.gourvenec@vub.ac.be</a>
+<br>
+<br><U>References</U>
+<br>
+
+
+</font>
+</body>
+</html>

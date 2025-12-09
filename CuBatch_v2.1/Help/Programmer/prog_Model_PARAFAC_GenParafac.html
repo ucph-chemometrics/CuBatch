@@ -1,0 +1,241 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\GenParafac.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b><a name="GenParafac">GenParafac</a></b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..\c</span>u<span lang="it">b</span>atch\<span lang="it">Model_PARAFAC\</span>private\GenParafac.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ [<i>A</i>,<i>B</i>,<i>C</i>,<i>Fit</i>,<i>it</i>,<i>FitStory</i>,<i>Time</i>,<i>ConvCond</i>,<i>LmSt</i><span lang="it">,<i>JackSV</i></span>] = GenParafac (<i>X</i>,<i>Fac</i>,<i>Options</i>,<span lang="it"><i>LM</i></span>,<i>Start</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Fits a PARAFAC model to a 3-way array.</span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>: <span lang="it">double array of data</span><br>
+<i>Fac</i>: <span lang="it">number of factors</span><br>
+<i>Options</i><span lang="it"> (optional)</span>: <span lang="it">see </span>
+<a href="prog_Model_PARAFAC_ParOptions.html"><span lang="it">PARO</span>ptions</a><br>
+<span lang="it"><i>LM</i></span><i><span lang="it"> </span></i><span lang="it">
+(optional)</span>: <span lang="it">0 if <i>Alternating Least Squares </i>(ALS), 
+1 if <i>Levenberg-Marquadt </i>(LM)</span><br>
+<i>Start<span lang="it"> </span></i><span lang="it">(optional)</span>:
+<span lang="it">cell vector with the initial estimations for the factors (each 
+element contains a matrix with the loadings in the corresponding mode).</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>A</i><span lang="it">,</span><i>B</i><span lang="it">,</span><i>C</i>:
+<span lang="it">loading matrices<br>
+<br>
+</span><i>Fit</i>(1)<span lang="it">: value of the loss function after 
+initialisation<br>
+</span><i>Fit</i>(<span lang="it">2</span>)<span lang="it">: value of the loss 
+function after fitting in the compressed space<br>
+</span><i>Fit</i>(<span lang="it">3</span>)<span lang="it">: value of the loss 
+function after fitting (refining) in the original space</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>it</i>(1) iterations in fitting<i><br>
+it</i>(2) iterations in refining the model<span lang="it"> </span>(if 
+compression is performed)<br>
+<i><br>
+FitStory</i>: values of the loss function along the iterations (only for the
+<span lang="it">LM</span> algorithm)<br>
+<i><br>
+Time(1) : </i>seconds used for the compression<i><br>
+Time(2) : </i>seconds used for the initialisation<i><br>
+Time(3) : </i>seconds used for the fitting of the model<i><br>
+Time(4) : </i>seconds used for the refining of the model<i><br>
+Time(5) : </i>total time employed</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>ConvCond</i>: met convergence criteria (only for <span lang="it">LM</span> 
+algorithm). See <span lang="it">
+<a href="prog_Model_PARAFAC_GNParafac.html">GNPARAFAC</a></span><br>
+<br>
+<i>LmSt</i>: values of the damping parameter along with the iterations (only for
+<span lang="it">LM</span> algorithm). See <span lang="it">
+<a href="prog_Model_PARAFAC_GNParafac.html">GNPARAFAC</a></span><br>
+<br>
+<span lang="it"><i>JackSV</i>: singular values of the Jacobian (only for LM 
+algorithm). See
+<a href="prog_Model_PARAFAC_GNParafac.html">GNPARAFAC</a></span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_PARAFACGNFit.html">Model_PARAFAC\PARAFACGNFit</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<span lang="it"><a href="#SVDF">svdf</a>, 
+<a href="#Tucker3">tucker3</a>, vec (returns vectorised argument)</span><br>
+<i>External</i>: 
+<a href="prog_Model_PARAFAC_Check.html">check</a>,
+<a href="prog_Model_PARAFAC_GenParafac.html">genparafac</a>,
+<a href="prog_Model_PARAFAC_GNParafac.html">gnparafac</a>,
+<a href="prog_Model_PARAFAC_InitPar.html">initpar</a>,
+<a href="prog_Nway_kr.html">kr</a>,
+<a href="prog_Nway_nshape.html">nshape</a>,
+<a href="prog_Nway_parafac.html">parafac</a>,
+<a href="prog_Model_PARAFAC_ParOptions.html">paroptions</a>,
+<a href="prog_Model_PARAFAC_Scale_factors.html">scale_factors</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 06-Jun-2002 20:08:52<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u></font></p>
+ 
+<p align="center">
+<font face="Verdana"><a href="#GenParafac"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font>
+</p>
+ 
+<hr>
+<p><font face="Verdana,Helvetica,Arial"><font size="+2"><b><span lang="it">
+<a name="Tucker3"><u>Tucker3</u></a></span></b></font><br>
+&nbsp;</font></p>
+
+<p><font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial">[<i>A</i>,<i>B</i>,<i>C</i>,<i>G</i>]=tucker3(<i>X</i>,<span lang="it"><i>F</i></span>,<i>maxit</i>);</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Description</u>:<br>
+SVD-based algorithm for finding the<span lang="it"> </span>parameters of the 
+three-way Tucker3 model when<span lang="it"> </span>the array as well as 
+parameters are complex<br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:<i> </i><span lang="it">3</span><i>-</i>way<br>
+<span lang="it"><i>F</i>: number of factors in the three modes<br>
+<i>maxit</i>: max number of iterations<br>
+</span>
+<br>
+<u>Outputs</u>: <br>
+<span lang="it"><i>A</i>,<i>B</i>,<i>C</i></span>: <span lang="it">loading 
+matrices<br>
+<i>G</i>: core</span><br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span>none<span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span>nshape (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+<span lang="it">Rasmus Bro &amp; Claus Andersson</span> <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->19-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15378" --> <br>
+<br>
+<u>Contact</u>: <span lang="it">Rasmus Bro</span>,
+<a href="mailto:gt@kvl.dk?subject=Cubatch"><span lang="it">rb</span>@kvl.dk</a> <br>
+<br>
+<u>References</u>
+</font>
+</p>
+
+<p align="center"><font face="Verdana"><a href="#GenParafac"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><font face="Verdana,Helvetica,Arial"><font size="+2"><b><span lang="it">
+<a name="SVDF"><u>SVDF</u></a></span></b></font><br>
+&nbsp;</font></p>
+
+<p><font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial">[<span lang="it"><i>u</i></span>,<span lang="it"><i>s</i></span>,<span lang="it"><i>v</i></span>]=<span lang="it">svdf</span>(<i>X</i>,<span lang="it"><i>F</i></span>);</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Description</u>:<br>
+Ran<span lang="it">k</span>-reduced SVD based on NIPALS (the power-method the 
+way is <span lang="it">actually </span>implemented here)<br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:<span lang="it"> matrix</span><br>
+<span lang="it"><i>F</i>: number of factors<br>
+</span>
+<br>
+<u>Outputs</u>: <br>
+</font>
+<font face="Verdana,Helvetica,Arial"><span lang="it"><i>u</i></span>,<span lang="it"><i>s</i></span>,<span lang="it"><i>v</i></span></font><font face="Verdana,Helvetica,Arial" color="#000000">:
+<span lang="it">see svd (MatLab buildin function)<br>
+<u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span>none<span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; none</span><br>
+<br>
+<u>Author</u>: <br>
+<span lang="it">Rasmus Bro &amp; Claus Andersson</span> <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->19-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15378" --> <br>
+<br>
+<u>Contact</u>: <span lang="it">Rasmus Bro</span>,
+<a href="mailto:gt@kvl.dk?subject=Cubatch"><span lang="it">rb</span>@kvl.dk</a> <br>
+<br>
+<u>References</u> <br>
+[<span lang="it">1</span>] - Faber N.M., Bro R., Hopke P.K., &quot;Recent 
+developments in CANDECOMP/PARAFAC algorithm, a critical review&quot;, Chemometrics 
+Intell. Lab. Systems, Vol 65, 2003, 119-137<br>
+<span lang="it">[2]</span> - Gill P.E., Murray W., Wright M.H., &quot;Practical 
+Optimization&quot;, (Academic Press: 1986).<br>
+</font>
+<font face="Verdana,Helvetica,Arial">[<span lang="it">3</span>] - Tomasi G. and 
+Bro R. &quot;Fitting the PARAFAC model&quot;, Comp.Stat.Data Anal., 2002, Submitted<br>
+&nbsp;</font></p>
+
+<p align="center"><font face="Verdana"><a href="#GenParafac"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<p>&nbsp;</p>
+</body>
+</html>

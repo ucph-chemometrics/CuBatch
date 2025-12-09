@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_PCA\private\msvd.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>msvd</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: CuBatch\Model_PCA\private\msvd.m</font>
+</p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana,Helvetica,Arial" color="#000000"> 
+  [<i>S</i>,<i>V</i>,<i>D</i>,<i>Xpredicted</i>] = msvd (<i>X</i>,<i>fn</i>,<i>center</i>,<i>conv</i>,<i>maxiter</i>);<br>
+  <br>
+  <u>Description</u>:<br>
+  svd(X) with missing data (Nipals algorithm)</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+  <br>
+  <u>Inputs</u>: <br>
+  <i>X</i>: (m x n) - data matrix with m objects and n variables<br>
+  <i>fn</i>: number of factors<br>
+  <i>center</i>: center - if center=1 - perform data centering<br>
+  <i>conv</i>: convergence criterion (optional, default 1e-10)<br>
+  <i>maxiter</i>: maximal number of iterations (optional, default 1000)<br>
+  </font> </p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Outputs</u>:<br>
+  <i>S</i>: left singular vectors<br>
+  <i>V</i>: diagonal matrix filled with singular values.<br>
+  <i>D</i>: right singular vectors<br>
+  <i>Xpredicte</i>d: data matrix reconstructed with fn factors<br>
+  </font> </p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+  <a href="prog_acpf.html">acpf</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+  <i>External</i>: <a href="prog_.html">inimiss</a><br>
+</font>
+</p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Author</u>: <br>
+  Beata Walczak (chemo toolbox): slightly modified by C. Durville<br>
+  ChemoAC, V.U.B., Laarbeeklaan 103, <br>
+  B-1090 Brussel <br>
+  Belgium <br>
+  <br>
+  <u>Last modified</u>: 15-Nov-2002 13:04:44<br>
+  <br>
+  <u>Contact</u>: Christophe Durville, <a href="mailto:cdurpp@ifrance.com?subject=Cubatch"> 
+  cdurpp@ifrance.com</a> <br>
+  <br>
+  <u>References</u><br>
+  </font> </p>
+</body>
+</html>

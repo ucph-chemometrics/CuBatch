@@ -1,0 +1,185 @@
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private
+END
+FacOptScale.m
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/FacOptScale.m
+END
+Plot_Partial_RSS_OnLine.m
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_Partial_RSS_OnLine.m
+END
+Plot_Landscape.m
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_Landscape.m
+END
+Plot_RIP.m
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_RIP.m
+END
+Plot_PRESS.m
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_PRESS.m
+END
+Calculate.m
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Calculate.m
+END
+ParOptions.m
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/ParOptions.m
+END
+Plot_Loadings.m
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_Loadings.m
+END
+swatld.m
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/swatld.m
+END
+ParJac.m
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/ParJac.m
+END
+SelectModel.m
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/SelectModel.m
+END
+GNLineSearch.m
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/GNLineSearch.m
+END
+Compute_Risk.m
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Compute_Risk.m
+END
+Plot_RMSE.m
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_RMSE.m
+END
+PFLoss.m
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/PFLoss.m
+END
+InitPar.m
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/InitPar.m
+END
+Plot_Risk.m
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_Risk.m
+END
+DLims.m
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/DLims.m
+END
+Plot_D_Statistic.m
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_D_Statistic.m
+END
+Scale_factors.m
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Scale_factors.m
+END
+CleanX.m
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/CleanX.m
+END
+InitModelIn.m
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/InitModelIn.m
+END
+Check.m
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Check.m
+END
+Plot_Explained_Variance.m
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_Explained_Variance.m
+END
+CheckPlotStruct.m
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/CheckPlotStruct.m
+END
+Plot_Partial_RSS.m
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_Partial_RSS.m
+END
+GNParafac.m
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/GNParafac.m
+END
+DefControls.m
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/DefControls.m
+END
+ParJacS.m
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/ParJacS.m
+END
+Plot_IMP.m
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/Private/Plot_IMP.m
+END

@@ -1,0 +1,91 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<HEAD>
+<TITLE>The Cubatch help : Frames definition for Menu-browsing</TITLE>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="generator" CONTENT="Programmer's File Editor">
+<META NAME="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+<META NAME="Description" CONTENT="Cubatch Help">
+<META NAME="Keywords" CONTENT="Cubatch Help"
+<META NAME="Author" CONTENT="Sébastien Gourvénec">
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+<body text="#000000" bgcolor="#ffcc33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<b><font face="Verdana,Helvetica,Arial" size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF OPA3D METHOD</font></b> 
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial"><b>Historic:</b>
+<br>
+<br>
+The Multivariate Curve Resolution (MCR) methods are a group of techniques which intend the recovery of response profiles (spectra, pH profiles, time profiles, elution profiles,....) of the components in an unresolved mixture obtained in evolutionary processes when no prior information is available about the nature and composition of these mixtures. 
+<br>MCR methods can be extended to the analysis of many types of experimental data including multiway data and non-evolutionary processes<br>
+<br>The historical evolution of MCR methods is the following:
+<br>- Extension to more than two components
+<br>- Target Factor Analysis and Iterative Target Factor Analysis Methods
+<br>- Local Rank Detection, Window Factor Analysis and Rank Annihilation derived methods
+<br>- Selection of pure (selective) variables based methods
+<br>- Alternating Least Squares methods
+<br>- Extension to higher order data
+<br>
+<br>
+<b>Aim:</b>
+<br>
+<br>
+Under the assumption that mixtures matrices are bilinear, the aim is to recover the responses of every component (chemical species) in the different orders of
+measurement: qualitative information, identification...etc
+<br>
+<br>
+<b>Algorithm:</b>
+<br><bR>The Multivariate Curve Resolultion uses Alternating Least Squares (ALS) algorithm (Optional constraints are applied at each iteration) 
+<br><br>1- Initial estimates of C or S are obtained from OPA on a single matrix
+<br><br>2- From S coming from OPA, C is estimated with C = X.S.(ST.S)-1
+<br><br>3- C can be constrained according to selected constraints (=Cnew)
+<br><br>4- new S are then calculated according to Snew = XT.Cnew.(CnewT.Cnew)-1
+<br><br>5- Residuals are calculated: R = X - Cnew.SnewT
+<br><br>6- The Sum of squares of the residuals (SSR) and the change between 2 successive iterations are evaluated.
+<br><br>7- Go to step 1 till the maximum number of iterations is reached or till the change between 2 iterations is lower than a predefined threshold.
+<br><br>
+This method concerns here the simultaneous analysis of a set of correlated data matrices: Three-way data analysis
+<br>It works under the assumption that every data matrix included in the simultaneous analysis is still bilinear, and that is the the most common situation in chemistry
+<br>It brings the following advantages:
+<br>a- Unique decompositions are easily achieved for trilinear data
+<br>b- Resolution local rank conditions are achieved in many situations for welldesigned experiments (unique solutions)
+<br>c- Rank deficiency problems can be more easily solved
+
+<br>
+<br>
+<b>Code:</b>
+<br>
+<br>
+- The code of OPA is originally coming from the ChemoAC toolbox (F.C Sanchez et al.)
+<br>- The code of ALS for unfolded matrices is originally coming from the team of R.Tauler (Es). It is freely available from http://www.ub.es/gesq/mcr/mcr.htm
+<br>
+<br>
+<p><b>Applications: </b>
+<br>
+<br>
+Batch process data, Chromatographic data ...
+<br>
+<br>
+<b>Dataset reference:</b> 
+<br>
+<br>
+VUBdatatest.mat
+<br>
+<br>
+<b>References:</b> 
+<br>
+<br>[1] - R. Tauler, D. Barcelo, Trends in analytical chemistry, 12, 319-327 (1993)
+<br>[2] - R. Tauler, B. Kowalski, S. Fleming, Anal. Chem., 65, 2040-2047 (1993)
+<br>[3] - R.Tauler, A.Smilde, B.Kowalski, Journal of Chemometrics, 9, 31-58 (1995)
+<br>[4] - A.de Juan, S.C.Rutan, R.Tauler, D.L.Massart, Anal. Chim. Acta, 346, 307-318 (1997)
+<br>[5] - R. Tauler, Chemom. Intell. Lab. Syst., 30, 133-146 (1995)
+<br>[6] - S. Gourvénec, C. Lamotte, P. Pestiaux, D.L. Massart, Applied Spectroscopy, in press (2002)
+
+<br>
+<br>
+<p><a href="../file/filetucker.html"><img src="../../pics/Rewind24.gif" alt="Go to Tucker description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\RecFac.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>RecFac</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\RecFac.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial">[<i>Recovery</i>,<i>Perm</i>] = RecFac(<i>Meas</i>,<i>a</i>,<i>b</i>,<i>c</i>,...,<i>A</i>,<i>B</i>,<i>C</i>,...)</font><font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+<br>
+<u>Description</u>:<br>
+</font><font face="Verdana,Helvetica,Arial">If <i>Meas</i> is
+<font color="#800000">'MSE'</font> the factors have to be previously ordered and 
+gives the mean square error between the first set of vectors and the second: the
+<i>m</i>-th element of the <i>n</i>-th row is the error for the <i>m</i>-th 
+vector in the <i>n</i>-th dimension (or loading matrix). <i><br>
+Perm</i> is in this case an identity matrix as this method does not seek the 
+correct order of the factors.<br>
+<br>
+If <i>Meas</i> is <font color="#800000">'MitBur'</font> the function checks all 
+the possible permutations of factors in the first set opting for the one having 
+the maximum average congruence with the second set. <i>Perm</i>, is the 
+corresponding permutation matrix<i>.</i> The recovery is given per factor and is 
+the cosine (congruence) between the component of the first set and the 
+corresponding ones in the second</font><font face="Verdana,Helvetica,Arial" color="#000000">.
+<br>
+<br>
+The number of factors in the two sets can be different, in the latter case the 
+set with the highest number of factors must come first. In such a case the 
+permutation matrix will be F x F, where F is the number of factors in the first 
+set. The resulting permutation will cause the exceeding factors in the 
+&quot;permuted&quot; matrices to be columns of zeros<span lang="it">.</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+<u>Inputs</u>: <br>
+<i>Meas</i>: type of quality of the recovery requested it can either be </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'MitBur'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+or </font><font face="Verdana,Helvetica,Arial" color="#800000">'MSE'</font><font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+<i>A</i>,<i>B</i>,<i>C</i>,...: set of factors 1<br>
+<i>a</i>,<i>b</i>,<i>c</i>,...: set of factors 2</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+</font>
+<font face="Verdana,Helvetica,Arial"><i>Recovery</i>: quality of the 
+recovery<br>
+<i>Perm</i>: permutation matrix</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_ValidateModel.html">ValidateModel</a><span lang="it">,
+<a href="prog_Model_PARAFAC_Compute_Risk.html">Model_PARAFAC\Compute_Risk</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>:<span lang="it"> NWay\NormIt</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21-Oct-2002 08:22:16<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

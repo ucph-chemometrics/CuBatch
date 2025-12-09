@@ -1,0 +1,42 @@
+F=3;
+n=1:30;
+
+A = [exp(-((n-15)/5).^2);exp(-((n-1)/10).^2);exp(-((n-21)/7).^2)]';
+subplot(2,3,1);plot(A),title(' 1^{st} mode');axis tight
+
+C1 = rand(4,3);
+subplot(2,3,2);plot(C1);title(' 3^{rd} mode cal')
+axis tight
+
+C2 = rand(2,3);
+subplot(2,3,3);plot(C2);title(' 3^{rd} mode test')
+axis tight
+
+H =orth(orth(rand(F))');
+
+P = [];
+
+X = [ ];
+for i = 1:size(C1,1),
+   P1(:,:,i) = orth(rand(7,F));
+   subplot(2,size([C1;C2],1),size([C1;C2],1) + i);plot(P1(:,:,i)*H),
+   title(sprintf(' 2^{nd} mode cal k = %i',i))
+   Xcal(:,:,i)=A*diag(C1(i,:))*(P1(:,:,i)*H)';
+   axis tight
+end,
+for i=1:size(C2,1),
+   P2(:,:,i) = orth(rand(7,F));
+   subplot(2,size([C1;C2],1),size([C1;C2],1) + i + size(C1,1))
+   plot(P2(:,:,i)*H),
+   title(sprintf(' 2^{nd} mode test k = %i',i))
+   Xtest(:,:,i)=A*diag(C2(i,:))*(P2(:,:,i)*H)';
+   axis tight
+end
+Xcal  = Xcal + randn(size(Xcal))*.01;
+Xtest = Xtest + randn(size(Xtest))*.01;
+
+Const = [1 0];
+[acal,hcal,ccal,pcal]     = parafac2(Xcal,F,Const);
+[atest,htest,ctest,ptest] = parafac2app(Xtest,F,Const,[],acal,hcal);
+
+

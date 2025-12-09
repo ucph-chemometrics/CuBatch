@@ -1,0 +1,464 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\ValidateModel.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b><a name="ValidateModel">ValidateModel</a></b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\Common\ValidateModel.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+<i>Validation</i> = ValidateModel(<i>FitFun</i>,<i>PredFun</i>,<i>X</i>,<i>Y</i>,<i>Factors</i>,<i>Method</i>,<i>PreProcess</i>,<i>Options</i>,<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+Validate a model (either in regression or  decomposition) 
+and saves the results in <a href="prog_modelout_structure.html#validation">ModelOut.validation</a>.<br>
+With respect to <a href="prog_FitModel.html">FitModel</a> some further 
+parameters are necessary and their number depend on the type (<i>Method</i>) of 
+validation chosen.<br>
+</font><font face="Verdana">&nbsp;</font><font face="Verdana" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i><a href="prog_FitModel.html#FitFun">FitFun</a></i>:<i> </i>function fitting the desired model<i>
+</i>to the data<i>.
+</i>It can be a string (for MatLab</font><sup><font color="#000000" face="Verdana">© </font>
+</sup><font face="Verdana" color="#000000">5.3 or superior) or&nbsp; 
+a function handle (for MatLab</font><sup><font color="#000000" face="Verdana">©</font></sup><font face="Verdana" color="#000000"> 
+6.x or superior).<br>
+<i>
+<a href="prog_FitModel.html#PredFun">PredFun</a></i>: function computing the predictions for the desired model<i>.
+</i>It can be a string (for MatLab</font><sup><font color="#000000" face="Verdana">© </font>
+</sup><font face="Verdana" color="#000000">5.3 or superior) or&nbsp; 
+a function handle (for MatLab</font><sup><font color="#000000" face="Verdana">©</font></sup><font face="Verdana" color="#000000"> 
+6.x or superior)<i>.<a href="../../Prova/Help/Programmer/prog_FitModel.html#FitFun">FitFun</a></i> and <i>
+&nbsp;</i>have specific requirements with respect to input and output<br>
+<i>X</i>: double array relative to the calibration set<i><br>
+Y</i>: double array relative to the calibration set (it must be empty if it is a 
+decomposition method)&nbsp; <i><br>
+Factors</i>:<i> </i>number of factors to extract (it can be a single number or a 
+vector depending on the desired model)</font></p>
+
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
+  <tr>
+    <td width="8%" style="line-height: 200%; margin-top: 0" valign="top">
+    <font face="Verdana"><i>
+    Method</i>:</font></td>
+    <td width="92%">
+    <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; line-height: 200%; margin-top: 0; margin-bottom: 0" bordercolor="#111111" width="41%" id="AutoNumber1" height="81">
+      <tr>
+        <td width="7%" height="6">
+        <font face="Verdana" color="#800000">'loo'</font></td>
+        <td width="10%" height="6" align="center"><span lang="it">
+        <font face="Verdana">=&gt;</font></span></td>
+        <td width="84%" height="6"><font face="Verdana">Leave 
+        One Out</font></td>
+      </tr>
+      <tr>
+        <td width="7%" height="25">
+        <font face="Verdana" color="#800000">'nboo'</font></td>
+        <td width="10%" height="25" align="center"><span lang="it">
+        <font face="Verdana">=&gt;</font></span></td>
+        <td width="84%" height="25"><font face="Verdana">Naïve 
+        Bootstrap</font></td>
+      </tr>
+      <tr>
+        <td width="7%" height="25">
+        <font face="Verdana" color="#800000">'rboo'</font></td>
+        <td width="10%" height="25" align="center"><span lang="it">
+        <font face="Verdana">=&gt;</font></span></td>
+        <td width="84%" height="25"><font face="Verdana">
+        Residuals Bootstrap</font></td>
+      </tr>
+      <tr>
+        <td width="7%" height="25">
+        <font face="Verdana" color="#800000">'test'</font></td>
+        <td width="10%" height="25" align="center"><span lang="it">
+        <font face="Verdana">=&gt;</font></span></td>
+        <td width="84%" height="25"><font face="Verdana">Test 
+        Set Validation</font></td>
+      </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+
+<p>
+<font face="Verdana" color="#000000"><i>PreProcess</i>: 
+structure with two fields: </font>
+<font face="Verdana" color="#800000">'modx'</font><font face="Verdana" color="#000000"> 
+and </font><font face="Verdana" color="#800000">'mody'</font><font face="Verdana" color="#000000">; 
+each of them is also a structure with two fields: </font>
+<font face="Verdana" color="#800000">'cen'</font><font face="Verdana" color="#000000"> 
+and </font><font face="Verdana" color="#800000">'scal'</font><font face="Verdana" color="#000000">.<i><br>
+</i></font><font face="Verdana" color="#800000">'modx'</font><font face="Verdana" color="#000000"> 
+defines the preprocessing relative to X, while </font>
+<font face="Verdana" color="#800000">'mody'</font><font face="Verdana" color="#000000"> 
+refers to Y. <br>
+The two fields </font><font face="Verdana" color="#800000">'cen'</font><font face="Verdana" color="#000000"> 
+and </font><font face="Verdana" color="#800000">'scal'</font><font face="Verdana" color="#000000"> 
+are vectors with the same number of elements as the modes of the relative array 
+(e.g. if X is 3-way <i>PreProcess.modx.cen </i>and <i>PreProcess.modx.scal</i> 
+must be 3 x 1 (or 1 x 3) vectors. For more information on the values that these 
+two vectors can be given check the help of nprocess (<a href="http://www.models.kvl.dk">n-way 
+toolbox</a>).<i><br>
+<br>
+Options</i>: if it is set to 1 
+<a href="../../Prova/Help/Programmer/prog_RecFac.html">RecFac</a> and 
+<a href="../../Prova/Help/Programmer/prog_PermFac.htm">PermFac</a> are applied 
+to remove the permutational indeterminacy between a model and all the replicates<br>
+</font></p>
+ 
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber2">
+  <tr>
+    <td width="8%" valign="top" style="line-height: 150%">
+    <font face="Verdana" color="#000000"> <i>
+    varargin</i>:</font></td>
+    <td width="92%" style="line-height: 150%">
+    <font face="Verdana" color="#000000">
+    additional inputs (e.g. Options, Constraints, etc) handled directly by <i>
+    FitFun</i> and <i>PredFun</i>.<br>
+    Depending on the <i>Method</i> the first one or two elements must be used 
+    for additional validation parameters:</font><ol>
+  <li><font face="Verdana"><i>Leave One Out</i>: no specific 
+  requirements are made on <i>varargin</i></font></li>
+  <li><font face="Verdana"><i>BootStrap</i>: the first element 
+  of varargin must be the number of replicates.</font></li>
+  <li><font face="Verdana"><i>Test Set Validation</i>: <i>
+  varargin{1}</i> is the index, within X, of the samples/batches (horizontal 
+  slabs) that compose the test set. <i>varargin{2}</i> are the model parameters, 
+  i.e. the structure </font>
+<font face="Verdana" color="#000000"> 
+  <a href="../../Prova/Help/Programmer/prog_modelout_structure.html#model">
+  ModelOut.model</a>.</font></li>
+</ol>
+
+    <p>&nbsp;</td>
+  </tr>
+</table>
+
+<p>
+<font face="Verdana">
+<br>
+</font>
+<font face="Verdana" color="#000000">
+<u><a name="Outputs">Outputs</a></u>: <br>
+<i>Validation_Results: </i>the results of the computations are stored 
+in a structure equal to <a href="prog_modelout_structure.html#validation">ModelOut.validation</a>. Depending on the chosen method some of the parameters 
+(such as Validation.xfactors{1:<i>n</i>} or Validation.core) are concatenated 
+along an <a href="../../Prova/Help/Programmer/prog_modelout_structure.html#§§">additional mode</a>. </font></p>
+ 
+<blockquote>
+
+<p>
+<font face="Verdana" color="#000000">E.g. Leave One Out Validation of 
+a PARAFAC model for a 3-way array leads to Validation.xfactors{1:<i>n</i>} 
+elements that are 3-way arrays.</font></p>
+ 
+
+</blockquote>
+
+<p>
+<font face="Verdana" color="#000000">In particular, in the Leave One Out 
+validation, for some of the parameters a further slab 
+along this additional mode is added, holding the predictions for the left out 
+samples/batches. <br>
+This means that Validation.xfactors{1} for a PARAFAC model with <i>F </i>
+factors, validated via </font>
+<font face="Verdana" color="#800000">'loo'</font><font face="Verdana" color="#000000"> 
+on an <i>I</i> x <i>J</i> x <i>K</i> array, has dimensions <i>I</i> x <i>F</i> x 
+(<i>I</i> + 1); i.e. <i>I</i> segments with only one sample excluded plus one 
+slab with the predictions.&nbsp; Validation.xfactors{2} and {3} have sizes of respectively <i>J</i> 
+x <i>F</i> x <i>I</i> and <i>K</i> x <i>F</i> x <i>I</i> <br>
+<br>
+The Explained Variance and 
+the RMSE in validation are not computed when BootStrap is applied.</font></p>
+ 
+<p>
+<font face="Verdana">
+<br>
+</font>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it"><a href="prog_Model_nPLS1_Calculate.html">Model_nPLS1\Calculate</a>,
+<a href="prog_Model_PARAFAC_Calculate.html">Model_PARAFAC\Calculate</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<a href="#Validate_Decomposition">Validate_Decomposition</a>,
+<a href="#Validate_Regression">Validate_Regression</a><br>
+<i>External</i>: 
+<a href="prog_DefineModelOut.html">definemodelout</a>,
+<a href="prog_FacPerm.html">facperm</a>,
+<a href="prog_PreProcess.html">preprocess</a>,
+<a href="prog_RecFac.html">recfac</a><br>
+</font></p>
+ 
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 02-Nov-2002 18:59:46<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+ 
+<p align="center"><font face="Verdana"><a href="#ValidateModel"> 
+<img
+ border="0" src="../../Prova/Help/pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><font face="Verdana"><u><font size="+2"><b>
+<a name="Validate_Decomposition">Validate_Decomposition</a></b></font></u><br>
+<br>
+</font><font face="Verdana" color="#0000FF">function </font>
+<i><font face="Verdana">Validation_Results</font></i><font face="Verdana" color="#000000"> = 
+Validate_Decomposition(<i>FitFun</i>,<i>PredFun</i>,<i>X</i>,<i>Factors</i>,<i>Method</i>,<i>PreProcess</i>,<i>Options</i>,<i>varargin</i>)
+<br>
+<br>
+<u>Description</u>:<br>
+Validates a model which decomposes the X in absence of a Y of predicted variables.
+<br>
+<br>
+<u>Inputs</u>: <br>
+The same as <a href="#Inputs">ValidateModel</a> <br>
+<br>
+<u>Outputs</u>: <br>
+The same as <a href="#Outputs">ValidateModel</a>. Only the fields referring to the X 
+array are filled in. <br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span><a href="#CleanX">CleanX</a><span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span>
+<a href="../../Prova/Help/Programmer/prog_DefineModelOut.html">
+DefineModelOut</a>, <a href="#Merge_Results">MergeResults</a>, NProcess (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> <br>
+<br>
+<u>References</u> </font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#ValidateModel"> 
+<img
+ border="0" src="../../Prova/Help/pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><font face="Verdana"><u><font size="+2"><b>
+<a name="Validate_Regression">Validate_Regression</a></b></font></u><br>
+</font><font face="Verdana" color="#000000">
+<br>
+</font><font face="Verdana" color="#0000FF">function </font>
+<i><font face="Verdana">Validation_Results</font></i><font face="Verdana" color="#000000"> = 
+ 
+Validate_<span lang="it">Regress</span>ion(<i>FitFun</i>,<i>PredFun</i>,<i>X</i>,<i>Factors</i>,<i>Method</i>,<i>PreProcess</i>,<i>Options</i>,<i>varargin</i>)&nbsp;
+<br>
+<br>
+<u>Description</u>:<br>
+Validates a regression model having X as the predictor matrix and Y as predicted variables.
+<br>
+<br>
+<u>Inputs</u>: <br>
+The same as <a href="#Inputs">ValidateModel</a> <br>
+<br>
+<u>Outputs</u>: <br>
+The same as <a href="#Outputs">ValidateModel</a>. <br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span><a href="#CleanX">CleanX</a><span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span>
+<a href="prog_DefineModelOut.html">DefineModelOut</a>, <a href="#Merge_Results">MergeResults</a>, NProcess (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> <br>
+<br>
+<u>References</u> </font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#ValidateModel"> 
+<img
+ border="0" src="../../Prova/Help/pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><u><b><font face="Verdana" size="+2"><a name="CleanX">CleanX</a></font></b></u><font face="Verdana"><br>
+&nbsp;</font></p>
+
+<p><font face="Verdana" color="#0000FF">function </font>
+<font face="Verdana">[<i>Flag</i>,<i>IndX</i>1,<i>IndX</i>2,<i>...IndXn</i>,...,<i>IndY</i>1,<i>IndY</i>2,<i>...IndYm</i>] 
+= CleanX(<i>X</i>,<i>Y</i>);</font><font face="Verdana" color="#000000"><br>
+<br>
+<u>Description</u>:<br>
+Extracts the indexes on <i>X</i> corresponding to slabs that are <u>not</u> 
+constituted <u>only</u> by missing values.<br>
+In case a <i>Y</i> is provided the horizontal slabs (i.e. the samples/batches) 
+that have only missing values either in <i>X</i> <u>or</u> in <i>Y</i> are 
+absent from these indexes.&nbsp; <i>Flag</i> is 1 in case any of the slabs had 
+to be removed. Otherwise it is 0.<br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:<i> n-</i>way array (where <i>n</i> &gt;= 2)<br>
+<i>Y</i>:<i> m-</i>way array (where <i>m</i> &gt;= 2)<br>
+The first mode of <i>X</i> and <i>Y</i> must have the same dimensions in the 
+first mode.<br>
+<br>
+<u>Outputs</u>: <br>
+<i>Flag</i>: is one in presence of at least one slab in either <i>X</i> or <i>Y</i> 
+containing only missing values<br>
+</font>
+<font face="Verdana"><i>IndX</i>1,<i>IndX</i>2,<i>...IndXn</i></font><font face="Verdana" color="#000000">: are the indexes in the<i> n-</i>dimensions 
+of <i>X</i>.<br>
+</font>
+<font face="Verdana"><i>IndY</i>1,<i>IndY</i>2,<i>...IndYm</i>:</font><font face="Verdana" color="#000000"> are the indexes in the<i> 
+m-</i>dimensions of <i>Y</i>.<br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span>none<span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span>nshape (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> <br>
+<br>
+<u>References</u> </font></p>
+
+<p align="center"><font face="Verdana"><a href="#ValidateModel"> 
+<img
+ border="0" src="../../Prova/Help/pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><font face="Verdana"><font size="+2"><b>
+<a name="Merge_Results"><u>MergeResults</u></a></b></font><br>
+</font><font face="Verdana" color="#000000"><br>
+<br>
+</font><font face="Verdana" color="#0000FF">function </font>
+<font face="Verdana"><i>Validation_Results_Out</i> = 
+MergeResults(<i>Validation_Results_In</i>,<i>Model_Parameters</i>,<i>NRep</i>,<i>u</i>,<i>v</i>,<i>i</i>,<i>N_HorSlabs</i>,<i>Options</i>,<i>PreProcess</i>,<i>Centre_Par_Y</i>,<i>Scale_Par_Y</i>,<i>Parameters_Reference</i>)</font><font face="Verdana" color="#000000">
+<br>
+<br>
+<u>Description</u>:<br>
+Copy the Results in the appropriate mode in<i> Validation_Results</i>. This 
+function is called only in case several replicates of the same model are 
+produced by the validation procedure (that is: Leave One Out and Bootstrap).<i> </i>
+<br>
+<br>
+<u>Inputs</u>: <br>
+<i>Validation_Results_In</i>:&nbsp; ModelOut.validation structure, empty or with 
+the results of the previous replicate in Validation.<br>
+<i><br>
+Model_Parameters</i>: results for the new replicate in Validation<br>
+<i><br>
+NRep</i>: total number of replicates; for </font>
+<font face="Verdana" color="#800000">'loo'</font><font face="Verdana" color="#000000"> 
+it is equal to <i>I</i>, while for </font>
+<font face="Verdana" color="#800000">'*boo'</font><font face="Verdana" color="#000000"> 
+is fixed by the user.<br>
+<i><br>
+u</i>: cell vector of doubles; <i>u{i}</i> holds the indexes for
+<i>Validation_Results_In, </i>in the sample/batches mode, for the <i>i</i>-th 
+replicate (they are general and applicable to </font>
+<font face="Verdana" color="#800000">'xfactors'</font><font face="Verdana" color="#000000">, </font>
+<font face="Verdana" color="#800000">'yfactors'</font><font face="Verdana" color="#000000">, 
+etc)</font></p>
+ 
+<p><font face="Verdana" color="#000000"><i>v</i>: cell vector of 
+doubles; <i>v{i}</i> holds the indexes for <i>Model_Parameters, </i>in the 
+sample/batches mode, for the <i>i</i>-th replicate (they are general and 
+applicable to </font><font face="Verdana" color="#800000">
+'xfactors'</font><font face="Verdana" color="#000000">, </font>
+<font face="Verdana" color="#800000">'yfactors'</font><font face="Verdana" color="#000000">, 
+etc). In other words it contains the indexes of the horizontal slabs (the number 
+of dimensions irrelevant) of a certain field of <i>Model_Parameters</i>&nbsp; to 
+be copied&nbsp; to the <i>u{i}</i> horizontal slabs of the corresponding field 
+of </font>
+<font face="Verdana"><i>Validation_Results_In.</i></font></p>
+ 
+<p><font face="Verdana" color="#000000"><br>
+<u>Outputs</u>: <br>
+The same as <a href="#Outputs">ValidateModel</a>. <br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span><a href="#CleanX">CleanX</a><span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span><a href="prog_RecFac.html">RecFac</a>,
+<span lang="it"><a href="prog_FacPerm.html">FacPerm</a></span>, NProcess (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> <br>
+<br>
+<u>References</u> </font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#ValidateModel"> 
+<img
+ border="0" src="../../Prova/Help/pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+</body>
+</html>

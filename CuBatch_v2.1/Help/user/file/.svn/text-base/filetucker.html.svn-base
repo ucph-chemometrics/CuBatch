@@ -1,0 +1,85 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>tucker</title>
+</head>
+<body text="#000000" bgcolor="#FFCC33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana">
+<b><font size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF TUCKER METHOD</font></b> </font> 
+<p><font face="Verdana"><b>Historic:</b> <br>
+  Tucker's model has been found by L.R. Tucker in 1966. Articles with applications 
+  appear in the 80th/90th years. It is called in the litterature &quot;Tucker&quot;, 
+  &quot;Tucker3&quot;, &quot;N-way PCA&quot;, etc... </font>
+<p><font face="Verdana"><b>Aim:</b> <br>
+  Tucker is an exploratory data analysis model . It is an extension of PCA for 
+  N-Way data, keeping the N-linear structure of the data, and so providing simultaneously 
+  summaries of main variations for the N modes of the data. More precisely, the 
+  aim is to find subspaces for each mode where projection of modalities are rendered 
+  faithfully.</font></p>
+<p> <font face="Verdana">It can be used as a multiplicative model in analysis of variance too.
+</font> </p>
+<p><font face="Verdana">A particular case of Tucker model is &quot;Tucker 2&quot; , where only some 
+  modes are reduced.</font></p>
+<p><font face="Verdana"><b>Criterion:</b> </font> </p>
+<ul>
+  <li><font face="Verdana">Find subspaces Fi which satisfy:</font></li>
+</ul>
+<p><font face="Verdana"><img src="../../pics/equations/tucker.gif" width="145" height="64"></font></p>
+<ul>
+  <li><font face="Verdana">for N=3 (3-way data sets), and with the usual unfolded notation, that is:<br>
+    <img src="../../pics/equations/tuckerdeplie.gif" width="205" height="81">
+  </font> 
+  </li>
+</ul>
+<ul>
+  <ul>
+    <li> <font face="Verdana">Ond set of the column-wise orthonormal matrix of size nxd.</font></li>
+    <li> <font face="Verdana">Tdef set of the tensors of size dxexf.</font></li>
+    <li> <font face="Verdana">A,B, C are called the loadings and G the core matrix.</font></li>
+  </ul>
+</ul>
+<p><font face="Verdana">the choice of the basis of Fi (i.e. the set of the columns of A,B,C) can be 
+  chosen with different manners: it is possible to rotate the core in order to 
+  minimise non-zero values in it.</font></p>
+<p><font face="Verdana"><b>Algorithm:</b> <br>
+  It is an iterative algorithm called <em>Alternating Least Square</em> in order 
+  to find N optimal subspaces. The idea is to fix N-1 loadings and to calculate 
+  the other by projection, alternatively. </font> </p>
+<p><font face="Verdana"><b>Code:</b> <br>
+  Here the code employed is the one of the n-way toolbox 2.01 of Rasmus Bro and 
+  Claus Andersson: <a href="http://www.models.kvl.dk/source/nwaytoolbox/">http://www.models.kvl.dk/source/nwaytoolbox/</a>
+</font> 
+<p><font face="Verdana">It is freely available. </font>
+<p><font face="Verdana"><b>Applications:</b> <br>
+  Chromatography, environmental analysis, pharmacology research, etc.... </font> 
+<p><font face="Verdana"><b>Dataset reference:</b> <br>
+  <a href="../dataref.html#predclim">predclim.mat </a>(X or Y) </font>
+<p><font face="Verdana"><b>References:</b> </font> 
+<p><font face="Verdana"><strong>Tucker L.R.</strong>, <em>some mathematical notes on three-mode factor 
+  analysis</em>, Psychometrika, 31,(1966), 279. </font> 
+<p><font face="Verdana"><strong>Kroonenberg P.M.</strong>, <em>Three-mode principal component analysis. 
+  theory and applications</em>, DSWO Press, Leiden, 1983. </font> </p>
+<p><font face="Verdana"><strong> Henrion R.</strong>,<em> N-way principal Component Analysis,. Theory 
+  algorithms and applications</em>, Chemometrics Intell. Lab. Syst, 25, (1994) 
+  1. </font> </p>
+<p><font face="Verdana"><strong>Franc A.</strong>,<em> Etude alg&eacute;brique des multitableaux: apports 
+  de l'analyse tensorielle</em>, PhD thesis, 1992, Universit&eacute; de Montpellier.
+</font> 
+</p>
+<p> <font face="Verdana"> <strong>Andersson C.A., Bro R.</strong>,<em> Improving the speed of multiway 
+  algorithms, part 1: tucker3</em>, Chemometrics Intell. Lab. Syst, Vol 42, Issues 
+  1-2, 1998, 93-103</font></p>
+<p> <font face="Verdana"> <strong>Andersson C.A., Bro R.</strong>, <em>The N-way Toolbox for Matlab</em>, 
+  Chemometrics Intell. Lab. Syst., Vol 52, 2000, 1-4</font></p>
+<p><font face="Verdana"><strong>Estienne F., Matthijs N., Massart D.L., Ricoux P., Leibovici D.</strong>, 
+  <em>Multivariate modelling of high dimentionnality electroencephalographic data</em>, 
+  Chemometrics Intell. Lab. Syst., Vol 58, Issue 1, 2001, 59-72 </font> </p>
+<p><font face="Verdana">&nbsp; </font> 
+<p><font face="Verdana"><a href="../win/wintucker.html"><img src="../../pics/Rewind24.gif" alt="Go to Tucker window description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

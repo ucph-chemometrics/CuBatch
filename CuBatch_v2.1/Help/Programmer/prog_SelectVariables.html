@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>CuBatch\SelectVariables.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>SelectVariables</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..</span>\CuBatch\SelectVariables.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Model</i> = SelectVariables (<i>Model</i>,<i>Way</i>);<br>
+<br>
+<u>Description</u>:<br>
+Opens the window for selecting variables in one of the loaded arrays X (and Y 
+when it is the case) and handles the corresponding events<span lang="it">.<br>
+The selection window is assigned the following application-defined data:<br>
+</span></font><span lang="it">
+<font face="Verdana,Helvetica,Arial" color="#800000">'Model'</font><font face="Verdana,Helvetica,Arial">: 
+the interim ModelIn structure</font><br>
+<font face="Verdana,Helvetica,Arial" color="#800000">'Handles'</font><font face="Verdana,Helvetica,Arial" color="#000000">: 
+window/object handles<br>
+</font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'IO': </font>
+<font face="Verdana,Helvetica,Arial">index in the X data structure</font></span><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>Model</i>: <a href="../Help/Programmer/prog_modelinstructure.htm">ModelIn</a> structure (at 
+the first call), NaN when handling callback events</font></p>
+
+<table border="1" cellspacing="1" width="100%" id="AutoNumber1">
+  <tr>
+    <td width="25%" align="center">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Way</i><span lang="it">, Value</span></font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">Array</span></font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it"><i>InOut</i> </span>
+    </font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">Figure's title</span></font></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">
+    <font color="#800000" face="Verdana,Helvetica,Arial">'In'</font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">X</span></font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">1</span></font></td>
+    <td width="25%" align="center"> 
+    <font color="#800000" face="Verdana,Helvetica,Arial">'<span lang="it">X
+    </span>Variables'</font></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">
+<font face="Verdana,Helvetica,Arial" color="#800000">'Out'</font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">Y</span></font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">2</span></font></td>
+    <td width="25%" align="center"> 
+    <font color="#800000" face="Verdana,Helvetica,Arial">'<span lang="it">Y
+    </span>Variables'</font></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center">
+<font color="#800000" face="Verdana,Helvetica,Arial">'Matrix'</font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">X</span></font></td>
+    <td width="25%" align="center"><font face="Verdana,Helvetica,Arial"><span lang="it">1</span></font></td>
+    <td width="25%" align="center"> 
+    <font color="#800000" face="Verdana,Helvetica,Arial">'Variables selection'</font></td>
+  </tr>
+</table>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u><br>
+Outputs</u>:<br>
+<i>Model</i>: <a href="../Help/Programmer/prog_modelinstructure.htm">ModelIn</a> structure<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_CuBatch.html">CuBatch</a>,
+<a href="prog_ExportData.html">ExportData</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_charwidth.html">charwidth</a>,
+<a href="prog_ctag.html">ctag</a>,
+<a href="prog_cval.html">cval</a>,
+<a href="prog_getcvdata.html">getcvdata</a>,
+<a href="prog_GuiNames.html">guinames</a>,
+<a href="prog_screensize.html">screensize</a>,
+<a href="prog_setcvdata.html">setcvdata</a>,
+<a href="prog_SkCell.html">skcell</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21-Oct-2002 04:20:58<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

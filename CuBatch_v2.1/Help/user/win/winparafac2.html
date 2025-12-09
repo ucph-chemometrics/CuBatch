@@ -1,0 +1,97 @@
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Sébastien Gourvénec">
+   <meta name="GENERATOR" content="Mozilla/4.7 [fr] (Win95; U) [Netscape]">
+   <title>winPARAFAC2</title>
+</head>
+<body text="#000000" bgcolor="#ffffcc" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana,Helvetica,Arial" color="#000000" size=+1><p><b><u>4 - PARAFAC2</u></b></font>
+<br><font face="Verdana,Helvetica,Arial" color="#000000">
+<bR>The PARAFAC2 model can be considered as an advanced variant of the normal PARAFAC1 model.
+<br>It handles slab-wise deviations between components in one mode as long as the cross-product of the components stays 
+reasonably fixed. This can be utilized for modeling chromatographic data with retention time shifts, modeling certain batch data of 
+varying length etc...
+<br>
+<br> See Bro, Kiers & Andersson, Journal of Chemometrics,1999, 13, 295-309 for details on application
+<br>& Kiers, ten Berge & Bro, Journal of Chemometrics, 1999, 13, 275-294, for details on the algorithm
+<br>
+<br>The PARAFAC2 model is given
+<br> 
+<br>Xk = A*Dk*(Pk*H)' + Ek, k = 1, .., K
+<br> 
+<br>Xk is a slab of data (I x J) in which J may actually vary with K.
+<br>K is the number of slabs.
+<br>A (I x F) are the scores or first-mode loadings.
+<br>Dk is a diagonal matrix that holds the k'th row of C in its diagonal.
+<br>C (K x F) is the third mode loadings.
+<br>H is an F x F matrix.
+<br>Pk is a J x F orthogonal matrix (J may actually vary from k to k).
+<br>The output here is given as a cell array of size J x F x K.
+<br>Thus, to get e.g. the second P write P(:,:,2), and to get the estimate of the second mode loadings at this
+second frontal slab (k = 2), write P(:,:,2)*H.
+<br>The matrix Ek holds the residuals.
+<br>
+<br>
+For a scientific overview of the method, click <a href="../file/fileparafac2.html">here</a>.
+<br>
+<br><br><B><U>IMPORTANT</U></B>: Please read carefully the following notes before trying to compute a PARAFAC2 model.
+<br><br>- The common mode has to be <B>the mode 1</B>(for situation in which slabs are from different sizes).
+<br>It means that your data can be re-arranged in certain cases. According the following example, Mode 1 and Mode 2 can be inverted before computing the PARAFAC2 model.
+<br><img SRC="../../pics/parafac2_figure0.jpg" height=350 width=630	 align=CENTER> 	
+<br>This is necessary since the mode 1 has to be common 
+Please note that this situation can have an influence on the <B>"Results" menu</B>. Mode 1 would corresponds in this particular case to the spectra-loadings although in the original data, the mode 1 is the time.
+And the same for the mode 2.
+
+<br><br>- If all slabs have similar size, X is an array: X(:,:,1) = X1; X(:,:,2) = X2; etc.(PARAFAC2 model is indeed also applicable with a "perfect" cube).  
+<br><br>- If the slabs have different size X is a cell array: X{1} = X1; X{2} = X2; etc.
+<br><br>- Please note also that the <b>Sample/Batch and the Variable user selection</b> are not developed in this version of CuBatch (and consequently are not working).
+<br> Default labels are given on all graphs. 
+<br>For mode 1: Var XX.
+<br>For mode 2: <I>"name of the matrix"</i>/Sam. XX
+<br>For mode 3: Mat. <I>"name of the matrix"</i>
+<br><br>- <B>WARNING: Time of computation</B> for PARAFAC2 models is sometimes <B>quite huge</B>. Do not worry !
+<br><br>
+<br>1- When pressing the "PARAFAC2" button in the "Factor Analysis" menu, the user gets this window.
+<br>
+<br>
+<img SRC="../../pics/windowparafac2.jpg" height=312 width=391 align=CENTER> 
+<br>
+<br>The field <B>"Factors"</B> corresponds to the number of factors for the PARAFAC2 model (Only one possible number, in opposition to the PARAFAC model).
+<br><br>Validation can be performed. If the user does not want cross-validation, then he has to click the proper field.
+<br><B>"Cross validation splitting in 7 segments"</B> can also be performed by also clicking the proper field.
+<br><br>In the menu, <B>"Preferences"</B> opens an other window.
+<br>
+<br>
+<img SRC="../../pics/windowparafac2bis.jpg" height=250 width=520 align=CENTER> 
+<br>
+<br>The user can choose between <B>"best"</B>, <B>"SVD"</B> or <B>"random"</B> for initialisation.
+<br>A rather slow initialization method is used per default but it pays to investigate in avoiding local minima.
+<br>Experience may point to faster methods (set initialisation to SVD or random)
+<br>- Best is the best of 10 runs of maximally 80 iterations (default)
+<br>- SVD stands fo Singular Value Decomposition.
+<br>- Random gives random numbers for initialisation.
+<br>
+<br>The <B>"Iteration limits"</B>(i.e. the maximum number of iterations) and the <B>"Convergence criteria"</B> are also parameters of the PARAFAC2 model that can be set through this window.
+<br>
+<br>
+Coming back to the first window, the button <B>"Set constraints"</B> opens also a window.
+<br>
+<br>
+<img SRC="../../pics/windowparafac2ter.jpg" height=180 width=450 align=CENTER> 
+<br>
+<br> 
+Constraints can be imposed for first and the third mode. The second mode is not included because constraints
+are not easily imposed in this mode
+<br>Available constraints are  nonnegativity, orthogonality, unimodality (and nonnegativity).
+<br>By default, the PARAFAC2 model is performed without any constraints.
+<br>
+<br><B>For more details about all constraints, see the proper literature.</B>
+<br>References are mentionned above or <a href="../file/fileparafac2.html">here</a>. 
+<br>
+<br>
+<a href="winparafac.html"><img src="../../pics/back24b.gif" alt="Back to PARAFAC" width="24" height="24" border="0"> <a href="winpca.html"><img src="../../pics/forward24b.gif" alt="Go to PCA" width="24" height="24" border="0"></a> 
+<p><a href="../factoranalysis.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

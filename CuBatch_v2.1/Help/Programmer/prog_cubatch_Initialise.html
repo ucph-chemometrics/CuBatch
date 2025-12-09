@@ -1,0 +1,201 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\Initialise.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Initialise</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\private\Initialise.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+ [<i>ModelIn</i>,<i>Content</i><span lang="it">,<i>X</i></span>] = Initialise (<i>Content</i>,<i>ModelIn</i>,<i>X</i>,<i>Xt</i>,<i>Xfil</i>,<i>Flags</i>,<span lang="it"><i>Matrices,Sizes</i></span>);<br>
+<br>
+<u><a name="Description">Description</a></u>:<br>
+Set or updates the informations stored in 
+<a href="../../Help/Programmer/prog_modelinstructure.htm">
+ModelIn</a>, <a href="../../Help/Programmer/Content.html">Content</a> and 
+<a href="../../Help/Programmer/prog_x.htm">X</a>.<br>
+<br>
+<br>
+<u>Inputs</u>: <br>
+<br>
+  </font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<table border="0" cellspacing="0" width="100%" id="AutoNumber1" style="border-collapse: collapse" bordercolor="#000000" cellpadding="0" height="761">
+  <tr>
+    <td width="21%" align="left" valign="top" height="34"><font face="Verdana">
+    <i>Content, ModelIn, X</i>:</font></td>
+    <td width="79%" align="left" valign="top" height="34"><font face="Verdana">
+    the current data structures </font><font face="Verdana" color="#000000"> <a href="prog_modelinstructure.htm">
+ModelIn</a>, <a href="Content.html">Content</a> and <a href="prog_x.htm">X</a></font></td>
+  </tr>
+  <tr>
+    <td width="21%" align="left" valign="top" height="342">
+    <font face="Verdana" color="#000000"><i>Xt</i>:</font></td>
+    <td width="79%" align="left" valign="top" height="342">
+    <font face="Verdana" color="#000000">cell vector where each cell is a new 
+    loaded data set<i>.</i> <br>
+    Two classes of data are supported as elements: double arrays and
+    <a title="CBDataSet Object" href="CBDataSet%20Object/prog_cbdataset.htm">
+    cbdatasets</a>.<br>
+    The treatment varies also depending on whether the data is &quot;single set&quot; or 
+    &quot;multiple set&quot;.</font><blockquote>
+      <table border="1" cellspacing="1" id="AutoNumber2" height="89">
+        <tr>
+          <td height="8" align="center"><font face="Verdana"><b>Class</b></font></td>
+          <td height="8" align="center"><font face="Verdana"><b>Type</b></font></td>
+          <td height="8">
+          <p align="center"><font face="Verdana"><b>Treatment</b></font></td>
+        </tr>
+        <tr>
+          <td height="25" rowspan="2"><font face="Verdana">Double</font></td>
+          <td height="7"><font face="Verdana">Single set</font></td>
+          <td height="7"><font size="2" face="Verdana">The data are given 
+          default labels. <br>
+          The first mode has <font color="#800000">'Sam.' </font>as default 
+          label, the others have <font color="#800000">'Var.'</font>. </font>
+          </td>
+        </tr>
+        <tr>
+          <td height="18"><font face="Verdana">Multiple set</font></td>
+          <td height="18"><font size="2" face="Verdana">The sizes of the single 
+          sets are passed with the <i>Sizes</i> (non optional) parameter. The 
+          name of the loaded sets are passed with <i>Matrices</i>.<br>
+          This additional information is then saved in the <font color="#800000">
+          'description' </font>(set names) and <font color="#800000">'userdata'</font> 
+          (set lengths) fields of the CBDataSet object created from the data.<br>
+          The labels in the combined mode (i.e. the first) are given in the form
+          <font color="#800000">'Var. #/ Var. #'</font> and the combined mode is 
+          given name <font color="#800000">'Mode a/Mode b'</font>.</font></td>
+        </tr>
+        <tr>
+          <td height="36" rowspan="2"><font face="Verdana">CBDataSet</font></td>
+          <td height="18"><font face="Verdana">Single set</font></td>
+          <td height="18"><font size="2" face="Verdana">Nothing is added or 
+          changed in the new data set. If the labels in the first mode are 
+          different from those already present in <i>X</i>, they are uniformated 
+          into the latters.</font></td>
+        </tr>
+        <tr>
+          <td height="18"><font face="Verdana">Multiple set</font></td>
+          <td height="18"><font size="2" face="Verdana">The list of single sets 
+          is  read via the <font color="#800000">
+          <a href="CBDataSet%20Object/prog_cbdataset.htm#Properties and Values">
+          'description'</a></font><a href="CBDataSet%20Object/prog_cbdataset.htm#Properties and Values"> 
+          field</a> while the sizes of the single sets are saved in the
+          <font color="#800000">
+          <a href="CBDataSet%20Object/prog_cbdataset.htm#Properties and Values">
+          'userdata'</a></font><a href="CBDataSet%20Object/prog_cbdataset.htm#Properties and Values"> 
+          field</a>.</font><p><font size="2" face="Verdana"><span lang="it"><b>
+          NB</b> If this parameter is produced via concatenation of more 
+          cbdatasets upon loading, the single files names (passed </span></font>
+          <font size="2" face="Verdana" color="#000000">with <i>Matrices</i><span lang="it">)
+          </span></font><font size="2" face="Verdana"><span lang="it">are 
+          automatically added to the corresponding </span></font>
+          <font size="2" face="Verdana" color="#000000"><span lang="it">labels 
+          in the combined mode and the combined mode itself </span>is given name <font color="#800000">'Mode a/Mode b'</font>.</font></td>
+        </tr>
+      </table>
+    </blockquote>
+    </td>
+  </tr>
+  <tr>
+    <td width="21%" align="left" valign="top" height="123">
+    <font face="Verdana" color="#000000"><i>Xfil</i><span lang="it">:</span></font></td>
+    <td width="79%" align="left" valign="top" height="123"><font face="Verdana">
+    cell vector of length two. <br>
+    <i>Xfil{1}</i> contains the name (full path) of the file holding the data<br>
+    <i>Xfil{2} </i>for single sets and multiple sets hold in&nbsp; a cbdataset 
+    object is the name of the array within file <i>Xfil{1}. <br>
+    </i>In the case of double/multiple sets the second element is disregarded.</font></td>
+  </tr>
+  <tr>
+    <td width="21%" align="left" valign="top" height="164">
+    <font face="Verdana" color="#000000"><i>Flags</i></font><font face="Verdana" color="#000000"><span lang="it">:</span></font></td>
+    <td width="79%" align="left" valign="top" height="164">
+    <font face="Verdana" color="#000000">vector of length <span lang="it">two</span>. </font>
+    <ol>
+      <li><font face="Verdana" color="#000000"><i>Flags</i>(1) is set to 1, all 
+      the data structures (i.e. <a href="prog_modelinstructure.htm">
+ModelIn</a>, <a href="Content.html">Content</a> and <a href="prog_x.htm">X</a>) 
+      are reinitialised<i>. </i></font></li>
+      <li><font face="Verdana" color="#000000"><i>Flags</i>(<span lang="it">2</span>) = 1 indicates 
+      that<i> </i>the loaded array is <span lang="it">made up of several 
+      arrays/cbdatasets loaded separately</span></font><font face="Verdana">. </font></li>
+    </ol>
+    </td>
+  </tr>
+  <tr>
+    <td width="21%" align="left" valign="top" height="33"><font face="Verdana">
+    <i>Matrices</i><span lang="it"> (optional)</span></font><font face="Verdana" color="#000000"><span lang="it">:</span></font></td>
+    <td width="79%" align="left" valign="top" height="33"><font face="Verdana">
+    name of the single sets constituing a &quot;multiple set&quot; data set.</font></td>
+  </tr>
+  <tr>
+    <td width="21%" align="left" valign="top" height="30"><font face="Verdana">
+    <i>Sizes<span lang="it"> </span></i><span lang="it">(optional)</span></font><font face="Verdana" color="#000000"><span lang="it">:</span></font></td>
+    <td width="79%" align="left" valign="top" height="30"><font face="Verdana">
+    vector holding the sizes of the single sets of a multiple set of class 
+    double</font></td>
+  </tr>
+</table>
+</font>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>ModelIn</i>: <span lang="it">ModelIn structure</span><br>
+<i>Content</i>: <span lang="it">Content data structure</span><br>
+<span lang="it"><i>X</i>: X data structure</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_CuBatch.html">CuBatch</a>,
+<a href="prog_ImportData.html">ImportData</a>,
+<a href="prog_PermuteWindow.html">PermuteWindow</a>, <span lang="it">
+ReshapeWindow, </span>
+<a href="prog_SelectSamples.html">SelectSamples</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>:
+<span lang="it">
+<a href="../../Help/Programmer/CBDataSet%20Object/prog_DSContent.html">DSContent</a></span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 26-Oct-2002 23:45:10<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

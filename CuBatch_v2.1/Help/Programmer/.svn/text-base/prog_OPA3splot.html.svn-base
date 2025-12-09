@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Programmer's File Editor">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta name="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+  <meta name="Description" CONTENT="Cubatch Help">
+  <meta name="Keywords" CONTENT="Cubatch Help">
+  <meta name="Author" CONTENT="Sébastien Gourvénec">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Cubatch126\Model_OPA3\OPA3splot.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>OPA3splot</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\CuBatch\Model_OPA3\OPA3splot.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ OPA3splot (<i>typ</i>,<i>spl</i>,<i>mi</i>,<i>mo</i>,<i>c</i>,<i>d</i>);<br>
+<br>
+<u>Description</u>:<br>
+This m-file is the file that is called for all plots related to OPA3D<br>
+<br>
+When the user wants to get a graphical result from the "Results " menu, this file is used.
+Both, the interfaced part to choose the parameters of the plot, and the plot itself are done through this m-file</font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<table border="0" width="100%" cellspacing="0">
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000"><i>typ (stands for "type")				:</i></td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Type of the graphic that could chosen. Could be 'gra','mod','exv','res','xmo'</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000"><i>spl ("Plot Structure")					:</i></td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Contains all parameters and settings necessary to on plot(like for instance, colors,widths of lines ...etc)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000"><i>mi (<a href="prog_modelinstructure.html">ModelIn</a>)	:</i></td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Structure for inputs (before modelling step)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000"><i>mo (<a href="prog_modeloutstructure.html">ModelOut</a>)	:</i></td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Structure for outputs (after modelling step)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000"><i>c (<a href="prog_content.html">Content</a>)			:</i></td><td><font face="Verdana,Helvetica,Arial" color="#000000"> Content object</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000"><i>d (<a href="prog_cbdataset.html">CBdataset</a>)		:</i></td><td><font face="Verdana,Helvetica,Arial" color="#000000"> CBdataset object</td></tr>
+</table><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_defaultplot.html">defaultplot</a>,
+<a href="prog_OPA3ACTIVATEPLOTS.html">opa3activateplots</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_couleur.html">couleur</a>,
+<a href="prog_GuiNames.html">guinames</a>,
+<a href="prog_OPA3DisplayInfo.html">opa3displayinfo</a>,
+<a href="prog_OPA3splot.html">opa3splot</a>,
+<a href="prog_setcvdata.html">setcvdata</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Sébastien Gourvénec <br>
+ChemoAC, V.U.B.<br>
+Laarbeeklaan 103 <br>
+B-1090 Brussels<br>
+Belgium <br>
+<br>
+<u>Last modified</u>: 06-Sep-2002 15:23:12<br>
+<br>
+<u>Contact</u>: Sébastien Gourvénec, <a href="mailto:sebastien.gourvenec@vub.ac.be?subject=Cubatch"> sebastien.gourvenec@vub.ac.be</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

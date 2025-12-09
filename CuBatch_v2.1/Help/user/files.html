@@ -1,0 +1,384 @@
+<!-- saved from url=(0022)http://internet.e-mail -->
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>files</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<u><b><font size=+1 face="Verdana, Arial, Helvetica">I&nbsp; Files</font></u></b>
+<br>
+<br>
+<img SRC="../pics/menusfiles.jpg" BORDER=0 height=220 width=380>
+<br>
+<br>
+<li><font face="Verdana,Helvetica,Arial"><b>Clear Session (Ctrl+N)</b></li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">"Clear Session" allows the user to start a new session (and clear the old one), meaning that everything that was done before is cleared and NOT SAVED.
+<br>
+<br>
+<li><font face="Verdana,Helvetica,Arial"><b>Open (Ctrl +O)</b></li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">With "Open" the user can load an existing model.
+<br>
+<br>
+<li><font face="Verdana,Helvetica,Arial"><b>Save (Ctrl +S)</b></li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Save allows the user to save a model. By "model" it is meant <a href="prog_modelinstructure.html">ModelIn</a> and <a href="prog_modeloutstructure.html">ModelOut</a> structures.
+If logged as an advanced user, the user is asked if he wants to save also the <a href="prog_x.html">X</a> structure.
+<br>
+<br>
+<li><font face="Verdana,Helvetica,Arial"><b>Import data from .mat file (Ctrl +I or Ctrl +B)</b></li>
+<br>
+<br>
+<img SRC="../pics/menusimport.jpg" BORDER=0 height=210 width=380>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">The function "import" allows the user to import 2 kinds of data:
+<br>- Single set means that only one matrix for X and one matrix for Y can be loaded.
+<br>- Multiple sets means that the user can load several matrices both for X and Y.
+<br>In the table below, the user can find what kind of data is supported par each method in this version of CuBatch:</font>
+<br>
+<br>
+&nbsp;
+<table width="95%" border="1">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="4"><font face="Verdana,Helvetica,Arial" color="#000000">Single Set</td>
+    <td colspan="4"><font face="Verdana,Helvetica,Arial" color="#000000">Multiple Set</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">Missing data</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">Data set ref</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">1D</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">2D</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">3D</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">ND</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">1D</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">2D</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">3D</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">ND</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td rowspan="6"><font face="Verdana,Helvetica,Arial" color="#000000">Factor Analysis</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">PCA</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html#matrice">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html#predclim">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html#bat">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">Matrice.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">OPA</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html#VUBdatatest">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">VUBdatatest.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">OPA 3D</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html#VUBdatatest">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">VUBdatatest.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">Tucker </td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html#predclim">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">donpolO3.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">Parafac</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+    fluorescence.mat</font></td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">Parafac2</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><a href="dataref.html#VUBdatatest">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">VUBdatatest.mat</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td rowspan="4"><font face="Verdana,Helvetica,Arial" color="#000000">Regression X</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">PLS</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">
+    <a href="dataref.html#fluorescence">yes</a></td>
+    <td>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+    <a href="dataref.html#fluorescence">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">fluorescence.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">N-PLS</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+    <a href="dataref.html#fluorescence">yes</a></td>
+    <td>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+    <a href="dataref.html#fluorescence">yes</a></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<font face="Verdana,Helvetica,Arial" color="#000000">fluorescence.mat</font></td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">IV-PCA</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">donclim.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">IV-Tucker</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">donclim.mat</td>
+  </tr>
+  <tr> 
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr> 
+    <td rowspan="4"><font face="Verdana,Helvetica,Arial" color="#000000">Regression Y</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">PLS</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes<font face="Verdana,Helvetica,Arial" color="#000000"><sup><a href="#1">1</a></sup></font></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes<sup><a href="#2">2</a></sup></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">fluorescence.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">N-PLS</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes<font face="Verdana,Helvetica,Arial" color="#000000"><sup><a href="#1">1</a></sup></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes<font face="Verdana,Helvetica,Arial" color="#000000"><sup><a href="#2">2</a></sup></font></td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000"><font face="Verdana,Helvetica,Arial" color="#000000">fluorescence.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">IV-PCA</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">donpolO3.mat</td>
+  </tr>
+  <tr> 
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">IV-Tucker</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">yes</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">no</td>
+    <td><font face="Verdana,Helvetica,Arial" color="#000000">donpolO3.mat</td>
+  </tr>
+</font>
+</table>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000"><sup><a name="1">1</a></sup>
+</font>the algorithm remains (n)PLS1: if Y is a matrix, its columns will 
+automatically be treated separately<p>
+<font face="Verdana,Helvetica,Arial" color="#000000"><sup><a name="2">2</a></sup> 
+as the Y is treated column-wise, a sample/batch having a missing value for a 
+certain Y-variable will be skipped in phase of modelling as well as validation 
+whenever a model concerning that variable is being computed</font><br>
+<br>
+
+<li><font face="Verdana,Helvetica,Arial"><b>Export</b></li>
+<br>
+<br>
+<img SRC="../pics/menusexport.jpg" BORDER=0 height=220 width=380>
+<br>
+<br>
+<ul><li><b><a name="Data to .mat file">Data to .mat file</a> (Ctrl +E)</b></li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Exports all data that were loaded as a *.mat file.
+These data are automatically saved in the folder "Data" in the common CuBatch directory.
+  <br>
+  If both X and Y are present it is asked initially from which one (or both) one 
+  desires to export the data.<br>
+  A subsequent requester asks whether one wants to export the whole array(s) - 
+  &quot;data set&quot; - or only part of it.<br>
+  In the figure that opens after it is possible to choose samples/batches and 
+  variables in one or both of the arrays in memory. Once the choice is made the 
+  user shall just press proceed and select the file to export to. The two 
+  variables, when present will automatically be named </font></font></font>
+  </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'X'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+  and </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'Y'</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">(the &quot;internal&quot; data set 
+  name is not affected).<br>
+<br>
+<li><font face="Verdana,Helvetica,Arial"><b>Plot (Ctrl +W)</b></li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Exports plots as jpg or bmp or whatever.
+These plots are automatically saved in the folder "Plots" in the common CuBatch directory.
+<br>
+<br>
+<li><font face="Verdana,Helvetica,Arial"><b>Report to .txt file (Ctrl +R)</b></li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Exports informations about data, algorithms, settings, results...etc as a *.txt file.
+These reports are automatically saved in the folder "Reports" in the common CuBatch directory.
+<br>
+<br>
+</ul>
+<li><font face="Verdana,Helvetica,Arial"><b>Print (Ctrl +P)</b> </li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Prints the current CuBatch window.
+<br>
+<br>
+<li><font face="Verdana,Helvetica,Arial"><b>Exit (Ctrl +Q)</b> </li>
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Exit CuBatch (and not Matlab)
+<p>&nbsp;
+<p><font face="Verdana, Arial, Helvetica, sans-serif"><a href="userstart.html"><img src="../pics/back24b.gif" alt="Back to Introduction" width="24" height="24" border="0"></a> 
+  <a href="edit.html"><img src="../pics/forward24b.gif" alt="Go to Edit" width="24" height="24" border="0"></a></font> 
+</body>
+</html>

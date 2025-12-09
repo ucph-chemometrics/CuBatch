@@ -1,0 +1,159 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>CuBatch\EditLabels.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b><a name="EditLabels">EditLabels</a></b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..</span>\CuBatch\EditLabels.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Cont</i> = EditLabels (<i>Content</i>);<br>
+<br>
+<u>Description</u>:<br>
+  Opens a window to edit the additional information about<span lang="it"> the</span> array (either 
+single or multiple set) <span lang="it">associated to </span><i>Content</i><span lang="it">&nbsp;
+</span>and handles the corresponding events.<br>
+<span lang="it">The following application-defined data are assigned to the 
+figure</span><br>
+</font><font face="Verdana"><span lang="it"><font color="#800000">Handles</font>:<i> </i>structure with the handles to the menus<i><br>
+</i><font color="#800000">Content</font>:<i> </i>interim <i>Content</i></span></font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>Content</i>: <span lang="it">it can be</span> 
+<a href="../Help/Programmer/Content%20Object/prog_Content.html">Content</a> 
+object<span lang="it"> or NaN. In the former case it is the data structure that 
+is to be edited</span>. <span lang="it">In the latter, the function operates as 
+a callback function</span></font><span lang="it"><font face="Verdana" color="#000000"> 
+and the code to</font></span><font face="Verdana"> execute is 
+determined by the <font color="#800000">'tag'</font> of the callback object<span lang="it">.</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Cont</i>: Insert description<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_CuBatch.html">CuBatch</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<a href="#MakeLab">MakeLab</a>, <a href="#DefMenus">DefMenus</a><br>
+<i>External</i>: 
+<a href="prog_cenwindow.html">cenwindow</a>,
+<a href="prog_ctag.html">ctag</a>,
+<a href="prog_getcvdata.html">getcvdata</a>,
+<a href="prog_GuiNames.html">guinames</a>,
+<a href="prog_setcvdata.html">setcvdata</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21-Oct-2002 05:05:22<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+
+<hr>
+
+<p><u><b><font face="Verdana" size="5"><a name="DefMenus">DefMenus</a></font></b></u><font face="Verdana"><br>
+<br>
+</font><font face="Verdana" color="#0000FF">function</font><font face="Verdana" color="#000000">
+<i>Han = </i>DefMenus(<i>h</i>,<i>Content</i>)<br>
+<u><br>
+Description</u><span lang="it">:</span> <br>
+Creates EditLabels-windows' menus.<br>
+<br><U>Inputs</U>:
+<br><i>h</i>: EditLabels window handle<br>
+</font><font face="Verdana"><i>Content</i>:
+<a href="../Help/Programmer/Content%20Object/prog_Content.html">Content</a> object passed as a 
+parameter to <a href="#EditLabels">EditLabels</a>. </font></p>
+<p><font face="Verdana,Helvetica,Arial" color="#000000"><u>Outputs</u>: <br>
+<i>Han</i>: Handles to the menus in the EditLabels window</font></p>
+<p><font face="Verdana,Helvetica,Arial" color="#000000"><u>Subroutines</u><span lang="it">:</span>
+<br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; n</span>one&nbsp;&nbsp;&nbsp;
+<span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span>
+<a href="prog_GuiNames.html">guinames</a></font></p>
+<p><font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21 Oct. 2002 <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> </font></p>
+<p align="center"><font face="Verdana"><a href="#EditLabels">
+<img border="0" src="../Help/pics/Up24b.gif" width="24" height="24"></a></font></p>
+
+<hr>
+
+<p><font face="Verdana"><font size="5"><b><a name="MakeLab"><u>MakeLab</u></a></b></font><br>
+</font><font face="Verdana" color="#0000FF"><br>
+function</font><font face="Verdana" color="#000000">
+<i>Labs = </i>DefMenus(<i>Content</i>)<br>
+<u><br>
+Description</u><span lang="it">:</span> <br>
+Creates a cell array of chars out of the raw (from an ASCII file) content of a 
+file.<br>
+Each row corresponds to an element of the final cell vector of chars.<br>
+It is used when the &quot;import from .txt&quot; menu is applied.<br>
+<br><U>Inputs</U>:
+<br>
+</font><font face="Verdana"><i>Content</i>: raw content (as chars) of a loaded 
+file. </font></p>
+<p><font face="Verdana,Helvetica,Arial" color="#000000"><u>Outputs</u>: <br>
+<i>Labs</i>: </font><font face="Verdana,Helvetica,Arial">Cell vector of chars 
+containing the strings</font></p>
+<p><font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21 Oct. 2002 <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> </font></p>
+<p align="center"><font face="Verdana"><a href="#EditLabels">
+<img border="0" src="../Help/pics/Up24b.gif" width="24" height="24"></a></font></p>
+
+</body>
+</html>

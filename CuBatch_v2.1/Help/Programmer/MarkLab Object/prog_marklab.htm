@@ -1,0 +1,334 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="it">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>New Page 0</title>
+</head>
+
+<body>
+
+<p><font face="Verdana"><u><b><font size="5"><a name="Marklab">Marklab</a> 
+object</font></b></u></font></p>
+<p><font face="Verdana"><u>File</u>: marklab.m<br>
+<u>Location</u>: ..\cubatch\@marklab<br>
+<br>
+<font color="#0000FF">function</font> <i>MarkLab</i> = MarkLab(<i>Labels</i>,<i>Markers</i>)<br>
+<br>
+<u>Inputs</u><br>
+<i>Labels</i>: single label object or a cell vector of label objects (in case of 
+multi-way arrays).<br>
+<i>Marker</i>: char array. Each row defines a marker for when the corresponding 
+element (i.e. a slab in the array) is assigned to a certain category.</font></p>
+<p><font face="Verdana"><u>Outputs<br>
+</u><i>MarkLab</i>: marklab object<br>
+<br>
+<u>Description<br>
+</u>Creator function for the marklab object based on the
+<a href="../Label%20Object/prog_Label.htm">label</a> object.<br>
+The number of rows of <i>MarkLab </i>corresponds to the number of &quot;modes&quot; while 
+the number of columns refers to the different possible categories.<br>
+Having the label object <i>Labels</i>:</font></p>
+<blockquote>
+<p><font face="Verdana"><i>Labels </i>= label(1:10,<font color="#800000">'Sam'</font>,[],<font color="#800000">''</font>,<font color="#800000">'Samples'</font>);</font></p>
+</blockquote>
+<p><font face="Verdana">and two possible assignments: calibration set and test 
+set, signalled respectively by the markers:</font></p>
+<blockquote>
+<p><font face="Verdana"><i>Markers = </i>[<font color="#800000">' C '</font>;<font color="#800000">' 
+T '</font>]; </font></p>
+</blockquote>
+<p><font face="Verdana">A marklab object can be defined as following.</font></p>
+<blockquote>
+<p><font face="Verdana">»<i> MarkLab</i> = MarkLab(<i>Labels</i>,<i>Markers</i>)<br>
+</font><font face="Courier">MarkLab = <br>
+<br>
+marklab object: 1-by-2</font></p>
+</blockquote>
+<p><font face="Verdana">The labels (marked or unmarked) can be visualised by</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab.labels<br>
+<br>
+</font><font face="Courier">ans =</font><font face="Verdana"><br>
+<br>
+</font><font face="Courier">&nbsp;&nbsp;&nbsp; Sam 1 <br>
+&nbsp;&nbsp;&nbsp; Sam 2 <br>
+&nbsp;&nbsp;&nbsp; Sam 3 <br>
+&nbsp;&nbsp;&nbsp; Sam 4 <br>
+&nbsp;&nbsp;&nbsp; Sam 5 <br>
+&nbsp;&nbsp;&nbsp; Sam 6 <br>
+&nbsp;&nbsp;&nbsp; Sam 7 <br>
+&nbsp;&nbsp;&nbsp; Sam 8 <br>
+&nbsp;&nbsp;&nbsp; Sam 9 <br>
+&nbsp;&nbsp;&nbsp; Sam 10</font></p>
+</blockquote>
+<p><font face="Verdana">The syntax for the marklab object is somewhat unusual.<br>
+To select (that is, to assign a certain label to a given category:</font></p>
+<ul>
+  <li><font face="Verdana">MarkLab(1:4:10).sel = 2;<br>
+  assigns the labels 1, 5 and 9 to the test set (marked by a
+  <font color="#800000">' T '</font>), i.e. to category 2. Yielding </font></li>
+</ul>
+<blockquote>
+<p><font face="Courier">T Sam 1 <br>
+&nbsp; Sam 2 <br>
+&nbsp; Sam 3 <br>
+&nbsp; Sam 4 <br>
+T Sam 5 <br>
+&nbsp; Sam 6&nbsp; <br>
+&nbsp; Sam 7 <br>
+&nbsp; Sam 8 <br>
+T Sam 9 <br>
+&nbsp; Sam 10</font></p>
+</blockquote>
+<ul>
+  <li>MarkLab(2:4:10).sel = 1;<br>
+  yields<p><font face="Courier">T Sam 1 <br>
+  C Sam 2 <br>
+&nbsp; Sam 3 <br>
+&nbsp; Sam 4 <br>
+  T Sam 5 <br>
+  C Sam 6&nbsp; <br>
+&nbsp; Sam 7 <br>
+&nbsp; Sam 8 <br>
+  T Sam 9 <br>
+  C Sam 10</font></p>
+  </li>
+</ul>
+<p><font face="Verdana">To deselect:</font></p>
+<ul>
+  <li><font face="Verdana">MarkLab(5).desel = 2;<br>
+  deselect (only from category 2) object 5, obtaining </font></li>
+</ul>
+<blockquote>
+<p><font face="Courier">T Sam 1 <br>
+C Sam 2 <br>
+&nbsp; Sam 3 <br>
+&nbsp; Sam 4 <br>
+&nbsp; Sam 5 <br>
+C Sam 6&nbsp; <br>
+&nbsp; Sam 7 <br>
+&nbsp; Sam 8 <br>
+T Sam 9 <br>
+C Sam 10</font></p>
+</blockquote>
+<p><font face="Verdana">If one had used instead</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab(5).desel = 1; </font></p>
+</blockquote>
+<p><font face="Verdana">no difference could have been observed as label 5 do not 
+belong to category one.<br>
+If no assignment is made MarkLab.sel returns the position of the labels that 
+have been assigned:</font></p>
+<blockquote>
+<p><font face="Courier">ans =<br>
+<br>
+&nbsp;&nbsp;&nbsp; 1<br>
+&nbsp;&nbsp;&nbsp; 2<br>
+&nbsp;&nbsp;&nbsp; 6<br>
+&nbsp;&nbsp;&nbsp; 9<br>
+&nbsp;&nbsp;&nbsp; 10</font></p>
+</blockquote>
+<p>As to yield the positions for the different categories, braces are necessary:</p>
+<blockquote>
+<p><font face="Verdana">»</font> MarkLab.sel{1}<br>
+<font face="Courier">ans =<br>
+<br>
+&nbsp;&nbsp;&nbsp; 2<br>
+&nbsp;&nbsp;&nbsp; 6<br>
+&nbsp;&nbsp;&nbsp; 10</font></p>
+</blockquote>
+<p><font face="Verdana">and </font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab.sel{2}</font><br>
+<font face="Courier">ans = </font></p>
+<p><font face="Courier">&nbsp;&nbsp;&nbsp; 1<br>
+&nbsp;&nbsp;&nbsp; 9</font></p>
+</blockquote>
+<p>I<font face="Verdana">t is also possible to extract the number of selected 
+elements for the different categories</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab.dims<br>
+</font><font face="Courier">ans =<br>
+<br>
+&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp;&nbsp; 2</font></p>
+</blockquote>
+<p><font face="Verdana">MarkLab.dims(1), MarkLab.dims(2) are also valid, and the 
+index refers to the category again.</font></p>
+<p><font face="Verdana">In case of multi-way arrays the following example shows 
+how to create a &quot;multidimensional&quot; marklab object:</font></p>
+<blockquote>
+<p><font face="Verdana">» Lab1 = label(1:10,<font color="#800000">'Var.'</font>,[],<font color="#800000">''</font>,<font color="#800000">'Mode 
+2'</font>);<br>
+»
+Lab2 = label(1:8,<font color="#800000">'Var.'</font>,[],<font color="#800000">''</font>,<font color="#800000">'Mode 
+3'</font>);</font></p>
+<p><font face="Verdana">» Marklab = MarkLab({Lab1,Lab2},Markers);</font></p>
+</blockquote>
+<p><font face="Verdana">Braces are necessary (right after the marklab object 
+name) to define to which dimension the selection is referring. So</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab{2}(1:2:8).sel = 2;</font></p>
+</blockquote>
+<p><font face="Verdana">&quot;assigns&quot; the variables in position 1, 3, 5 and 7 of the 
+second mode to the second category.<br>
+The labels becoming:</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab{2}.labels</font><font face="Courier"><br>
+<br>
+ans =<br>
+<br>
+&nbsp;&nbsp;&nbsp; T Var. 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 2<br>
+&nbsp;&nbsp;&nbsp; T Var. 3<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 4<br>
+&nbsp;&nbsp;&nbsp; T Var. 5<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 6<br>
+&nbsp;&nbsp;&nbsp; T Var. 7<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 8</font></p>
+</blockquote>
+<p><font face="Verdana">the subreferences .dims and .sel are still available but 
+they return, unless otherwise specified, cell vectors where each element refers 
+to one mode:</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab.sel{2}<br>
+</font><br>
+<font face="Courier">ans = <br>
+<br>
+&nbsp;&nbsp;&nbsp; []&nbsp;&nbsp;&nbsp;&nbsp; [4x1 double]</font></p>
+</blockquote>
+<p><font face="Verdana">In order to refer to one mode only (here the second), 
+three subreferences are required: the mode (first braces), the required 
+information (ex. .sel) and the category (here 2)</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab{2}.sel{2}</font><br>
+<font face="Courier"><br>
+ans =<br>
+<br>
+&nbsp;&nbsp;&nbsp; 1<br>
+&nbsp;&nbsp;&nbsp; 3<br>
+&nbsp;&nbsp;&nbsp; 5<br>
+&nbsp;&nbsp;&nbsp; 7</font></p>
+</blockquote>
+<p><font face="Verdana">This choice was done to facilitate the use of marklab 
+objects for (almost direct) indexing.<br>
+If one makes the additional selection (so that variables are selected both in 
+the first and in the second mode)</font></p>
+<blockquote>
+<p><font face="Verdana">MarkLab{1}(1:3:10).sel = 2;</font></p>
+</blockquote>
+<p><font face="Verdana">An index can be defined by</font></p>
+<blockquote>
+<p><font face="Verdana">Ind = MarkLab.sel{2};</font></p>
+</blockquote>
+<p><font face="Verdana">If the matrix corresponding to the MarkLab object&nbsp; 
+is X = [1:10]'*[1:8];</font></p>
+<p><font face="Verdana">The selection of the &quot;selected&quot; submatrix may come as:</font></p>
+<blockquote>
+<p><font face="Verdana">»</font> X(Ind{:})<br>
+<font face="Courier">ans =</font><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <font face="Courier">1&nbsp;&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp;&nbsp; 
+5&nbsp;&nbsp;&nbsp;&nbsp; 7<br>
+&nbsp;&nbsp;&nbsp; 4&nbsp;&nbsp;&nbsp; 12&nbsp;&nbsp;&nbsp; 20&nbsp;&nbsp;&nbsp; 
+28<br>
+&nbsp;&nbsp;&nbsp; 7&nbsp;&nbsp;&nbsp; 21&nbsp;&nbsp;&nbsp; 35&nbsp;&nbsp;&nbsp; 
+49<br>
+&nbsp;&nbsp; 10&nbsp;&nbsp;&nbsp; 30&nbsp;&nbsp;&nbsp; 50&nbsp;&nbsp;&nbsp; 70</font></p>
+</blockquote>
+<p><font face="Verdana">An equivalen results could be obtained by:</font></p>
+<blockquote>
+<p><font face="Verdana">» X(MarkLab{1}.sel{2},MarkLab{2}.sel{2})</font><font face="Courier"><br>
+ans =</font><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <font face="Courier">1&nbsp;&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp;&nbsp; 
+5&nbsp;&nbsp;&nbsp;&nbsp; 7<br>
+&nbsp;&nbsp;&nbsp; 4&nbsp;&nbsp;&nbsp; 12&nbsp;&nbsp;&nbsp; 20&nbsp;&nbsp;&nbsp; 
+28<br>
+&nbsp;&nbsp;&nbsp; 7&nbsp;&nbsp;&nbsp; 21&nbsp;&nbsp;&nbsp; 35&nbsp;&nbsp;&nbsp; 
+49<br>
+&nbsp;&nbsp; 10&nbsp;&nbsp;&nbsp; 30&nbsp;&nbsp;&nbsp; 50&nbsp;&nbsp;&nbsp; 70</font></p>
+</blockquote>
+<p><font face="Verdana">A subreference like </font></p>
+<p><font face="Verdana">MarkLab.sel</font></p>
+<p><font face="Verdana">yields in this example a cell vector containing the 
+index for the elements (in the corresponding modes) that have been assigned to 
+any category. Hence, by additionally selecting:</font></p>
+<blockquote>
+<p><font face="Verdana">» MarkLab{1}(2:3:10).sel = 1;<br>
+» MarkLab{1}.labels<br>
+</font><font face="Courier">&nbsp;&nbsp;&nbsp; ans =<br>
+<br>
+&nbsp;&nbsp;&nbsp;
+T Var. 1 <br>
+&nbsp;&nbsp;&nbsp;
+C Var. 2 <br>
+&nbsp;&nbsp;&nbsp;
+&nbsp; Var. 3 <br>
+&nbsp;&nbsp;&nbsp;
+T Var. 4 <br>
+&nbsp;&nbsp;&nbsp;
+C Var. 5 <br>
+&nbsp;&nbsp;&nbsp;
+&nbsp; Var. 6 <br>
+&nbsp;&nbsp;&nbsp;
+T Var. 7 <br>
+&nbsp;&nbsp;&nbsp;
+C Var. 8 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Var. 9 <br>
+&nbsp;&nbsp;&nbsp;
+T Var. 10</font></p>
+</blockquote>
+<p><font face="Verdana">The commands</font></p>
+<blockquote>
+<p><font face="Verdana">» Ind = MarkLab.sel<br>
+</font><font face="Courier">Ind = <br>
+<br>
+&nbsp;&nbsp;&nbsp; [7x1 double] [4x1 double]</font><font face="Verdana"><br>
+» Ind{1}<br>
+</font><font face="Courier">ans =<br>
+<br>
+&nbsp;&nbsp;&nbsp; 1<br>
+&nbsp;&nbsp;&nbsp; 2<br>
+&nbsp;&nbsp;&nbsp; 4<br>
+&nbsp;&nbsp;&nbsp; 5<br>
+&nbsp;&nbsp;&nbsp; 7<br>
+&nbsp;&nbsp;&nbsp; 8<br>
+&nbsp;&nbsp; 10</font></p>
+</blockquote>
+<p><font face="Verdana">NB. The <font color="#0000FF">'end'</font> statement 
+(i.e. used as index) is not currently supported for MarkLab objects</font></p>
+<p><font face="Verdana">
+<br>
+<u>Methods</u>:</font></p>
+<ul>
+  <li><font face="Verdana" size="4">length</font></li>
+  <li><font face="Verdana" size="4">size</font></li>
+  <li><font face="Verdana" size="4">subsasgn</font></li>
+  <li><font face="Verdana" size="4">subsref</font></li>
+  <li><font face="Verdana"><font size="4">\private\update</font>, update labels</font></li>
+</ul>
+<p><font face="Verdana">
+<u>Author</u>:<u><br>
+</u></font>
+<font face="Verdana,Helvetica,Arial" color="#000000">Giorgio Tomasi
+<br>Royal Agricultural and Veterinary University
+<br>MLI, LMT, Chemometrics group
+<br>Rolighedsvej 30
+<br>DK-1958 Frederiksberg C
+<br>Danmark
+<br>
+<br><U>Last modified</U>: 08 Jan. 2002   
+<br>
+<br><U>Contact</U>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a>
+<br>
+<br><U>References</U>&nbsp; </font></p>
+<p align="center"><a href="#Marklab">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></p>
+
+</body>
+
+</html>

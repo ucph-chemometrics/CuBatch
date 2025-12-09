@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\RecFac.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>RecFac</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: CuBatch\private\RecFac.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Recovery</i> = RecFac (<i>Meas</i>,<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+  Insert description here</font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'Color code: marroon'</font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>Meas</i>: Insert description<br>
+<i>varargin</i>: Insert description<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Recovery</i>: Insert description<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_ValidateModel.html">ValidateModel</a>,
+<a href="prog_Model_PARAFAC_Compute_Risk.html">Model_PARAFAC\Compute_Risk</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: Names and hyperlinks<br>
+<i>External</i>: 
+<a href="prog_RecFac.html">recfac</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 24-Jan-2002 06:46:04<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+<span lang="it">[1] - </span>Riu J. and Bro R., &quot;Jack knife for estimation of 
+standard errors and outlier detection in PARAFAC models&quot;, Chemom.Intell.Lab.Syst., 
+Vol. 65, 2003, 35-49<br>
+[<span lang="it">2</span>] - Tomasi G. and Bro R. &quot;Fitting the PARAFAC model&quot;, 
+Comp.Stat.Data Anal., 2002, Submitted</font></p>
+</body>
+</html>

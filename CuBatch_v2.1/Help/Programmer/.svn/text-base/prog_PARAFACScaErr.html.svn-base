@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_PARAFAC\PARAFACScaErr.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PARAFACScaErr</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: CuBatch\Model_PARAFAC\PARAFACScaErr.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+<i>err</i> = PARAFACScaErr (<i>x</i>,<span lang="it"><i>f</i></span>,</font><font face="Verdana"><i>A</i>,<i>B</i>,<i>C</i>,...</font><font face="Verdana" color="#000000"><span lang="it">,</span></font><font face="Verdana"><i>a</i>,<i>b</i>,<i>c</i><span lang="it">,...</span></font><font face="Verdana" color="#000000">);<br>
+<br>
+<u>Description</u>:<br>
+  </font><font face="Verdana"><span lang="it">E<font color="#000000">uclidean distance between two 
+sets of loadings vectors (only for the <i>f-</i>th component) for a PARAFAC 
+model.</font></span> </font>
+<font face="Verdana" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>x</i>: <span lang="it">vector with the scaling factors for the first <i>M</i>-1 
+modes (the last is given by the inverse of the products of the elements).</span><br>
+<span lang="it"><i>f</i></span>: <span lang="it">factor (i.e. column) to be 
+&quot;compared&quot;</span></font><font face="Verdana"><i><br>
+A</i>,<i>B</i>,<i>C</i>,...</font><font face="Verdana" color="#000000">:
+<span lang="it">first set of loadings<br>
+</span></font><font face="Verdana"><i>a</i>,<i>b</i>,<i>c</i><span lang="it">,...: second set of 
+loadings</span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>err</i>: <span lang="it">Euclidean distance</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_FacOptScale.html">Model_PARAFAC\FacOptScale</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: <span lang="it">None</span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 30-Jan-2002 14:13:58<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+[<span lang="it">1</span>] - Riu J. and Bro R., &quot;Jack knife for estimation of 
+standard errors and outlier detection in PARAFAC models&quot;, Chemom.Intell.Lab.Syst., 
+Vol. 65, 2003, 35-49<br>
+[<span lang="it">2</span>] - Tomasi G. and Bro R. &quot;Fitting the PARAFAC model&quot;, 
+Comp.Stat.Data Anal., 2002, Submitted<br>
+&nbsp;</font></p>
+</body>
+</html>

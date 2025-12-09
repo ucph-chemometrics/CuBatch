@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_tuckerVI\tuckervipredic.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>tuckervipredic</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: CuBatch\Model_tuckerVI\tuckervipredic.m</font>
+</p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana,Helvetica,Arial" color="#000000"> 
+  [<i>xpred</i>,<i>fxpred</i>,<i>ypred</i>,<i>fypred</i>] = tuckervipredic (<i>x</i>,<i>B</i>,<i>Byvi</i>,<i>Bx</i>);<br>
+  <br>
+  <u>Description</u>:<br>
+  calcultes the prediction of a new sample x on IV-Tucker prediction.</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+  <br>
+  <u>Inputs</u>: <br>
+  <i>x</i>: new sample<br>
+  <i>B</i>: regression coefficient matrix<br>
+  <i>Byvi</i>: loadings of Tucker(PxY)<br>
+  <i>Bx</i>: loadings of Tucker(X)<br>
+  <br>
+  </font> </p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Outputs</u>:<br>
+  <i>xpred</i>: projected new sample x<br>
+  <i>fxpred</i>: projected new sample (in the basis spanned by [Bx])<br>
+  <i>ypred</i>: predicted new sample y<br>
+  <i>fypred</i>: predicted new sample (in the basis spanned by [Byvi])<br>
+  </font> </p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Called by</u>:<br>
+  <a href="prog_.html"></a><a href="prog_tuckerviapply.html">acpviapply</a><br>
+  <br>
+  <u>Subroutines</u>:<br>
+  <i>Internal</i>: None<br>
+  <i>External</i>: <a href="prog_regression2D.html">regression2D</a><br>
+  </font> </p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Christophe Durville <br>
+TOTALFINAELF (CReS) <br>
+Université Marne-La-Vallée <br>
+France <br>
+<br>
+<u>Last modified</u>: 05-Nov-2002 10:06:54<br>
+<br>
+<u>Contact</u>: Christophe Durville, <a href="mailto:cdurpp@ifrance.com?subject=Cubatch"> cdurpp@ifrance.com</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

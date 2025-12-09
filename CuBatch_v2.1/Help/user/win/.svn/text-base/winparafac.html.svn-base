@@ -1,0 +1,285 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>PARAFAC user help</title>
+</head>
+<body text="#000000" bgcolor="#FFFFCC" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<p style="line-height: 150%"><font face="Verdana,Helvetica,Arial">
+<font face="Verdana,Helvetica,Arial" color="#000000" size=+1><b><u>3- PARAFAC</u></b></font>
+<br><br>
+A PARAFAC model is an <i>n</i>-linear model fitted 
+on an <i>n-</i>way array. It is a decomposition method and do not require 
+particular preliminary steps. </font></p>
+<p style="line-height: 150%"><font face="Verdana">
+Several applications exist in the literature for this model, which can be 
+used both as a curve resolution method as well as a regression method (the 
+latter has not been implemented in this software yet). <br>
+<br>
+For more information 
+check the scientific overview, <a href="../file/fileparafac.html">here</a>.</font></p>
+<p style="line-height: 150%">
+<p style="line-height: 150%"><font face="Verdana"><b>Compute a PARAFAC model, an 
+example</b></font><ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Load the desired data set (e.g. Fluorescence). The 
+Y is not necessary as regression is currently not available for PARAFAC.</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Select the menu <font color="#800000">'Factor 
+Analysis'</font> -&gt; <font color="#800000">'PARAFAC'</font>. <br>
+The following window appears:<br>
+<img border="0" src="../../pics/windowparafac.jpg" vspace="3" width="391" height="282"></font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Insert the desired number of factors 
+in the marked field.<br>
+With the Fluorescence data set the correct rank is known and it is equal to 4 (i.e. the 
+chemical rank).<br>
+Remember to press 'Enter' after having typed the new value or the selection will 
+not be effective.<br>
+<b>NB</b>. If, like in the above figure, two numbers are specified in the &quot;N. of 
+factor&quot; field, the first number is the minimum number of extracted components, 
+whereas the second represents the maximum. In other words, if one specifies 
+'1,4', the models with 1, 2, 3 and 4 components will be calculated.</font></li>
+</ul>
+<ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">The <font color="#800000">
+'Preferences'</font> -&gt; <font color="#800000">'Algorithm'</font> menu can be 
+used to choose which algorithm shall be used for the calculations (dGN/ALS, 
+using/not using compression) and to have access to some of the options for 
+fitting the model.<br>
+<img border="0" src="../../pics/windowparafacpreferencesmenu.jpg" hspace="10" vspace="3" align="left" width="392" height="284">Select <font color="#800000">
+'Preferences'</font> -&gt; <font color="#800000">'Algorithm' </font>-&gt; <font color="#800000">'Options'</font>; 
+a new window is opened<b>.<br>
+<br>
+NB</b> 
+the <font color="#800000">'Preferences'</font> -&gt; <font color="#800000">
+'Bootstrap'</font> menu is activated only if the bootstrap validation is 
+selected.<br>
+&nbsp;</font></li>
+</ul>
+<p style="line-height: 150%">&nbsp;<p style="line-height: 150%">&nbsp;<p style="line-height: 150%">&nbsp;<p style="line-height: 150%">&nbsp;<ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">
+<img border="0" src="../../pics/windowparafacoptions.jpg" hspace="10" vspace="4" align="right" width="496" height="242">The 
+new window allows to specify the initialisation method (select
+<font color="#800000">'swatld'</font>), the convergence criteria (10<sup>-5</sup> 
+is enough in this case) and the maximum number 
+of iterations (2000 is fine for this problem).<br>
+For the moment, the <font color="#800000">'advanced'</font> options can be 
+skipped.<br>
+<b>NB</b>. The parameter's update and the gradient criteria are available only 
+for the dGN algorithm. <br>
+Furthermore, the 'Refining' option is active only when 
+compression is used.<br>
+&nbsp;</font></li>
+</ul>
+<p style="line-height: 150%">&nbsp;<ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Press on 'OK' to accept the 
+modifications. The 'Options' figure will be closed and the program returns to the 
+&quot;PARAFAC Model&quot; window. If the window is closed without clicking on 
+'OK', the changes are not saved.<br>
+&nbsp;</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">No preprocessing is necessary 
+for the Fluorescence data set, so this part can be skipped.<br>
+&nbsp;</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">
+<img border="0" src="../../pics/windowparafacconstraints.jpg" align="right" width="436" height="170">It 
+is reasonable for spectral data to impose non-negativity  in the spectral as 
+well as in the sample modes (being ideally connected to a concentration a negative 
+score is not reasonable, unless an offset is present). <br>
+To set such 
+constraints, press on the button <font color="#800000">'Set constraints'</font>.&nbsp; 
+Choose non-negativity for all the modes in the new window (as shown in the 
+figure) that opens and press 'OK'.</font></li>
+</ul>
+<ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Now CuBatch is ready to 
+compute a 4 components PARAFAC model on the data with non-negativity constraints 
+on all the modes. Press then <font color="#800000">
+'Start'</font>.<br>
+&nbsp;</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">
+<img border="0" src="../../pics/windowparafacter.jpg" align="right" hspace="5" vspace="5" width="203" height="311">A waitbar appears (note that 
+the increase is given in terms of models and that here only one model is 
+computed; thus, only one step is taken in the waitbar). <br>
+After a few seconds, the waitbar and the &quot;PARAFAC Model&quot; window disappear and only 
+the main CuBatch window remains.<br>
+Note that both the <font color="#800000">'Use model'</font> and the
+<font color="#800000">'Results'</font> menus are now active.<br>
+In the InfoBox are now visible some information on the computed PARAFAC model.<br>
+Additional informations are displayed by clicking on the &quot;Click her for more&quot; 
+right under the Model section.<br>
+<img border="0" src="../../pics/windowparafacinfo.jpg" width="326" height="465"></font></li>
+</ul>
+<p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#PARAFAC">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr>
+<p style="line-height: 150%"><b><font face="Verdana">Compute and full cross-validate 
+a PARAFAC model</font></b><ul>
+  <li><p style="line-height: 150%">
+<font face="Verdana">
+<img border="0" src="../../pics/windowparafacbis.jpg" vspace="3" align="right" hspace="8" width="391" height="282">To 
+activate full-cross validation, check on 
+the Validate button (marked in red) in the &quot;PARAFAC Model&quot; window; the validation options will be activated.<br>
+<b>NB</b>
+Unless a test set was selected, the 'Test set' validation check-box is non 
+active.<br>
+&nbsp;</font></li>
+  <li><p style="line-height: 150%">
+<font face="Verdana">Check the 
+<font color="#800000">'Leave one out'</font> (marked in green) option, if not checked.<br>
+<br>
+&nbsp;</font></li>
+</ul>
+<p style="line-height: 150%"><font face="Verdana">&nbsp;</font><p style="line-height: 150%"><font face="Verdana">&nbsp; &nbsp;&nbsp; </font>
+<ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Press <font color="#800000">'Start'</font>. 
+A waitbar appears shows the increments (one increment = one model)<br>
+&nbsp;</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">After 1 or 2 minutes the waitbar 
+disappears and the PARAFAC Model window is closed; 
+only the main CuBatch window remains open<br>
+In the InfoBox are now visible, beside those relative to the PARAFAC model, some 
+information on the validation.<br>
+The <font color="#800000">'Results'</font> menu is active, but its content is 
+slightly different compared to when the model is only fit. <br>
+The leave one out validation allows in fact for additional 
+diagnostic tools such as IMP, RIP and Risk Plot (the latter available only when 
+more than one model is computer.<br>
+&nbsp;</font><div align="center">
+  <center>
+  <table border="0" cellpadding="20" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
+    <tr>
+      <td width="430"><font face="Verdana">
+      <img border="0" src="../../pics/windowparafacinfobox.jpg" align="top" width="407" height="475" vspace="4"></font></td>
+      <td width="62%" align="left" valign="top">
+      <font face="Verdana">
+      <img border="0" src="../../pics/menuparafacresults.jpg" width="162" height="289"></font></td>
+    </tr>
+  </table>
+  </center>
+</div>
+  </li>
+</ul>
+<p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#PARAFAC">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr color="#000000" align="left">
+<p><font face="Verdana"><b><a href="../res/resparafac.html">Display results</a></b></font></p>
+<p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#PARAFAC">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr color="#000000" align="left">
+<p><font face="Verdana"><b>Apply to a new set of data</b></font></p>
+<p><font face="Verdana">Applying the model to new data is relatively simple and 
+straightforward:</font></p>
+<ol>
+  <li><font face="Verdana">Click on the Use Model -&gt; Projection menu</font></li>
+  <li><font face="Verdana">If more than one model is present the rank to be used 
+  is asked in a requester.<br>
+  As the subsequent warning says <br>
+  <img border="0" src="../../pics/windowparafacapplycont.jpg" hspace="10" vspace="10" width="413" height="129"><br>
+  the choice affects the models present in memory: only the selected one is 
+  kept, the others are lost. Before proceeding, it may be a good idea to make 
+  sure that the results so far are saved (unless otherwise decided).<br>
+  In case the model is to be used later in the <font color="#800000">'plant'</font> 
+  mode this step is necessary, as only one model shall be present in such 
+  operational mode.</font></li>
+  <li><font face="Verdana">Select the file with the external set (in case if 
+  have none, you can create one by exporting one or two samples from the 
+  fluorescence data set).</font></li>
+  <li><font face="Verdana">After a few seconds a the calculations are completed 
+  and the explained variation plot appears.<br>
+  The InfoBox shows some basic information on the new data and on the applied 
+  model:<br>
+  <br>
+  <img border="0" src="../../pics/windowparafacapplyexpv.jpg" hspace="10" vspace="10" width="812" height="580"><br>
+&nbsp;</font></li>
+  <li><font face="Verdana">At this point the plots are available for the new set 
+  of data. See <b><a href="../res/resparafac.html">Display results</a></b></font></li>
+</ol>
+<p><b><font face="Verdana">Some additional notes for on-line applications</font></b></p>
+<p><font face="Verdana">It is possible to apply PARAFAC for batch process 
+monitoring: in such case it is possible that the imported sample is not 
+complete (that is to say: the last mode dimension is smaller than for the 
+calibration/NOC data set). The user is then asked (only in the <font color="#800000">
+'advanced'</font> mode, the <font color="#800000">'plant'</font> user is not 
+given access to this option) which fill-in mode is desired.
+<font color="#800000">'Current variation'</font> is the default.<br>
+<img border="0" src="../../pics/windowparafacapplyfillin.jpg" hspace="10" vspace="10" width="449" height="129"><br>
+After the computations are over the InfoBox shows also the fill-in method 
+employed for this external set.<br>
+<img border="0" src="../../pics/windownparafacapplyonline.jpg" hspace="10" vspace="10" width="195" height="100"><br>
+This option is not available unless the last mode is given name
+<font color="#800000">'time'</font> (case insensitive)</font></p>
+<p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#PARAFAC">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr>
+<p style="line-height: 150%"><font face="Verdana"><b>Bootstrap options<br>
+<img border="0" src="../../pics/windowparafacbootstrap.jpg" align="right" hspace="5" width="393" height="285"></b>In 
+case one wants to employ bootstrapping, after having checked the Validation 
+button, the <font color="#800000">'Bootstrap'</font> check-box needs be 
+selected.  </font>
+<p style="line-height: 150%"><font face="Verdana">The <font color="#800000">'Preferences'</font> -&gt; <font color="#800000">
+'Bootstrap'</font> menu will then be active (in yellow) and on the &quot;PARAFAC Model&quot; window a new 
+object asking for the number of bootstrap replicates appears (marked in red).</font><p style="line-height: 150%">
+<font face="Verdana">Two types of bootstrap are implemented, the na<span lang="da">ï</span>ve 
+bootstrap and the residual bootstrap (see the literature for more details on the 
+methods).</font><p style="line-height: 150%"><font face="Verdana">The 'Start' 
+button does not become active until the number of replicates is defined.</font><p style="line-height: 150%">
+<font face="Verdana">
+<img border="0" src="../../pics/menuparafacbootstrapres.jpg" align="left" hspace="6" vspace="5" width="155" height="256">After the model has been computed and validated the
+<font color="#800000">'Results'</font> menu is updated:<br>
+IMP 
+and RIP are not available anymore while the Risk function can still be 
+displayed.</font><p style="line-height: 150%">&nbsp;<p style="line-height: 150%">&nbsp;<p style="line-height: 150%">&nbsp;<p style="line-height: 150%">&nbsp;<p style="line-height: 150%">&nbsp;<p style="line-height: 150%" align="center">
+<font face="Verdana"><a href="#PARAFAC">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr color="#000000" align="left"><p style="line-height: 150%">
+<font face="Verdana">
+<b>Preprocessing<br>
+</b>To preprocess the data click on the <font color="#800000">'Preprocessing'</font> 
+button. The following window will appear:<br>
+<img border="0" src="../../pics/windowparafacpreprocess.jpg" hspace="4" vspace="8" width="441" height="170"><br>
+Three types of scaling are available: using the <i>Standard Deviation</i>, using the
+<i>Root Mean Squared</i> value or using the <i>Frobenius norm</i>. <br>
+Note that the preprocessing 
+is handled according to the nprocess function. For details on preprocessing of 
+multiway array check the literature. In brief, remember that the centring is made 'across' the 
+specified mode while the scaling is done 'within' a certain mode.<br>
+<b>NB</b> using nprocess it is not possible to achieve columnwise autoscale as 
+the scaling is performed slabwise.</font><p style="line-height: 150%" align="center">
+<font face="Verdana">
+<a href="#PARAFAC">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr color="#000000" align="left"><p style="line-height: 150%"><b>
+<font face="Verdana">Advanced</font></b><font face="Verdana"><b> 
+options<br>
+</b>
+<img border="0" src="../../pics/windowparafacadvoptions.jpg" align="right" width="366" height="180">With 
+the sole exception of the maximum number of iterations in initialisation (for 
+iterative methods), the advanced options are available only when compression 
+and/or dGN algorithm are used. For the meaning of the different options check
+<a href="../../Programmer/prog_PARAFACOptions.html">PARAFACOptions</a> and the 
+literature. The same links can be followed for more specific informations on the 
+standard options.</font><p style="line-height: 150%">&nbsp;<p style="line-height: 150%" align="center">
+<font face="Verdana"><a href="#PARAFAC">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><p style="line-height: 150%"><font face="Verdana"><a href="winopa3d.html"><img src="../../pics/back24b.gif" alt="Back to OPA 3D" width="24" height="24" border="0"></a> 
+  <a href="winparafac2.html"><img src="../../pics/forward24b.gif" alt="Go to Parafac2" width="24" height="24" border="0"></a>
+</font> 
+<p style="line-height: 150%"><font face="Verdana"><a href="../factoranalysis.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a>
+</font>
+<p style="line-height: 150%"><font face="Verdana">&nbsp; </font>
+<p style="line-height: 150%"><font face="Verdana">&nbsp; </font>
+<p style="line-height: 150%"><font face="Verdana">&nbsp; </font>
+<p style="line-height: 150%"><font face="Verdana">&nbsp; </font>
+<p style="line-height: 150%"><font face="Verdana">&nbsp; </font>
+<p style="line-height: 150%"><font face="Verdana">&nbsp; </font>
+</body>
+</html>

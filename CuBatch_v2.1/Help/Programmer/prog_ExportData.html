@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>CuBatch\ExportData.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>ExportData</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..</span>\CuBatch\ExportData.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ ExportData (<i>ModelIn</i>);<br>
+<br>
+<u>Description</u>:<br>
+Exports a subset or the whole (the choice is made through a standard questdlg 
+requester) of the current <a href="../Help/Programmer/prog_x.html">X</a> data structure to a .mat 
+file.<br>
+The data are exported as 
+<a href="../Help/Programmer/CBDataSet%20Object/prog_cbdataset.htm">
+cbdataset</a> objects. <br>
+The name of the variable within the saved file depends on 
+the position of the original data array within <span lang="it">the </span> 
+<a href="../Help/Programmer/prog_x.html">X</a><span lang="it"> data structure</span>: it 
+is </font><font face="Verdana,Helvetica,Arial" color="#800000">'X'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+if it was stored (even if the saved object is a subset) in X{1}; and </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'Y'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+otherwise.<br>
+<br>
+<br>
+<u>Inputs</u>: <br>
+<i>ModelIn</i>: <span lang="it">ModelIn structure. </span>The selections on both 
+samples/batches and variables made in the main section are not <span lang="it">
+used</span> here.<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_CuBatch.html">CuBatch</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_cenwindow.html">cenwindow</a>,
+<a href="prog_DefineArray.html">definearray</a>,
+<a href="prog_SelectSamples.html">selectsamples</a>,
+<a href="prog_SelectVariables.html">selectvariables</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 26-Oct-2002 23:47:50<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

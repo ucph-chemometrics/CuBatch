@@ -1,0 +1,1087 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+ 
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+ 
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+ 
+  <meta http-equiv="Content-Type"
+ content="text/html; charset=windows-1252">
+  <title>ModelOut structure</title>
+  <style>
+<!--
+ table.MsoNormalTable
+	{mso-style-parent:"";
+	font-size:10.0pt;
+	font-family:"Times New Roman"}
+ li.MsoNormal
+	{mso-style-parent:"";
+	margin-bottom:.0001pt;
+	text-align:justify;
+	line-height:150%;
+	font-size:11.0pt;
+	font-family:Garamond;
+	margin-left:0cm; margin-right:0cm; margin-top:0cm}
+-->
+  </style>
+</head>
+  <body>
+  
+<p><b><u><font face="Verdana" size="5"><a name="ModelOut structure">ModelOut
+ structure</a></font></u></b></p>
+ 
+<p><font face="Verdana">The ModelOut structure contains all the information
+ relative to a model and the corresponding statistics when any. </font></p>
+ 
+<p><font face="Verdana">The part in common for the different models is created
+ by the function <a href="prog_DefineModelOut.html">DefineModelOut</a>. It
+contains the following fields:</font></p>
+ 
+<ul>
+   <li><font face="Verdana"><i><a href="#data">data</a></i></font></li>
+  <li><font face="Verdana"><i><a href="#info">info</a></i></font></li>
+  <li><font face="Verdana"><i><a href="#model">model</a></i></font></li>
+  <li><font face="Verdana"><i><a href="#modelname">modelname</a></i></font></li>
+  <li><font face="Verdana"><i>   <a href="#plot">plot</a></i></font></li>
+   <li><font face="Verdana"><i><a href="#prediction">prediction</a></i></font></li>
+  <li><font face="Verdana"><i><a href="#validation">validation</a></i></font></li>
+</ul>
+ 
+<hr> 
+<p><font face="Verdana" size="4"><a name="data">data</a></font></p>
+ 
+<p><font face="Verdana">Structure with three fields:</font></p>
+ 
+<ol>
+   <li><font face="Verdana"><font color="#800000">'batches'</font>: index
+(in the    original array) of the batches/samples (or in general horizontal
+slabs) that    have been employed in the calculation of the model</font></li>
+   <li><font face="Verdana"><font color="#800000">'dataset'</font>: cbdataset
+   object or cell vector (to be changed and unified) of   <a
+ href="CBDataSet%20Object/prog_cbdataset.htm">cbdataset</a> objects. <br>
+   If the employed method used only one data matrix (i.e. it is a decomposition
+   method) it contains the data set that was used for the computation (not
+the    excluded samples). When a regression model is treated, it is a cell
+vector of    length two where the first element is the X array (in the form
+of a   <a href="CBDataSet%20Object/prog_cbdataset.htm">cbdataset</a> object)
+and the    second the Y (also in the form of a   <a
+ href="CBDataSet%20Object/prog_cbdataset.htm">cbdataset</a> object)</font></li>
+   <li><font face="Verdana"><font color="#800000">'variables'</font>: a cell
+   vector of doubles or a cell vector of cell vectors of doubles (to be changed
+   and unified as well). If it is a cell vector the <i>n</i>-th element of
+this    vector contain the indexes in the <i>n-</i>th mode of the original
+X array of    the variables (i.e. any sort of <b>"vertical"</b> slabs in
+a three way array -    frontal and lateral) used to compute the model.</font></li>
+ 
+</ol>
+ 
+<p><font face="Verdana"><b><i>Note</i></b> In future versions of CuBatch
+this  whole field may become obsolete as the both the <a
+ href="prog_modelinstructure.html">ModelIn</a> data structure and the <a
+ href="prog_x.html">X</a> data structure may be kept within a Model file
+and  the distinction between Models and Sessions technically abandoned.</font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#ModelOut%20structure"> <img
+ border="0" src="../pics/Up24b.gif" width="24" height="24">
+</a></font></p>
+ 
+<hr> 
+<p><font face="Verdana" size="4"><a name="info">info</a></font></p>
+ 
+<p><font face="Verdana">This structure is model dependent and, apart from
+the  field <font color="#800000">'algorithm'</font>, is defined within the
+*Model  functions or equivalents.<br>
+ The <font color="#800000">'algorithm'</font> field contains the additional
+ information associated to the computed model. Its content also are set by
+the  *Model function responsible for handling the computation of the model.</font></p>
+ 
+<p><font face="Verdana">Click on the corresponding link to check the content
+of  the different <font color="#800000">'info'</font> structures</font></p>
+ 
+<ul>
+   <li><font face="Verdana"><a
+ href="prog_nPLS1_ModelOut_Info_structure.html">   (n)PLS1</a></font></li>
+   <li><font face="Verdana">OPA</font></li>
+   <li><font face="Verdana">OPA3</font></li>
+   <li><font face="Verdana"><a
+ href="prog_PARAFAC_ModelOut_Info_structure.htm">   PARAFAC</a></font></li>
+   <li><font face="Verdana">PARAFAC2</font></li>
+   <li><font face="Verdana">PCA</font></li>
+   <li><font face="Verdana">PCAIV</font></li>
+   <li><font face="Verdana">Tucker</font></li>
+   <li><font face="Verdana">TuckerVI</font></li>
+ 
+</ul>
+ 
+<p align="center"><font face="Verdana"><a href="#ModelOut%20structure"> <img
+ border="0" src="../pics/Up24b.gif" width="24" height="24">
+</a></font></p>
+ 
+<hr> 
+<p><font face="Verdana" size="4"><a name="model">model</a></font></p>
+ 
+<p><font face="Verdana">Contains the model's parameters as well as some  statistics
+and quality parameters associated to it.<br>
+ This field is a structure or a vector of structures (for some models such
+as  PARAFAC and (n)PLS1).<br>
+ In the latter case each element is associated to a different dimensionality
+of  the model.</font></p>
+ 
+<div align="center">
+  <center>
+  <table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0" style="width: 1088; border-collapse: collapse; border: medium none; margin-left: -34.8pt">
+    <tr style="height: 18.85pt">
+      <td style="width: 124; height: 18.85pt; border: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><b><span style="font-family:Verdana">Fieldname</span></b></td>
+      <td style="width: 478; height: 18.85pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: 1.5pt double windowtext; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" u1:str="bcoeff   ">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><b><span style="font-family:Verdana">Content</span></b></td>
+      <td style="width: 486; height: 18.85pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: 1.5pt double windowtext; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" u1:str="bcoeff   ">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><b><span style="font-family:Verdana">Class</span></b></td>
+    </tr>
+    <tr style="height: 18.85pt">
+      <td style="width: 124; height: 18.85pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">bcoeff&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.85pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Regression coefficients</span></td>
+      <td style="width: 486; height: 18.85pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">array of doubles </span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Core array</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">array of doubles</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">hotelling</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Obsolete?</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Obsolete?</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">nbfactors</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">number of factors/components/latent 
+      variables of the model</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">double</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">stats&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">statistics associated to the model.<sup>§</sup>
+      </span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">structure</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">xcumpress</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">X<i> CUMulated Prediction REsidual Sum 
+      of Squares </i>(also known as RSS)</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">double</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">xev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">X % explained variation</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">double</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">xfactors&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">loading matrices for the X array</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">cell vector of doubles.In most of the 
+      models the number of elements correspond to the number of dimensions of 
+      the X array</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">xpred&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">predictions for the X array</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">array of doubles of the same dimensions 
+      of the X used to compute the model.</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">xpreproc&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">X preprocessing parameters' structure 
+      with two fields: <span style="color:maroon">'cen'</span> and
+      <span style="color:maroon">'scal'</span>. The first refers to centring and 
+      the second to scaling.<br>
+      Their contents are directly obtained via the nprocess function of the
+      <a href="http://www.models.kvl.dk" style="color: blue; text-decoration: underline; text-underline: single">
+      N-way toolbox</a>.</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">The two fields are cell vectors where 
+      the <i>n-</i>th element refer to the preprocessing in the <i>n</i>-th 
+      mode.<br>
+      In case no preprocessing has been performed it is a cell vector of empty 
+      arrays.<br>
+      &nbsp;</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">xpress&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">X horizontal slabs (i.e. 
+      samples/batches) <i>Prediction REsidual Sum of Squares</i></span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">vector of double. The <i>n-</i>th 
+      element refers to the <i>n-</i>th slab</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">xrmse&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">X<i> Root Mean Squared Error</i>. It is 
+      computed over the existing (non-missing, that is) values only</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">double</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">ycumpress</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Y<i> CUMulated Prediction REsidual Sum 
+      of Squares </i>(also known as RSS)</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">double</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">yev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Y % explained variation</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">double</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">yfactors&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">loading matrices for the Y array</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">cell vector of doubles.<br>
+      In most of the models the number of elements correspond to the number of 
+      dimensions of the Y array</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">ypred&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">predictions for the Y array</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">array of doubles of the same dimensions 
+      of the Y used to compute the model.</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">ypreproc&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Y preprocessing parameters' structure 
+      with two fields: <span style="color:maroon">'cen'</span> and
+      <span style="color:maroon">'scal'</span>. The first refers to centring and 
+      the second to scaling.<br>
+      Their contents are directly obtained via the nprocess function of the
+      <a href="http://www.models.kvl.dk" style="color: blue; text-decoration: underline; text-underline: single">
+      N-way toolbox</a>.</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">The two fields are cell vectors where 
+      the <i>n-</i>th element refer to the preprocessing in the <i>n</i>-th 
+      mode.<br>
+      In case no preprocessing has been performed it is a cell vector of empty 
+      arrays.<br>
+      &nbsp;</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">ypress&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Y horizontal slabs (i.e. 
+      samples/batches) <i>Prediction REsidual Sum of Squares</i></span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">vector of double. The <i>n-</i>th 
+      element refers to the <i>n-</i>th slab</span></td>
+    </tr>
+    <tr style="height: 18.65pt">
+      <td style="width: 124; height: 18.65pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">yrmse&nbsp;</span></td>
+      <td style="width: 478; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">Y<i> Root Mean Squared Error</i>. It is 
+      computed over the existing (non-missing, that is) values only</span></td>
+      <td style="width: 486; height: 18.65pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-family:Verdana">double</span></td>
+    </tr>
+  </table>
+  </center>
+</div>
+ 
+<p>&nbsp;</p>
+ 
+<p><font face="Verdana" size="3"><sup>§</sup> The fields of this structure
+are  to be defined clearly and once and for all at the meeting taking place
+in  Brussels on the 23 Oct. 2002</font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#ModelOut%20structure"> <img
+ border="0" src="../pics/Up24b.gif" width="24" height="24">
+</a></font></p>
+ 
+<hr> 
+<p><font face="Verdana" size="4"><a name="modelname">modelname</a></font></p>
+ 
+<p><font face="Verdana">String with the model's name. The values admitted
+are  the same as the Available_Models variable defined in <a
+ href="prog_AvModels.html">AvModels</a></font></p>
+ 
+<ul>
+   <li><font face="Verdana" color="#800000">'nPLS'</font></li>
+   <li><font face="Verdana" color="#800000">'OPA'</font></li>
+   <li><font face="Verdana" color="#800000">'OPA3'</font></li>
+   <li><font face="Verdana" color="#800000">'PARAFAC'</font></li>
+   <li><font face="Verdana" color="#800000">'PARAFAC2'</font></li>
+   <li><font face="Verdana" color="#800000">'PCA'</font></li>
+   <li><font face="Verdana" color="#800000">'PCAIV'</font></li>
+   <li><font face="Verdana" color="#800000">'PLS'</font></li>
+   <li><font face="Verdana" color="#800000">'Tucker'</font></li>
+   <li><font face="Verdana" color="#800000">'TuckerVI'</font></li>
+ 
+</ul>
+ 
+<p align="center"><font face="Verdana"><a href="#ModelOut%20structure"> <img
+ border="0" src="../pics/Up24b.gif" width="24" height="24">
+</a></font></p>
+ 
+<hr> 
+<p><font face="Verdana" size="4"><a name="plot">plot</a></font></p>
+ 
+<p><font face="Verdana">Vector of <a
+ href="prog_structure_PlotStruct.html"> PlotStruct</a> structures of the
+type.<br>
+ Its final function has been fully implemented yet. Each of the elements
+should  represent a possible plot available in the plant mode as defined
+by an advanced  user. </font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#ModelOut%20structure"> <img
+ border="0" src="../pics/Up24b.gif" width="24" height="24">
+</a></font></p>
+ 
+<hr> 
+<p><font face="Verdana" size="4"><a name="prediction">prediction</a></font></p>
+ 
+<p><font face="Verdana">Contains the predicted values for a new set of samples 
+plus some additional information and statistics.<br>
+The fields of this structure&nbsp; and their contents are the following:</font></p>
+ 
+<div align="center">
+  <center>
+  <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" style="width: 93%; border-collapse: collapse; margin-left: -37.15pt">
+    <tr style="height: 15.6pt">
+      <td style="width: 14%; height: 15.6pt; border: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p align="center" style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;
+  margin-left:0cm;text-align:center"><b>
+      <span style="font-size:10.0pt;
+  font-family:Verdana;color:black">Fieldname</span></b></td>
+      <td style="width: 43%; height: 15.6pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: 1.5pt double windowtext; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p align="center" style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;
+  margin-left:0cm;text-align:center"><b>
+      <span style="font-size:10.0pt;
+  font-family:Verdana;color:black">Content</span></b></td>
+      <td style="width: 41%; height: 15.6pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: 1.5pt double windowtext; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p align="center" style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;
+  margin-left:0cm;text-align:center"><b>
+      <span style="font-size:10.0pt;
+  font-family:Verdana;color:black">Class</span></b></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Core array
+      </span><span style="font-size:10.0pt;font-family:Verdana;color:#339966">
+      Obsolete?</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">array of 
+      doubles</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">data</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Cbdataset 
+      with the set of data upon which the model is applied</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Cbdataset
+      </span><span style="font-size:10.0pt;font-family:Verdana;color:#339966">
+      (double)?</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">nbfactors</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">number of 
+      factors variables of the model</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double.</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">stats&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Statistics 
+      associated to the predictions.<sup><a href="file:///C:/MATLAB6p5/work/Cubatch/Help/Programmer/prog_modelout_structure.html#§#§" style="color: blue; text-decoration: underline; text-underline: single">§</a></sup>
+      </span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">structure.</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xcumpress</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X<i> 
+      CUMulated Prediction REsidual Sum of Squares</i></span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double.</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X % 
+      explained variation in prediction (Q<sup>2</sup>)</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xfactors&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Predicted 
+      X scores matrix</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">cell 
+      element containing an array of double.</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xpred&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">
+      Predictions for the X array</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">array of 
+      doubles of the same dimensions of the </span><font color="#800000">
+      <span style="font-size: 10.0pt; font-family: Verdana">'data'</span></font><span style="font-size:10.0pt;font-family:Verdana;color:black"> 
+      field.</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xpress&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X 
+      horizontal slabs (i.e. samples/batches) <i>Prediction REsidual Sum of 
+      Squares</i></span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">vector of 
+      double. Each element refers to one sample.</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xrmse&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X<i> Root 
+      Mean Squared Error</i>. It is computed over the existing (non-missing, 
+      that is) values only</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">yfactors&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Predicted 
+      Y scores.</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">cell 
+      element containing an array of double.</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="width: 14%; height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">ypred&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="width: 43%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">
+      Predictions for the Y array</span></td>
+      <td style="width: 41%; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">array of 
+      doubles.</span></td>
+    </tr>
+  </table>
+  </center>
+</div>
+<p>&nbsp;</p>
+ 
+<p align="center"><font face="Verdana"><a href="#ModelOut%20structure"> <img
+ border="0" src="../pics/Up24b.gif" width="24" height="24">
+</a></font></p>
+ 
+<hr> 
+<p><font face="Verdana" size="4"><a name="validation">validation</a></font></p>
+ 
+<p><font face="Verdana">Contains the model's parameters as determined during
+the  validation procedure.<br>
+ It also contains some statistics and quality parameters depending on the
+ validation.<br>
+ This field is a structure or a vector of structures (for some models such
+as  PARAFAC and (n)PLS1).<br>
+ In the latter case each element is associated to a different dimensionality
+of  the model.<br>
+ The content of the fields may vary according to the employed method.</font></p>
+ 
+<div align="center">
+  <center>
+  <table class="MsoNormalTable" border="1" cellspacing="0" cellpadding="0" style="border-collapse: collapse; border: medium none; margin-left: -57.6pt" width="1141">
+    <tr style="height: 15.6pt">
+      <td style="border:double windowtext 1.5pt;padding:0cm 5.4pt 0cm 5.4pt;
+  height:15.6pt" width="98">
+      <p align="center" style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;
+  margin-left:0cm;text-align:center"><b>
+      <span style="font-size:10.0pt;
+  font-family:Verdana;color:black">Fieldname</span></b></td>
+      <td style="height: 15.6pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: 1.5pt double windowtext; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p align="center" style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;
+  margin-left:0cm;text-align:center"><b>
+      <span style="font-size:10.0pt;
+  font-family:Verdana;color:black">Content</span></b></td>
+      <td style="width: 386; height: 15.6pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: 1.5pt double windowtext; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p align="center" style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;
+  margin-left:0cm;text-align:center"><b>
+      <span style="font-size:10.0pt;
+  font-family:Verdana;color:black">Class</span></b></td>
+      <td style="width: 75; height: 15.6pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: 1.5pt double windowtext; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center"><b>
+      <span style="font-family: Verdana">Ext.</span><span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      </span></b><sup>
+      <a style="color: blue; text-decoration: underline; text-underline: single" href="#§§">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:
+  150%;font-family:Verdana;color:black">§§</span></a></sup></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">bcoeff&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Regression 
+      coefficients</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">array of 
+      doubles</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      Yes</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Core array</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">array of 
+      doubles</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      Yes</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">method</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p class="MsoNormal">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;
+  font-family:Verdana;color:black">Four types of validation are currently 
+      available (<a href="file:///C:/MATLAB6p5/work/Cubatch/Help/Programmer/prog_validation_meth_table.htm" style="color: blue; text-decoration: underline; text-underline: single" name="Table 1">Table 
+      1</a>) </span></p>
+      <ol start="1" type="1" style="margin-bottom: 0cm">
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana">Leave One Out</span></li>
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana">Naïve Bootstrap</span></li>
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana;color:windowtext">Residuals Bootstrap</span></li>
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana;color:windowtext">Test Set validation</span><span lang="EN-GB" style="font-family:Verdana;color:windowtext">&nbsp;</span></li>
+      </ol>
+      </td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">string of 
+      chars</span></p>
+      <ol start="1" type="1" style="margin-bottom: 0cm">
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana;color:maroon">'loo'</span></li>
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana;color:maroon">'nboo'</span></li>
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana;color:maroon">'rboo'</span></li>
+        <li class="MsoNormal" style="color: black; text-align: left; line-height: normal">
+        <span lang="EN-GB" style="font-size:10.0pt;
+       font-family:Verdana;color:maroon">'test'</span></li>
+      </ol>
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">&nbsp;</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">nbfactors</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">number of 
+      factors/components/latent variables of the model</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p class="MsoNormal">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;
+  font-family:Verdana;color:black"><a name="segments">segments</a></span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p class="MsoNormal" align="left" style="text-align:left">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      Its content depend on the methods. For 1.- 3. each column contains the 
+      indexes of the samples/batches employed for a certain sub-model.<br>
+      I.e. </span></p>
+      <p><span style="font-size:10.0pt;font-family:Verdana;color:maroon">'loo'</span><span style="font-size:10.0pt;font-family:Verdana;color:black">:</span><span style="font-size:10.0pt;font-family:Verdana;color:maroon">
+      </span><span style="font-size:10.0pt;font-family:Verdana;color:black">the 
+      number of columns of this field is equal to the number of samples. In the
+      <i>n</i><sup>th</sup> column contains the values 1 to <i>n</i> and <i>n +
+      </i>1 (if it exist) to <i>I</i> (i.e. the number of samples)</span></p>
+      <p><span style="font-size:10.0pt;font-family:Verdana;color:maroon">'*boo'</span><span style="font-size:10.0pt;font-family:Verdana;color:black">: 
+      the number of columns is equal to the number of replicates.</span></p>
+      <p><span style="font-size:10.0pt;font-family:Verdana;color:maroon">'test'</span><span style="font-size:10.0pt;font-family:Verdana;color:black">: 
+      one column vector with the samples included in the test set (only).<br>
+      &nbsp;</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;
+  font-family:Verdana;color:black">array or vector of doubles</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">stats&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">statistics 
+      associated to the model.<sup><a style="color: blue; text-decoration: underline; text-underline: single" href="#§">§</a></sup>
+      </span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">structure</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xcumpress</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X<i> 
+      CUMulated Prediction REsidual Sum of Squares </i>(also known as RSS)</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X % 
+      explained variation</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xfactors&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">loading 
+      matrices for the X array</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">cell 
+      vector of doubles.</span></p>
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">In most of 
+      the models the number of elements <br>
+      correspond to the number of dimensions of the X array</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      Yes</span><font face="Verdana"><sup><a href="#¤">¤</a></sup></font></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xpred&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">
+      predictions for the X array</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">array of 
+      doubles of the same dimensions of the X used to compute the model.</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xpress&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X 
+      horizontal slabs (i.e. samples/batches) <i>Prediction REsidual Sum of 
+      Squares</i></span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">vector of 
+      double. Each element refers to one segment.</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">xrmse&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">X<i> Root 
+      Mean Squared Error</i>. It is computed over the existing (non-missing, 
+      that is) values only</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">ycumpress</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Y<i> 
+      CUMulated Prediction REsidual Sum of Squares </i>(also known as RSS)</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="margin-top:1.8pt;margin-right:0cm;
+  margin-bottom:1.8pt;margin-left:0cm;text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana;color:black">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">yev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Y % 
+      explained variation</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">yfactors&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">loading 
+      matrices for the Y array</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">cell 
+      vector of doubles.<br>
+      In most of the models the number of </span></p>
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">elements 
+      correspond to the number of dimensions of the Y array</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana">
+      Yes</span><font face="Verdana"><sup><a href="#¤">¤</a></sup></font></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">ypred&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">
+      predictions for the Y array</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">array of 
+      doubles of the same dimensions of the Y used to compute the model.</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="text-align:center">
+      <font face="Verdana">Yes<sup><a href="#¤">¤</a></sup></font></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">ypress&nbsp;&nbsp;&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Y 
+      horizontal slabs (i.e. samples/batches) <i>Prediction REsidual Sum of 
+      Squares</i></span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">vector of 
+      double. The <i>n-</i>th element refers to the <i>n-</i>th slab</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana">
+      No</span></td>
+    </tr>
+    <tr style="height: 15.4pt">
+      <td style="height: 15.4pt; border-left: 1.5pt double windowtext; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="98">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">yrmse&nbsp;</span></td>
+      <td style="height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm" width="495">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">Y<i> Root 
+      Mean Squared Error</i>. It is computed over the existing (non-missing, 
+      that is) values only</span></td>
+      <td style="width: 386; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p style="margin-top:1.8pt;margin-right:0cm;margin-bottom:1.8pt;margin-left:
+  0cm"><span style="font-size:10.0pt;font-family:Verdana;color:black">double</span></td>
+      <td style="width: 75; height: 15.4pt; border-left: medium none; border-right: 1.5pt double windowtext; border-top: medium none; border-bottom: 1.5pt double windowtext; padding-left: 5.4pt; padding-right: 5.4pt; padding-top: 0cm; padding-bottom: 0cm">
+      <p class="MsoNormal" align="center" style="text-align:center">
+      <span lang="EN-GB" style="font-size:10.0pt;line-height:150%;font-family:Verdana">
+      No</span></td>
+    </tr>
+  </table>
+  </center>
+</div>
+ 
+<p>&nbsp;</p>
+ 
+<p align="left"><font face="Verdana" size="3"><sup><a name="§">§</a></sup>
+The fields of this structure are  to be defined clearly and once and for
+all at the meeting taking place in  Brussels on the 23 Oct. 2002</font></p>
+ 
+<p><sup><font face="Verdana"><a name="§§">§§</a> </font></sup><font
+ face="Verdana" size="3">When  a resampling method is used (i.e. Leave One
+Out or Bootstrap) one mode is added  to the double arrays of this field (when
+it is a cell this is valid for each  elements). </font></p>
+ 
+<blockquote>   
+  <p><font face="Verdana" size="3">E.g. </font></p>
+   
+  <ul>
+     <li><font face="Verdana" size="3">if the factors in the second mode
+have      dimensions <i>J</i> x <i>F</i> and Leave One Out validation is
+used, the      ModelOut.xfactors{2} will have dimensions <i>J</i> x <i>F</i>
+x <i>I</i>,      where <i>I</i> is the number of samples/batches selected
+for computing the      model. For the core (in (n)PLS1 methods)</font></li>
+   
+  </ul>
+ </blockquote>
+ 
+<p><font face="Verdana"><sup><a name="¤">¤</a></sup>In <font color="#800000">
+'loo'</font> a further slab is added in the third dimension in the first mode 
+(e.g the scores or the predictions for y) containing the predictions for the 
+left out samples.</font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#ModelOut%20structure"> <img
+ border="0" src="../pics/Up24b.gif" width="24" height="24">
+</a></font></p>
+  <br>
+</body>
+</html>

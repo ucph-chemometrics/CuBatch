@@ -1,0 +1,89 @@
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac
+END
+PARAFACConstraints.m
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACConstraints.m
+END
+PARAFACGNFit.m
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACGNFit.m
+END
+PARAFACPred.m
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACPred.m
+END
+PARAFACOptions.m
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACOptions.m
+END
+PARAFACReport.m
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACReport.m
+END
+PARAFACPlot.m
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACPlot.m
+END
+PARAFACGNPred.m
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACGNPred.m
+END
+PARAFACScaErr.m
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACScaErr.m
+END
+PARAFACModel.m
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACModel.m
+END
+PARAFACDisplayInfo.m
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACDisplayInfo.m
+END
+PARAFACActivatePlots.m
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACActivatePlots.m
+END
+PARAFACFit.m
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACFit.m
+END
+PARAFACPlotControls.m
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACPlotControls.m
+END
+PARAFACApply.m
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Parafac/PARAFACApply.m
+END

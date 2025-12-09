@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_nPLS1\nPLSPred.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>nPLSPred</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\Model_nPLS1\nPLSPred.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+<i>Predictions</i> = nPLSPred (<i>X</i>,<i>Model_Parameters</i>,<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Apply an nPLS1 model to a new set of data (<i>X</i>) 
+yielding the new scores and predictions.<br>
+The model parameters are passed to this function in a structure with suitable 
+fields (e.g. <a href="prog_modelout_structure.html#model">ModelOut.model</a>)<br>
+&nbsp;</span><br>
+<u>Inputs</u>: <br>
+<i>X</i>: <span lang="it">double array of data</span><br>
+<i>Model_Parameters</i>: <span lang="it">
+<a href="prog_modelout_structure.html#model">ModelOut.model</a> structure 
+relative to the (n)PLS1 model.</span><br>
+<i>varargin</i>: <span lang="it">additional inputs for the npred function (used 
+here only to remove the screen output).</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i><span lang="it">P</span>redictions</i>: <span lang="it">structure with four fields</span></font></p>
+
+<ol>
+  <li><font face="Verdana"><span lang="it"><i>xfactors</i>, matrix of doubles with the new scores
+  </span></font></li>
+  <li><font face="Verdana"><span lang="it"><i>xpred</i>, predictions for <i>X</i>.</span></font></li>
+  <li><font face="Verdana"><span lang="it"><i>ypred</i>, predictions for Y.</span></font></li>
+  <li><font face="Verdana"><span lang="it"><i>yfactors</i>, scores in prediction for Y (<b>NB</b> the 
+  formula to compute these values is currently incorrect, thus these values 
+  cannot be used and are disregarded in the rest of the GUI; the error will be 
+  corrected in future releases)</span></font></li>
+</ol>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_nPLS1_nPLS1Apply.html">Model_nPLS1\nPLS1Apply</a>,
+<a href="prog_Model_nPLS1_Calculate.html">Model_nPLS1\Calculate</a>,
+<a href="prog_Model_nPLS1_Plot_D_Statistic.html">Model_nPLS1\Plot_D_Statistic</a>,
+<a href="prog_Model_nPLS1_Plot_Partial_RSS_OnLine.html">Model_nPLS1\Plot_Partial_RSS_OnLine</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_Nway_npred.html">npred</a>,
+<a href="prog_Nway_nshape.html">nshape</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 16-Oct-2002 12:04:52<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

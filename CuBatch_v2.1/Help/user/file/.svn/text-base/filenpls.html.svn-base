@@ -1,0 +1,180 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>nPLS model</title>
+</head>
+<body text="#000000" bgcolor="#FFCC33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana">
+<b><font size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF N-PLS METHOD</font></b> </font> 
+<p><font face="Verdana"><b>History</b></font><p><font face="Verdana">Multilinear 
+PLS (nPLS) comes 
+as a straightforward extension to the more established PLS model [1] with non 
+orthogonal loadings, as introduced by Martens &amp; Næs [2].</font><p>
+<font face="Verdana">Its initial formulation was made by Bro [3,4]. The actual 
+computation of the model, and specifically of the regression coefficient 
+underwent some improvements thanks to various contributions in more recent years 
+by Smilde AK[5] and De Jong S [6]. In particular the latter showed how the model 
+can be computed equivalently even when the deflation step is removed from the 
+algorithm. </font> 
+<p><font face="Verdana">The  initial PARAFAC-like structure of the model of <u>
+<b>X</b></u> has been 
+recently [7] changed into a Tucker structure. I.e., for the three-way case:<br>
+<img border="0" src="../../pics/Eq_nPLS1_1.gif" width="340" height="61" align="middle" hspace="10" vspace="10"><br>
+where the <b>W</b> identifies the weights in the third (K) and second (J) mode <b>
+G</b> is the core and
+<b>E</b> are the residuals. (<i>I</i>x<i>JK</i>) 
+refers to the way the array is matricised [4]; namely as a (two-way) matrix with
+<i>I </i>rows and <i>JK</i> columns. This modification improved the prediction 
+capability on the <b>X</b> array, in the calibration phase as well as for 
+independent sets of data.</font><p><font face="Verdana">This model has been 
+successfully employed in many fields in particular in the field of analytical 
+chemistry as well as batch process monitoring [8,9].<br>
+</font>
+<p><font face="Verdana"><b>Aim:</b> <br>
+The main purpose is to fit a multivariate (namely multi-way) calibration model 
+on a multi-way array <u><b>X</b></u> of dimensions <i>I </i>x<i> J </i>x <i>K</i> 
+x ... 
+to predict the one or more variables present in a <u><b>Y</b></u> array or 
+matrix of dimensions <i>I </i>x<i> L </i>x <i>M </i>x ...<br>
+In the nPLS1 case, such as 
+for the model implemented in CuBatch, <i>L</i> and <i>M</i> are equal to 1 and 
+therefore <u><b>Y</b></u> is a vector (thus, henceforth, identified with <b>y</b>).<br>
+For a  three-way array <u><b>X</b></u> and a predicted variable <b>y</b>, the 
+model is then stated as:</font></p>
+<p align="left"><font face="Verdana">
+<img border="0" src="../../pics/Eq_nPLS1_2.gif" width="350" height="100"><br>
+where <b>W</b> are the weights (the letters J and K refer to the mode), <b>G </b>is the 
+matricised core. <b>E<sub>x</sub></b> are the residuals for <u><b>X</b></u>, <b>B</b> is the matrix with 
+the internal regression coefficients and<b> e</b><i><sub>Y</sub></i> are the 
+residuals for the <b>y</b> vector.</font></p>
+<p><font face="Verdana"><b>Criterion:</b> <br>
+  While for PARAFAC and other decomposition models, the aim is to maximise the 
+captured variance (that is, to minimise the distance between the data and the 
+model used to describe them), in the case of multilinear PLS1 the objective 
+function is to maximise the covariance between the scores <b>t</b> for one 
+component (as they are extracted one at a time) and the <b>
+y </b>not yet accounted for.</font></p>
+<p><font face="Verdana">For a three way <u><b>X</b></u> and a predicted variable
+<b>y</b> the problem to solve is then the following:<br>
+<img border="0" src="../../pics/Eq_nPLS1_3.gif" width="633" height="83"></font></p>
+<p><font face="Verdana"><b><a name="Algorithm">Algorithm</a>:</b> <br>
+Originally [3,4] the algorithm required deflation on the <u><b>X</b></u> after 
+each component was fitted, modifications introduced by de Jong removed this 
+necessity and, albeit the components are still extracted one at a time, 
+deflation is applied to the <b>y</b>.</font></p>
+<p><font face="Verdana">For the three-way case the algorithm is the following</font></p>
+<table border="0" width="100%" id="AutoNumber1" cellpadding="4">
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">i.</font></td>
+    <td width="96%">
+    <font face="Verdana">f = 1, <b>e</b> = <b>y</b></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">ii</font></td>
+    <td width="96%"><font face="Verdana">
+    <img border="0" src="../../pics/Eq_nPLS1_4.gif" width="136" height="36"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">iii.</font></td>
+    <td width="96%"><font face="Verdana">reshape <b>e</b> into <b>Z</b> of 
+    dimensions (<i>J</i> x <i>K</i>)<br>
+    <img border="0" src="../../pics/Eq_nPLS1_5.gif" width="321" height="46"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">iv.</font></td>
+    <td width="96%"><font face="Verdana">compute<b>
+    <img border="0" src="../../pics/Eq_nPLS1_7.gif" align="middle" width="33" height="31">
+    </b>and
+    <img border="0" src="../../pics/Eq_nPLS1_8.gif" align="absmiddle" width="35" height="31"> 
+    (i.e. the <i>f</i>-th column of the weights) 
+    as the left and right first singular vectors of <b>Z</b></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">v.</font></td>
+    <td width="96%"><font face="Verdana">
+    <img border="0" src="../../pics/Eq_nPLS1_6.gif" width="181" height="43"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">vi.</font></td>
+    <td width="96%"><font face="Verdana">compute the regression coefficients<br>
+    <img border="0" src="../../pics/Eq_nPLS1_9.gif" width="170" height="50"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">vii.</font></td>
+    <td width="96%"><font face="Verdana">update the residuals<br>
+    <img border="0" src="../../pics/Eq_nPLS1_10.gif" width="115" height="30"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">viii.</font></td>
+    <td width="96%"><font face="Verdana">Repeat from ii. until the desired 
+    number of components have been extracted</font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top"><font face="Verdana">ix.</font></td>
+    <td width="96%"><font face="Verdana">Compute the core:<br>
+    <img border="0" src="../../pics/Eq_nPLS1_11.gif" width="371" height="65"><br>
+    where + is the Moore-Penrose inverse</font></td>
+  </tr>
+</table>
+<p><font face="Verdana">If <u><b>X</b></u> is four or more dimensional step 
+iii., v. and ix. are straightforwardly extended to the new case</font><blockquote>
+<p><font face="Verdana">E.g. for four-ways <u><b>X</b></u></font><table border="0" width="100%" id="AutoNumber2" cellpadding="4">
+    <tr>
+      <td width="4%"><font face="Verdana">iii.</font></td>
+      <td width="96%"><font face="Verdana">
+      <img border="0" src="../../pics/Eq_nPLS1_14.gif" width="440" height="53"></font></td>
+    </tr>
+    <tr>
+      <td width="4%"><font face="Verdana">v.</font></td>
+      <td width="96%"><font face="Verdana">
+      <img border="0" src="../../pics/Eq_nPLS1_13.gif" width="243" height="43"></font></td>
+    </tr>
+    <tr>
+      <td width="4%"><font face="Verdana">ix.</font></td>
+      <td width="96%"><font face="Verdana">
+      <img border="0" src="../../pics/Eq_nPLS1_12.gif" width="476" height="65"></font></td>
+    </tr>
+  </table>
+<p><font face="Verdana">The weights vectors are computed (step iv.) as loading vectors 
+of a 1 component PARAFAC model computed on the <b><u>Z</u> </b>array:<u><b><br>
+<img border="0" src="../../pics/Eq_nPLS1_15.gif" width="201" height="50"><br>
+</b></u>where all weights are subsequently normalised to length 1<b><u><br>
+&nbsp;</u></b></font></blockquote>
+<p><font face="Verdana"><b>Code:</b> <br>
+The code for nPLS is the one from the <i>N</i>-way toolbox [10] version (2.1) of 
+which is included in the software.<br>
+Updates (but CuBatch is not 
+guaranteed to work with them) can be downloaded at
+<a href="http://www.models.kvl.dk">www.models.kvl.dk</a></font><p>
+<font face="Verdana"><b>Applications:<br>
+</b> 
+Multivariate calibration, batch process monitoring.<b> </b> 
+</font> 
+<p><font face="Verdana"><b>Dataset reference:<br>
+</b>Fluorescence.mat</font><p><font face="Verdana"><b><a name="References">References</a>:<br>
+</b>[1]&nbsp; Wold S et al<font SIZE="2">, </font><i>Siam Journal on 
+Scientific and Statistical Computing</i>, <b>5 </b>(1984), 
+735-743<br>
+[2]&nbsp; Martens H, Næs T, &quot;Methods for calibration&quot; in <i>Multivariate 
+Calibration</i>, John Wiley &amp; Sons, Chicester, 1989<br>
+[3]&nbsp; Bro R, <i>Journal of Chemometrics</i>, <b>10</b> (1996), 47-61<br>
+[4]&nbsp; Bro R, PhD dissertation, University of Amsterdam (1998)<br>
+[5]&nbsp; Smilde AK, <i>Journal of Chemometrics</i>, <b>11 </b>(1997), 367-377<br>
+[6]&nbsp; de Jong S, <i>Journal of Chemometrics</i>, <b>12 </b>(1998), 77-81 <br>
+[7]&nbsp; Bro R et al, <i>Chemometrics and Intelligent Laboratory Systems</i> <b>
+58</b> (2001), 3-13<br>
+[8]&nbsp; Bro R, Heimdal H, <i>Chemometrics and Intelligent Laboratory Systems</i>
+<b>34</b> (1996), 85-102<br>
+[9]&nbsp; Gurden SP et al, <i>Chemometrics and Intelligent Laboratory Systems</i>
+<b>59</b> (2001), 121-136<br>
+[10] Andersson CA, Bro R,</font><font face="Verdana" color="#000000"><i> 
+Chemometrics and Intelligent Laboratory Systems</i>,<b> 52</b> (2000), 1-4<br>
+</font><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana"><a href="../win/winnpls.html"><img src="../../pics/Rewind24.gif" alt="Go to N-PLS window description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

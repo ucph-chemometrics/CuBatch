@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\ParJac.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>ParJac</b></u></font></p>
+
+<p>
+<font face="Verdana"><u>Location</u>: <span lang="it">..\cubatch\Model_PARAFAC</span>\private\ParJac.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<span lang="it">[</span><i>JTJ<span lang="it">,Gr</span></i><span lang="it">]</span> = 
+ParJac (<i>Fac</i>,<i>X</i>,<i>Cols</i>);<br>
+<br>
+<u>Description</u>:<br>
+  Calculates the <span lang="it"><b>J</b><sup>T</sup><b>J</b></span> matrix and 
+the gradient of the loss function given the loading matrices <span lang="it">for 
+a PARAFAC model </span>and<span lang="it"> </span>the original array.
+<span lang="it">It is faster than PARJacS.m but it is more memory-demanding.</span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>Fac</i>: cell array containing in each element a loading matrix, e.g. {A,B,C}<br>
+<i>X</i>: three way array on which the model has to be fitted<br>
+<i>Cols</i>: logical vector defining the non constant parameters in the vector 
+defined as [A(:);B(:);C(:)].</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>JTJ</i>: <span lang="it"><b>J</b><sup>T</sup><b>J</b>, where <b>J</b> is the 
+Jacobian matrix of the loss function with respect to the model's parameters</span><br>
+<span lang="it"><i>Gr</i>: gradient of the loss function with respect to the 
+parameters</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_GNParafac.html">Model_PARAFAC\GNParafac</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_Nway_kr.html">kr</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 07-May-2002 16:56:12<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

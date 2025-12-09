@@ -1,0 +1,84 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="Author" content="Durville">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<title>tucker</title>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_reloadPage(init) {  //reloads the window if Nav4 resized
+  if (init==true) with (navigator) {if ((appName=="Netscape")&&(parseInt(appVersion)==4)) {
+    document.MM_pgW=innerWidth; document.MM_pgH=innerHeight; onresize=MM_reloadPage; }}
+  else if (innerWidth!=document.MM_pgW || innerHeight!=document.MM_pgH) location.reload();
+}
+MM_reloadPage(true);
+//-->
+</script>
+</head>
+<body text="#000000" bgcolor="#FFCC33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana">
+<b><font size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF PCA METHOD</font></b> </font> 
+<p><font face="Verdana"><b>Historic:</b> </font> 
+<p><font face="Verdana">In 1901, Karl Pearson described for the first time the PCA (for Principal Component 
+  Analysis) model with a geometric point of view. PCA has been seen as a mean 
+  to find a least square estimator of multi-dimensional gaussian statistical model 
+  by Harold Hotelling in 1933. But it has been commonly used since the beginning 
+  of the grow of computer tools (~1950). </font> 
+<p><font face="Verdana"><b>Aim:</b> <br>
+  When you want to observe a large data set (n objects) x (p variables), You can 
+  represent your n objects in a p dimensional space. The idea of PCA is to find 
+  a f-dimensional subspaces (f small) which represent well the main variations 
+  of n objects cloud. For this , You look for subspaces which maximize the variation 
+  of the cloud. More, You choose a basis which corresponds to the singular decomposition 
+  value of X, and so PCA is nested.</font></p>
+<p><font face="Verdana"><b>Criterion:</b> <br>
+  <img src="../../pics/equations/acp.gif" width="141" height="65"> with <em>O 
+  </em>the set of orthonormal matrices, and <em>D</em> the set of diagonal square 
+  matrices. </font> </p>
+<ul>
+  <li><font face="Verdana">Columns of U are the left singular vectors of <strong>X</strong>m=<strong>USV</strong>'.</font></li>
+  <li><font face="Verdana">Diagonal elements of S are the singular values.</font></li>
+  <li><font face="Verdana">Columns of V are the right singular values.</font></li>
+</ul>
+<p>&nbsp;</p>
+<p><font face="Verdana"><b>Algorithm:</b> <br>
+  Many algorithms can be used, mainly:</font></p>
+<ul>
+  <li><font face="Verdana">Nipals: an iterative and sequential algorithm.</font></li>
+  <li><font face="Verdana">&quot;svd&quot; and &quot;eig&quot; Matlab algorithm</font></li>
+  <li><font face="Verdana">etc ...</font></li>
+</ul>
+<p><font face="Verdana"><b>Code:</b> </font> 
+<ul>
+  <li><font face="Verdana">For Nipals, 2 kinds of codes are used. A chemo toolbox code when missing 
+    data, the Matlab built-in function &quot;svds&quot; when not.</font></li>
+</ul>
+<p><font face="Verdana"><b>Applications: </b>
+</font>
+<p><font face="Verdana">There are many applications of PCA since it is the oldest and main data analysis 
+  method, easy to use and to interpret. For example, process control (spectral 
+  analysis, ...), image analysis, etc... </font> 
+<p><font face="Verdana"><b>Dataset reference:</b> </font> 
+<ul>
+  <li><font face="Verdana"><a href="../dataref.html#bat">Serquigny.mat</a> (multiple set)</font></li>
+</ul>
+<p><font face="Verdana"><b>References:</b> </font> 
+<p><font face="Verdana"><strong>Pearson K.</strong>, <em>On lines and planes of closest fit to systems 
+  of points in space</em>, Phil. Mag.,2, 11, 1901, 559-572 </font>
+<p><font face="Verdana"><strong>Hotelling H</strong>., <em>Analysis of a complex statistical variable 
+  into principal<br>
+  component</em>, J. Edu. Psy. , Vol 24, 1933, 417-441 &amp; 498-520 </font> 
+<p><font face="Verdana"><strong>Rao C.R</strong>., <em>The use and interpretation of principal components 
+  analysis in applied research</em>, Sankhya, serie A, Vol 26, 1964, 329-357
+</font>
+<p> <font face="Verdana"> <strong>Joliffe I. T.</strong>, <em>Principal Component Analysis</em>, 1986, 
+  2nd edition, New York Springer.<br>
+
+</font>
+
+<p><font face="Verdana"><a href="../win/winpca.html"><img src="../../pics/Rewind24.gif" alt="Go to PCA window description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

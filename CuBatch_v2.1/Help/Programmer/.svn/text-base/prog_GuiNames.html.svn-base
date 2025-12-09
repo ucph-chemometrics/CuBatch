@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\GuiNames.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>GuiNames</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\GuiNames.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">batch</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ GuiNames;<br>
+<br>
+<u>Description</u>:<br>
+  </font>
+<font face="Verdana" color="#000000">
+<span lang="it">This script defines some shortcuts used when defining GUI-objects 
+such as menus, buttons, etc.<br>
+It also contains the definitions of the standard colours:<br>
+<i>Frames</i>:</span></font><span lang="it"><font face="Verdana"> FRC</font></span><font face="Verdana" color="#000000"><br>
+<i>Windows</i>: </font><font face="Verdana">
+WIC</font><font face="Verdana" color="#000000"><i><br>
+ListBoxes</i>:  </font><font face="Verdana">LBC</font><font face="Verdana" color="#000000"><br>
+and the standard font and size: ari (as this is a cell vector it shall be used 
+as &quot;ari{:}&quot;)<br>
+<span lang="it">The version (and revision) of CuBatch is defined in this file.</span><br>
+</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+<u>Inputs</u>: <br>
+None<br></font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+None<br></font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it">Any file opening a GUI figure or handling events occurring in a 
+GUI figure</span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 04-Nov-2002 10:07:32<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<html>
+<HEAD>
+<TITLE>The Cubatch help : Frames definition for Menu-browsing</TITLE>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="generator" CONTENT="Programmer's File Editor">
+<META NAME="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+<META NAME="Description" CONTENT="Cubatch Help">
+<META NAME="Keywords" CONTENT="Cubatch Help"
+<META NAME="Author" CONTENT="Sébastien Gourvénec">
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+
+
+<body bgcolor="#FFFFFF" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+<font size ='+2' face="Verdana,Helvetica,Arial" color="#000000"><U><B>Alslight</B></font></U><br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Alternating Least Squares (ALS) for Multivariate Curve Resolution (MCR)<br>
+<br>
+This function performs Alternating Least Squares (ALS). It can be applied on a single matrix or on an set of several matrices (unfolded).
+The ALS procedure is quite well known and is used for many purposes. The complete file of R.Tauler and A.de Juan was modified in order to make it completely interfaced, to set default values
+and to suppress some options that are not suitable in the case of batch process data.
+<br>
+<br>function (copt,sopt,sdopt,ropt,areaopt,rtopt,r2opt) = alslight (d,x0,ils,nexp,nit,tolsigma,sizes,columnwise,rowwise,
+nonnegativityvalue,nonnegativityconcentrations,nonnegativityconcspectra,nonnegativityspectra, nonnegativityforcedtozero,nonnegativitynnls,nonnegativityfnnls,
+unimodalityvalue,unimodalityconcentrations,unimodalityspectra,unimodalityconcspec,unimodalityvertical,unimodalityhorizontal,unimodalityaverage,unimodalitytolerance,
+closurevalue,closureconcentrations,closurespectra,closureconstant,eqconstconcvalue,eqconstspecvalue,eqconstconccsel,eqconstspecssel,
+threewayvalue,threewayconstC,threewayconstS,threewayconstCS,threewaynotrilinear,threewaytrilinearshapesynchallspecies,threewaytrilinearshapeallspecies,threewaytrilinearsynchsomespecies,
+ModelIn,ModelOut);
+
+<br>
+<br><U>Inputs</U>:
+<table border="0" width="100%" cellspacing="0">
+<br>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">d </td><td><font face="Verdana,Helvetica,Arial" color="#000000">experimental data matrix</td></tr>
+<tr><td><font face="Verdana,Helvetica,Arial" color="#000000">x0 </td><td><font face="Verdana,Helvetica,Arial" color="#000000">initial estimates of the concentration profiles or of the species spectra</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">ils </td><td><font face="Verdana,Helvetica,Arial" color="#000000">allows to declare if all matrices contain the same number of species. By default, in this file, all species are present in all matrices</td></tr>
+<tr><td><font face="Verdana,Helvetica,Arial" color="#000000">nexp </td><td><font face="Verdana,Helvetica,Arial" color="#000000">number of data matrices analyzed simultaneously</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nit </td><td><font face="Verdana,Helvetica,Arial" color="#000000">maximum number of iterations (50 is the default)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">tolsigma </td><td><font face="Verdana,Helvetica,Arial" color="#000000">convergence criterion in the difference of standard deviation of residuals between iterations (0.1% is the default)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">sizes </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> vector of sizes of individual single matrices that constitute the augmented (unfolded) matrix</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">columnwise </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if it is a columnwise augmented matrix, =0 otherwise</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">rowwise </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if it is a rowwise augmented matrix, =0 otherwise</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nonnegativityvalue </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if non negativity constraint is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nonnegativityconcentrations </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if non negativity constraint for concentrations is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nonnegativityconcspectra </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if non negativity constraint for concentrations AND spectra is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nonnegativityspectra </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if non negativity constraint for spectra is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nonnegativityforcedtozero </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if to apply non negativity constraint it is forced to zero</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nonnegativitynnls </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if nnls algorithm is used to apply non negativity constraint</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">nonnegativityfnnls </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if fnnls algorithm is used to apply non negativity constraint</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalityvalue </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if unimodality constraint is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalityconcentrations </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if unimodality constraint is applied to concentrations</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalityspectra </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if unimodality constraint is applied to spectra</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalityconcspec </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if unimodality constraint is applied to concentrations AND spectra</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalityvertical </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if vertical unimodality constraint is applied</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalityhorizontal </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if horizontal unimodality constraint is applied</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalityaverage </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if average unimodality constraint is applied</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">unimodalitytolerance </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> tolerance limit for unimodality constraint</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">closurevalue </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if closure constraint is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">closureconcentrations </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if closure constraint is applied to concentrations</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">closurespectra </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if closure constraint is applied to spectra</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">closureconstant </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> closure constant for closure constraint</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">eqconstconcvalue </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if equality constraint for concentration profiles is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">eqconstspecvalue </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if equality constraint for spectral profiles is used</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">eqconstconccsel </td><td><font face="Verdana,Helvetica,Arial" color="#000000">value of the equality constraint in concentrations</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">eqconstspecssel </td><td><font face="Verdana,Helvetica,Arial" color="#000000">value of the equality constraint in spectra</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewayvalue </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 by default to specify it works with a threeway dataset</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewayconstC </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if threeway constant is used for concentration profiles</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewayconstS </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if threeway constant is used for spectral profiles</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewayconstCS </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if threeway constant is used for concentration AND spectral profiles </td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewaynotrilinear </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> =1 if the datamatrix does not have trilinear structure</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewaytrilinearshapesynchallspecies </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if trilinear structure with synchronization and equal shapes for all species are present</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewaytrilinearshapeallspecies </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if trilinear structure and equal shapes for all species are present</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">threewaytrilinearsynchsomespecies </td><td><font face="Verdana,Helvetica,Arial" color="#000000">=1 if trilinear structure with synchronization for some species is present</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">ModelIn </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> structure for inputs (before modelling step)</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">ModelOut </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> structure for outputs (after modelling step)</td></tr>
+
+</table>
+
+<br>
+<br><U>Outputs</U>:
+<table border="0" width="100%" cellspacing="0">
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">copt </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> optimized species concentrations</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">sopt </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> optimized species spectra</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">ropt </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> residuals d - copt*sopt at the optimum</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">sdopt </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> standard deviation of fitting residuals at the optimum</td></tr>
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">areaopt </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> areas of concentration profiles (only for quantitation)</td></tr>  
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">rtopt </td><td><font face="Verdana,Helvetica,Arial" color="#000000"> ratio of areas (only for quantitation)</td></tr> 
+<tr valign="top"><td><font face="Verdana,Helvetica,Arial" color="#000000">r2opt </td><td><font face="Verdana,Helvetica,Arial" color="#000000"></td></tr>
+</table>
+<br>
+<br><U>Authors</U>: 
+<br>Roma Tauler & Anna de Juan
+<br>Chemometrics and Solution Equilibria group / University of Barcelona
+<br>Department of Analytical Chemistry
+<br>Diagonal 647, Barcelona 08028
+<br>Date: 1999
+<br>e-mail roma@quimio.qui.ub.es  
+<br> 
+<br>Modified by Sébastien Gourvénec to fit the software designed in the frame of the NWAYQUAL Project
+<br>Date: 25.07.02
+<br>   
+<br><U>Contact</U>: Sébastien Gourvénec: <A HREF="mailto:sebastien.gourvenec@vub.ac.be">sebastien.gourvenec@vub.ac.be</a>
+<br>
+<br><U>References</U>
+<br>- R. Tauler, Multivariate curve resolution applied to second order data, Chemom. Intell. Lab. Sys., 1995, 30, 133-146 
+<br>- R. Tauler, A. Smilde & B.R. Kowalski, Selectivity, local rank, three-way data analysis and ambiguity in multivariate curve resolution, Journal of Chemometrics,1995, 9, 31 
+<br>
+<br><U>Adress of the file</U>
+<br>Cubatch's main directory
+
+
+
+</font>
+</body>
+</html>

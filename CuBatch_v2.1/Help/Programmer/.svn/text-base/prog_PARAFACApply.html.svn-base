@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_PARAFAC\PARAFACApply.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PARAFACApply</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Model_<span lang="it">PARAFAC\</span>PARAFACApply.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>ModelOut</i> = PARAFACApply (<i>MainFig</i>);<br>
+<br>
+<u><a name="Description">Description</a></u>:<br>
+  <span lang="it">Applies a certain PARAFAC model (that have just been 
+calculated or loaded) to a new set of data.<br>
+The new data is loaded via the </span>
+<a href="prog_Load_ExtData.html">load_extdata</a><span lang="it"> function.<br>
+If more than one model is available a listbox requester appears requesting 
+selection (which is permanent for the current session - i.e. the ModelOut.model 
+and ModelOut.validation hold in the memory contain only the chosen model) </span></font>
+<span lang="it">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+of the model's complexity.<br>
+The results are saved in the </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'prediction'</font><font face="Verdana,Helvetica,Arial" color="#000000">
+field of ModelOut.</font></span><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>MainFig</i>: <span lang="it">main CuBatch window handle.</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>ModelOut</i>: <span lang="it"><a href="prog_modelout_structure.html">ModelOut</a> 
+structure (it can be modified depending on the selection, see
+<a href="#Description">Description</a>)</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Dispatch_Apply.html">Dispatch_Apply</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_ApplyModel.html">applymodel</a>,
+<a href="prog_Load_ExtData.html">load_extdata</a><span lang="it">, parafacpred</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 27-Oct-2002 00:20:56<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>PARAFAC Model</title>
+</head>
+<body text="#000000" bgcolor="#FFCC33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana">
+<b><font size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF PARAFAC METHOD</font></b> </font>
+<p><font face="Verdana"><b>History:</b> <br>
+The model in its three-way form has been independently proposed in 1970 by R. Harshman [1] and by Carrol and 
+Chang [2]. They also proposed the 
+most part of the ALS algorithm used to fit this model and some of the techniques 
+(e.g. line-search) used for accelerating it. </font></p>
+<p><font face="Verdana">Since then, this model has been successfully employed in 
+various fields (psychometrics, analytical chemistry, batch monitoring, etc) and 
+many algorithms have been proposed (ALS, dGN, SWATLD...) [3,4] </font></p>
+<p><font face="Verdana">One of the aspects that makes this model particularly 
+appealing is the uniqueness of the solution under relatively mild conditions; 
+this means that the solution cannot be rotated without loss of fit as it is 
+possible with many bilinear model such as PCA. One of the main advantages is of 
+course the consequential interpretability, which also stems from the simpler 
+model structure (no interactions are allowed between factors as it is possible 
+in Tucker) and the reduced number of parameters.&nbsp; </font></p>
+<p><font face="Verdana"><b>Aim:</b> <br>
+PARAFAC (<i>PARAllel Factor analysis</i>) is an <i>n</i>-linear model fit on an
+<i>n-</i>way array.<br>
+I.e., given the <i>n</i>-way array <u><b>X</b></u> having elements <i>x<sub>ijkl...</sub></i>, 
+the model can be written as:<br>
+<img border="0" src="../../Programmer/pics/Eq1Parafac.gif" align="absmiddle" width="251" height="53">,<br>
+where <i>F </i>is the number of extracted factors/components and <i>e</i> the 
+residuals.<br>
+In the three-way case the model parameters <i>a</i><sub><i>if</i></sub>, <i>b</i><sub><i>jf</i></sub> 
+and <i>c</i><sub><i>kf</i></sub> can be gathered in three loading matrices <b>A</b>,
+<b>B</b> and <b>C</b>, and the model expressed as:<br>
+<img border="0" src="../../Programmer/pics/Eq2Parafac.gif" align="middle" width="325" height="61">,<br>
+where
+<img border="0" src="../../Programmer/pics/Eq3Parafac.gif" width="26" height="26"> 
+is the columnwise Kathri-Rao product, <b>E</b> is the residual matrix and (<i>I</i>x<i>JK</i>) 
+refers to the way the array is matricised [5]; namely as a (two-way) matrix with
+<i>I </i>rows and <i>JK</i> columns.</font></p>
+<p><font face="Verdana">When used for curve resolution, the aim is to recover the 
+responses of every component in the different dimensions of the original array 
+(e.g. elution profiles, kinetic profiles, etc) allowing (but it is not currently 
+implemented in this version of CuBatch) also for quantitative determination of 
+the components of a mixture.<br>
+The PARAFAC model can also be used for exploratory purposes given its relative 
+simplicity of interpretation.<br>
+<br>
+</font></p>
+<p><font face="Verdana"><b>Criterion:</b> <br>
+  Depending on the different proposed algorithms the optimisation criterion may 
+vary, and may be even &quot;unknown&quot; [3,4]. 
+The criterion which appears as the most reliable (for both theoretical and 
+practical purposes) is the least squares criterion. The problem that is solved 
+is then the following (for the three-way case)<br>
+<img border="0" src="../../Programmer/pics/ParafacCriterion.gif" align="middle" width="485" height="98">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+(1)<br>
+in other words, the square of the Euclidean distance between the model and the 
+data is minimised.<br>
+When the ALS algorithm is used, it is also possible to apply some constraints and 
+problem (1) may for example be solved subject to non-negativity for some of the parameters 
+or orthogonality of some of the matrices[5].<br>
+&nbsp;</font></p>
+<p><font face="Verdana"><b>Algorithm:</b> <br>
+  Currently, four different algorithms applicable to fitting a PARAFAC model are 
+implemented in CuBatch:</font></p>
+<ol>
+  <li><font face="Verdana">PARAFAC-ALS</font></li>
+  <li><font face="Verdana">PARAFAC-LM (named 'dGN' within the program)</font></li>
+  <li><font face="Verdana">PARAFAC-ALS with compression</font></li>
+  <li><font face="Verdana">PARAFAC-LM with compression.</font></li>
+</ol>
+<p><font face="Verdana">Thorough description of these algorithms can be found in 
+the literature [1 3 4 5] and are 
+here only outlined.</font></p>
+<p><font face="Verdana"><i>1. PARAFAC-ALS </i>(<i>Alternating Least Squares</i>)</font></p>
+<p><font face="Verdana">It is the algorithm originally proposed by Harshman [1] and later on expanded with 
+the inclusion of several type of constraints and is Alternating Least Squares 
+algorithm: the idea is to split the non-linear least squares problem (1) into 
+linear subproblems by fixing all but one of the loading matrices and to solve 
+them iteratively until convergence.<br>
+For the three-way case</font></p>
+<table border="0" style="border-collapse: collapse" width="100%" id="AutoNumber1" height="106" cellpadding="4">
+  <tr>
+    <td width="4%" height="28"><font face="Verdana">i.</font></td>
+    <td width="96%" height="28"><font face="Verdana">Set initial values for
+    <img border="0" src="../../Programmer/pics/Eq4Parafac.gif" align="absbottom" width="70" height="26"> 
+    and
+    <img border="0" src="../../Programmer/pics/Eq5Parafac.gif" align="absbottom" width="70" height="28"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" height="54"><font face="Verdana">ii.</font></td>
+    <td width="96%" height="54"><font face="Verdana">
+    <img border="0" src="../../Programmer/pics/Eq6Parafac.gif" align="middle" vspace="2" width="438" height="58"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" height="16"><font face="Verdana">iii.</font></td>
+    <td width="96%" height="16"><font face="Verdana">
+    <img border="0" src="../../Programmer/pics/Eq7Parafac.gif" width="421" height="58"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" height="16"><font face="Verdana">iv.</font></td>
+    <td width="96%" height="16"><font face="Verdana">
+    <img border="0" src="../../Programmer/pics/Eq8Parafac.gif" width="405" height="58"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" height="16"><font face="Verdana">v.</font></td>
+    <td width="96%" height="16"><font face="Verdana">Check convergence: if not 
+    converged repeat from step ii.</font></td>
+  </tr>
+</table>
+<p><font face="Verdana">The subproblems can also be solved so that the new 
+estimates of the loading matrices are found subject to the desired constraints [4].</font></p>
+<p><font face="Verdana">2. <i>PARAFAC-LM</i></font></p>
+<p><font face="Verdana">The algorithm is well spread in the optimisation field 
+and is described in [4].<br>
+Differently from ALS, problem (1) is solved as is, under the assumption that the 
+behaviour of the residuals for the single element <i>x<sub>ijk</sub></i> is well 
+approximated by a linear function with respect to the model parameters and that 
+the residuals are not &quot;too&quot; large.</font></p>
+<table border="0" style="border-collapse: collapse" width="100%" id="AutoNumber2" height="200" cellpadding="4">
+  <tr>
+    <td width="4%" valign="bottom" height="28"><font face="Verdana">i.</font></td>
+    <td width="96%" valign="bottom" height="28"><font face="Verdana">Set initial 
+    values for
+    <img border="0" src="../../Programmer/pics/Eq9Parafac.gif" align="absbottom" width="73" height="26">,&nbsp;
+    <img border="0" src="../../Programmer/pics/Eq4Parafac.gif" align="absbottom" width="70" height="26"> 
+    and
+    <img border="0" src="../../Programmer/pics/Eq5Parafac.gif" align="absbottom" width="70" height="28"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top" height="72"><font face="Verdana">ii.</font></td>
+    <td width="96%" valign="bottom" height="72"><font face="Verdana">set <b>e</b> 
+    as the vectorised residuals and set<br>
+&nbsp;<img border="0" src="../../Programmer/pics/Eq11Parafac.gif" align="absbottom" width="391" height="36"><br>
+    as the vector of the parameters</font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top" height="73"><font face="Verdana">iii.</font></td>
+    <td width="96%" valign="bottom" height="73"><font face="Verdana">Fill in the 
+    Jacobian matrix with the derivatives of the residuals with respect to the 
+    various elements<br>
+    <img border="0" src="../../Programmer/pics/Eq10Parafac.gif" width="91" height="55"></font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top" height="8"><font face="Verdana">iv.</font></td>
+    <td width="96%" valign="bottom" height="8"><font face="Verdana">The update 
+    for <b>p</b> is computed as the solution to:<br>
+    <img border="0" src="../../Programmer/pics/Eq12Parafac.gif" width="170" height="35"><br>
+    where &quot;lambda&quot; is called damping parameter</font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top" height="4"><font face="Verdana">v.</font></td>
+    <td width="96%" valign="bottom" height="4"><font face="Verdana">If the 
+    decrease of the residuals is insufficient reject the update and increase
+    <img border="0" src="../../Programmer/pics/Eq13Parafac.gif" align="absbottom" width="16" height="21">, 
+    otherwise update the parameters and reduce
+    <img border="0" src="../../Programmer/pics/Eq13Parafac.gif" align="absbottom" width="16" height="21"> 
+    (or leave it the same depending on how good is the decrease)</font></td>
+  </tr>
+  <tr>
+    <td width="4%" valign="top" height="4"><font face="Verdana">vi.</font></td>
+    <td width="96%" valign="bottom" height="4"><font face="Verdana">Check 
+    convergence: if not converged repeat from step  ii.</font></td>
+  </tr>
+</table>
+<p><font face="Verdana">Constraints have not been implemented in this algorithm 
+yet.</font></p>
+<p><font face="Verdana"><br>
+<i>3. and 4. Compression</i></font></p>
+<p><font face="Verdana">Compression is a technique that allows to reduce the 
+size of the problem of several order of magnitude and is based on a Tucker model [4-6].</font></p>
+<table border="0" style="border-collapse: collapse" width="100%" id="AutoNumber3" cellpadding="4">
+  <tr>
+    <td width="5%" valign="top"><font face="Verdana">i.</font></td>
+    <td width="95%"><font face="Verdana">Fit a Tucker model on <u><b>X</b></u> 
+    with <i>F' = F+f' </i>(<i>F </i>is the number of components in the PARAFAC 
+    model and <i>f' = </i>2, normally) components in each mode<br>
+    <img border="0" src="../../Programmer/pics/Eq14Parafac.gif" width="306" height="50"></font></td>
+  </tr>
+  <tr>
+    <td width="5%" valign="top"><font face="Verdana">ii.</font></td>
+    <td width="95%"><font face="Verdana">Fit a PARAFAC model with <i>F </i>
+    components on <b>G</b> using either PARAFAC-ALS (1.) or PARAFAC (2.)<br>
+    <img border="0" src="../../Programmer/pics/Eq15Parafac.gif" width="318" height="58"></font></td>
+  </tr>
+  <tr>
+    <td width="5%" valign="top"><font face="Verdana">iii.</font></td>
+    <td width="95%"><font face="Verdana">Expand the solution on the compressed 
+    space using <b>R</b>, <b>S</b> and <b>T</b>. E.g.<br>
+    <img border="0" src="../../Programmer/pics/Eq16Parafac.gif" width="85" height="30"></font></td>
+  </tr>
+  <tr>
+    <td width="5%" valign="top"><font face="Verdana">iv.</font></td>
+    <td width="95%"><font face="Verdana">Fit the <i>F</i> components PARAFAC 
+    model on <b>X</b> using <b>A</b>, <b>B</b> and <b>C</b> from step iii. and 
+    PARAFAC-ALS</font></td>
+  </tr>
+</table>
+<p><font face="Verdana">Constraints are not  available when compression is 
+used.</font><p><font face="Verdana">5. <i>Initialisation</i></font><p>
+<font face="Verdana">Several possibilities are available to set the initial 
+estimates for the main algorithm: column-orthogonal random matrices, random 
+matrices, NIPALS, DTLD [7], 
+SWATLD [8] or the best among all 
+these.<br>
+DTLD and SWATLD cannot deal with missing values and thus cannot be used in such 
+case<b><br>
+<br>
+Code:</b> <br>
+The code for PARAFAC-ALS is the one from the n-way toolbox a version (2.1) of 
+which is included in the software.<br>
+The same holds for NIPALS and DTLD. Most of the files for the <i>n</i>-way data 
+treatment are part of the <i>n-</i>way toolbox [9]. Updates (but CuBatch is not 
+guaranteed to work with them) can be downloaded at
+<a href="http://www.models.kvl.dk">www.models.kvl.dk</a><br>
+<br>
+The algorithms for PARAFAC-LM and SWATLD have been implemented by Tomasi &amp; Bro 
+and will soon be independently available for download. </font>
+<p><font face="Verdana"><b>Applications:<br>
+</b>
+Curve resolution, batch process monitoring, exploratory analysis, multivariate 
+calibration...</font><p><font face="Verdana"><b>Dataset reference:</b> <br>
+Fluorescence.mat</font><p><font face="Verdana"><b><a name="References">References</a>:</b> <br>
+[1]&nbsp; Harshman RA, <i>UCLA working papers in phonetics</i>,
+<b>16</b> (1970), 1-84<br>
+[2]&nbsp; Carrol JD, Chang JJ, <i>Psychometrika</i>, <b>35</b> (1970), 283<br>
+[3]&nbsp; Faber N, Bro R, Hopke PK,</font><font face="Verdana" color="#000000"><i> 
+Chemometrics and Intelligent Laboratory Systems</i>, <b>65</b> (2003), 119-137</font><font face="Verdana"><br>
+[4]&nbsp; Tomasi G, Bro R, submitted<br>
+[5]&nbsp; Bro R, PhD dissertation, University of Amsterdam (1998)<br>
+[6]&nbsp; Bro R, Andersson CA, </font>
+<font face="Verdana" color="#000000"><i>Chemometrics and 
+Intelligent Laboratory Systems</i>, <b>42</b> (1998), 105-1</font><font face="Verdana">13<br>
+[7]&nbsp; Sanchez E, Kowalski BR, <i>Journal of Chemometrics</i>, <b>4 </b>
+(1990), 29-45<br>
+[8]&nbsp; </font><font face="Verdana" color="#000000">Chen et 
+al.,<i> Chemometrics and Intelligent Laboratory Systems</i>, <b>52</b> (2000) 
+75-86.</font><font face="Verdana"><br>
+[9]&nbsp; Andersson CA, Bro R,</font><font face="Verdana" color="#000000"><i> 
+Chemometrics and Intelligent Laboratory Systems</i>,<b> 52</b> (2000), 1-4<br>
+[10] </font><font face="Verdana">Ladefoged P et al, <i>Journal of the Acoustical Society of America,
+</i><b>64</b><i> </i>(1978), 1027-1035.<b> <br>
+</b>[11]<b> </b>Ossenkopp KP et al,<b> </b> <i>Behavioural Processes</i>,<b> 
+31 </b>(1994), 129-144</font><p><font face="Verdana"><a href="../win/winparafac.html"><img src="../../pics/Rewind24.gif" alt="Go to Parafac window description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

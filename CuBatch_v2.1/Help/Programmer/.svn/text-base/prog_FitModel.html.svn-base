@@ -1,0 +1,345 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\FitModel.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b><a name="FitModel">FitModel</a></b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\FitModel.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Model</i> = FitModel(<i>FitFun</i>,<i>PredFun</i>,<i>X</i>,<i>Y</i>,<i>Factors</i>,<i>PreProcess</i>,<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+Fits a model (either in regression or simply to decompose an array in factors) 
+and saves the results in <a href="prog_modelout_structure.html#model">ModelOut.model</a>.</font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u><a name="Inputs">Inputs</a></u>: <br>
+<i>FitFun</i> and <i>PredFun </i>have specific requirements with respect to 
+input and output.
+</font>
+</p>
+
+<ul>
+  <li>
+<font face="Verdana,Helvetica,Arial" color="#000000"><i><a name="FitFun">FitFun</a><span lang="it">(X,</i>[Y,]<i>F,varargin)</i></span><br>
+<span lang="it">It is a f</span>unction fitting the desired model<i>
+</i>to the data<i>.
+</i>It can be a string (for MatLab</font><sup><font color="#000000">© </font>
+</sup><font face="Verdana,Helvetica,Arial" color="#000000">5.3 or superior) or&nbsp; 
+a function handle (for MatLab</font><sup><font color="#000000">©</font></sup><font face="Verdana,Helvetica,Arial" color="#000000"> 
+6.x or superior)<br>
+<span lang="it">T</span>he first input parameter must be X, followed (only in regression) by Y and then 
+by the dimensionality of the model <i>F</i>. <br>
+The additional inputs come next. The output of this function should be only one: 
+either a cell vector with the loading matrices in each mode as elements or a 
+structure. In the second case the fields that the returned structure has in 
+common with <a href="prog_modelout_structure.html#model">ModelOut.model</a> are 
+filled with the results.</font></li>
+</ul>
+<blockquote>
+  <blockquote>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">E.g.  </font><font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><i>Model</i> = <i>
+Tucker3Fit</i>(<i>X,F,varargin</i>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [Model.xfactors,Model.core] = 
+tucker(X,F,varargin{:});</font></p>
+    <blockquote>
+
+<p><font face="Verdana,Helvetica,Arial">can be used to compute a simple Tucker3 
+model on a generic <i>n-</i>way array and the resulting loading matrices and 
+scores will be stored in ModelOut.model.xfactors and ModelOut.model.core.<br>
+varargin{1} can be the Options, varargin{2} the constraints on the Factors and 
+so forth&nbsp; </font></p>
+    </blockquote>
+  </blockquote>
+</blockquote>
+<ul>
+  <li>
+<font face="Verdana,Helvetica,Arial" color="#000000"><i><a name="PredFun">PredFun</a><span lang="it">(X,Model,varargin)</span><br>
+  </i><span lang="it">F</span>unction computing the predictions for the desired 
+model<i>.
+</i>It can be a string (for MatLab</font><sup><font color="#000000">© </font>
+</sup><font face="Verdana,Helvetica,Arial" color="#000000">5.3 or superior) or&nbsp; 
+a function handle (for MatLab</font><sup><font color="#000000">©</font></sup><font face="Verdana,Helvetica,Arial" color="#000000"> 
+6.x or superior)<span lang="it">.<br>
+T</span>he first input parameter must be X, followed by the model parameters 
+  (i.e. by <a href="prog_modelout_structure.html#model">ModelOut.model</a> or a 
+  reduced version, so long as the function is capable of fitting the model on 
+  the data)<span lang="it">.<br>
+If a Y is necessary it shall be passed within the <i>varargin</i> parameter.</span></font></li>
+</ul>
+<blockquote>
+  <blockquote>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">E.g.  </font><font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><i>Model</i> = <i>
+Tucker3Pred</i>(<i>X,Model,varargin</i>)</font></p>
+    <blockquote>
+
+<p><font face="Verdana,Helvetica,Arial">W = Model.xfactors{ndims(X)};<br>
+for m = ndims(X)-1:-1:2<br>
+&nbsp;&nbsp; W = kr(W,Model.xfactors{m});<br>
+end<br>
+Z = nshape(Model.core,1)*W';<br>
+Model.xfactors{1} = nshape(X,1)*pinv(Z);<br>
+Model.xpred = reshape(Model.xfactors{1}*Z,size(X));</font></p>
+    </blockquote>
+  </blockquote>
+</blockquote>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<i>X</i>: double array relative to the calibration set<i><br>
+Y</i>: double array relative to the calibration set (it must be empty if it is a 
+decomposition method)&nbsp; <i><br>
+<br>
+Factors</i>:<i> </i>number of factors to extract (it can be a single number or a 
+vector depending on the desired model)<i><br>
+<br>
+PreProcess</i>: structure with two fields:
+</font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'modx'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+and </font><font face="Verdana,Helvetica,Arial" color="#800000">'mody'</font><font face="Verdana,Helvetica,Arial" color="#000000">; 
+each of them is also a structure with two fields: </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'cen'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+and </font><font face="Verdana,Helvetica,Arial" color="#800000">'scal'</font><font face="Verdana,Helvetica,Arial" color="#000000">.<i><br>
+</i></font><font face="Verdana,Helvetica,Arial" color="#800000">'modx'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+defines the preprocessing relative to X, while </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">'mody'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+refers to Y. <br>
+The two fields </font><font face="Verdana,Helvetica,Arial" color="#800000">'cen'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+and </font><font face="Verdana,Helvetica,Arial" color="#800000">'scal'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+are vectors with the same number of elements as the modes of the relative array 
+(e.g. if X is 3-way <i>PreProcess.modx.cen </i>and <i>PreProcess.modx.scal</i> 
+must be 3 x 1 (or 1 x 3) vectors. For more information on the values that these 
+two vectors can be given check the help of nprocess (<a href="http://www.models.kvl.dk">n-way 
+toolbox</a>).<br>
+&nbsp; <br>
+<i>varargin</i>: additional inputs (e.g. Options, Constraints, etc) handled 
+directly by <i>FitFun</i> and <i>PredFun</i><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u><a name="Outputs">Outputs</a></u>: <br>
+The results of the computations as well as the new model's parameters are stored 
+in <a href="prog_modelout_structure.html#model">ModelOut.model</a> <br>
+&nbsp;</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it"><a href="prog_Model_nPLS1_Calculate.html">Model_nPLS1\Calculate</a>,
+<a href="prog_Model_PARAFAC_Calculate.html">Model_PARAFAC\Calculate</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<a href="#Fit_Regression">Fit_Decomposition</a>, <a href="#Fit_Regression">
+Fit_Regression</a><span lang="it">, <a href="#CleanX">CleanX</a></span><br>
+<i>External</i>: 
+<a href="prog_DefineModelOut.html">definemodelout</a>, <span lang="it">n</span>process<span lang="it"> 
+(<a href="http://www.models.kvl.dk">N-Way toolbox</a>), nshape (<a href="http://www.models.kvl.dk">N-Way 
+toolbox</a>),</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21-Oct-2002 10:32:04<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u></font></p>
+
+<p>
+&nbsp;</p>
+ 
+<p align="center"><font face="Verdana"><a href="#FitModel"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><font face="Verdana,Helvetica,Arial"><u><font size="+2"><b>
+<a name="Fit_Decomposition">Fit_Decomposition</a></b></font></u><br>
+</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+</font><font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><i>Model</i> = 
+Fit_Decomposition(<i>FitFun</i>,<i>PredFun</i>,<i>X</i>,<i>Factors</i>,<i>PreProcess</i>,<i>varargin</i>)
+<br>
+<br>
+<u>Description</u>:<br>
+Fits a model which decomposes the X in absence of a Y of predicted variables.
+<br>
+<br>
+<u>Inputs</u>: <br>
+The same as <a href="#Inputs">FitModel</a> <br>
+<br>
+<u>Outputs</u>: <br>
+The same as <a href="#Outputs">FitModel</a>. Only the fields referring to the X 
+array are filled in. <br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span><a href="#CleanX">CleanX</a><span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span><a href="prog_DefineModelOut.html">DefineModelOut</a>, NProcess (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> <br>
+<br>
+<u>References</u> </font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#FitModel"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><font face="Verdana,Helvetica,Arial"><u><font size="+2"><b>
+<a name="Fit_Regression">Fit_Regression</a></b></font></u><br>
+</font><font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+</font><font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><i>Model</i> = 
+Fit_Regression(<i>FitFun</i>,<i>PredFun</i>,<i>X</i>,<i>Y</i>,<i>Factors</i>,<i>PreProcess</i>,<i>varargin</i>)
+<br>
+<br>
+<u>Description</u>:<br>
+Fits a regression model having X as the predictor matrix and Y as predicted variables.
+<br>
+<br>
+<u>Inputs</u>: <br>
+The same as <a href="#Inputs">FitModel</a> <br>
+<br>
+<u>Outputs</u>: <br>
+The same as <a href="#Outputs">FitModel</a>. <br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span><a href="#CleanX">CleanX</a><span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span><a href="prog_DefineModelOut.html">DefineModelOut</a>, NProcess (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> <br>
+<br>
+<u>References</u> </font></p>
+ 
+<p align="center"><font face="Verdana"><a href="#FitModel"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<hr>
+<p><u><b><font face="Verdana,Helvetica,Arial" size="+2"><a name="CleanX">CleanX</a></font></b></u><font face="Verdana,Helvetica,Arial"><br>
+&nbsp;</font></p>
+
+<p><font face="Verdana,Helvetica,Arial" color="#0000FF">function </font>
+<font face="Verdana,Helvetica,Arial">[<i>Flag</i>,<i>IndX</i>1,<i>IndX</i>2,<i>...IndXn</i>,...,<i>IndY</i>1,<i>IndY</i>2,<i>...IndYm</i>] 
+= CleanX(<i>X</i>,<i>Y</i>);</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Description</u>:<br>
+Extracts the indexes on <i>X</i> corresponding to slabs that are <u>not</u> 
+constituted <u>only</u> by missing values.<br>
+In case a <i>Y</i> is provided the horizontal slabs (i.e. the samples/batches) 
+that have only missing values either in <i>X</i> <u>or</u> in <i>Y</i> are 
+absent from these indexes.&nbsp; <i>Flag</i> is 1 in case any of the slabs had 
+to be removed. Otherwise it is 0.<br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:<i> n-</i>way array (where <i>n</i> &gt;= 2)<br>
+<i>Y</i>:<i> m-</i>way array (where <i>m</i> &gt;= 2)<br>
+The first mode of <i>X</i> and <i>Y</i> must have the same dimensions in the 
+first mode.<br>
+<br>
+<u>Outputs</u>: <br>
+<i>Flag</i>: is <span lang="it">1</span> in presence of at least one slab in either <i>X</i> or <i>Y</i> 
+containing only missing values<br>
+</font>
+<font face="Verdana,Helvetica,Arial"><i>IndX</i>1,<i>IndX</i>2,<i>...IndXn</i></font><font face="Verdana,Helvetica,Arial" color="#000000">: indexes in the<i> n-</i>dimensions 
+of <i>X</i>.<br>
+</font>
+<font face="Verdana,Helvetica,Arial"><i>IndY</i>1,<i>IndY</i>2,<i>...IndYm</i>:</font><font face="Verdana,Helvetica,Arial" color="#000000"> indexes in the<i> 
+m-</i>dimensions of <i>Y</i>.<br>
+<span lang="it"><u><br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span>none<span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; </span>nshape (<a href="http://www.models.kvl.dk"><i>n</i>-way 
+toolbox</a>)<br>
+<br>
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a> <br>
+<br>
+<u>References</u> </font></p>
+
+<p align="center"><font face="Verdana"><a href="#FitModel"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+</font>
+</p>
+</body>
+</html>

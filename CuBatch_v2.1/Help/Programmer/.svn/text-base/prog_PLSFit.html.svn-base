@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_nPLS1\PLSFit.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PLSFit</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Model_nPLS1\nPLSFit.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Model_Parameters</i> = PLSFit (<i>X</i>,<i>Y</i>,<i>F</i>,<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it"><i><a href="../../Prova/Help/Programmer/prog_FitModel.html">
+Fit_Fun</a></i> fitting the  PLS1 model to the array <i>X</i> trying to predict
+<i>Y</i> using the npls algorithm of the NWay toolbox.</span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>: <span lang="it">double array of predictors</span><br>
+<i>Y</i>: <span lang="it">double vector of predictands</span><br>
+<i>F</i>: <span lang="it">number of latent variables to extract.</span><br>
+<i>varargin</i>: <span lang="it">not in use</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Model_Parameters</i>: Insert description<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_nPLS1_Calculate.html">Model_nPLS1\Calculate</a><span lang="it"> 
+via <i><a href="prog_FitModel.html#FitFun">Fit_Fun</a></i> fitting the PARAFAC 
+model to the array X using an ALS algorithm (the NWay toolbox implementation).</span><br>
+<br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_Nway_npls.html">npls</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21-Aug-2002 21:37:12<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

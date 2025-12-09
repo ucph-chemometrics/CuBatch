@@ -1,0 +1,378 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>files</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana">
+<b><u><font size=+1><a name="II Edit">II&nbsp; Edit</a></font></u></b><img border="1" src="../pics/menusedit.jpg" vspace="20" align="left" hspace="25" width="157" height="137"></font><p>
+<font face="Verdana">The Edit menu is available only in the advanced mode.</font></p>
+<ul>
+  <li>
+<font face="Verdana">
+  <b><a href="#View data">View data</a></b>; it allows to display the data 
+  either as two-dimensional plot as well as landscapes in the different modes.</font></li>
+  <li> <font face="Verdana"><b><a href="#Permute">Permute</a></b>; it allows to 
+  change the order of the modes in a single set data set</font></li>
+  <li> <font face="Verdana"><b><a href="#Reshape">Reshape</a></b>; it allows to 
+  reshape (also mixing the modes, if one desires) a single set data set (i.e. 
+  both X and Y)</font></li>
+  <li><font face="Verdana"><b><a href="#Labels&Info">Labels &amp; Info</a></b>; 
+  it allows to edit mode, sample and variables labels, description, author etc.</font></li>
+  <li><font face="Verdana"><b><a href="#Select">Select</a></b>; it allows the 
+  selection of subsets of data for computing/validating a certain model<br>
+    &nbsp; </font> </li>
+</ul>
+<hr>
+<p><b><font face="Verdana"><a name="View data">View data</a></font></b><p>
+<font face="Verdana">All data sets can be displayed as two dimensional plots as 
+well as landscapes, provided that the data set has three dimensions or less.<br>
+<img border="0" src="../pics/Editmenus2.jpg" hspace="10" vspace="10" width="405" height="133"><br>
+As for the landscapes, the plot refers to a single matrix, in the case of two 
+dimensional plots it is then the complete data matrix, whereas for three-way 
+arrays it is necessary to fix one of the modes. The fixed mode is given by the 
+submenu: &quot;Mode 1&quot;, &quot;Mode 2&quot; or &quot;Mode 3&quot;.<br>
+Having loaded the Fluorescence data set (both X and Y). And selecting: Edit -&gt; 
+View data -&gt; Landscape -&gt; Mode 3, the following requester appears:<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber1" cellpadding="6">
+  <tr>
+    <td width="50%" valign="top"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus4.jpg" align="left" hspace="10" width="198" height="421">It 
+    is indeed possible to choose only one variable.<br>
+    If one selects &quot;285 nm&quot;, the image on the right appears.</font></td>
+    <td width="50%"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus3.jpg" width="605" height="483"></font></td>
+  </tr>
+</table>
+<p><font face="Verdana">A two dimensional plot relative to one mode (for a three 
+way array) displays one plot for each variable in the selected dimension:<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber2" cellpadding="10">
+  <tr>
+    <td width="50%"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus3b.jpg" width="594" height="465"></font></td>
+    <td width="50%" align="left" valign="top"><font face="Verdana">If the first 
+    mode is selected then 15 plots (for the Fluorescence data set) are 
+    displayed.<br>
+    Each of them has length 990 (that is 66 x 15).</font><p>
+    <font face="Verdana">In other words the complete data set is displayed with 
+    the two non fixed modes on the X axis. The chosen unfolding is then the one 
+    having the fixed mode as rows and the two others as columns.</font></p>
+    <p><font face="Verdana">For the picture on the left, this means that the 
+    first part (up to the first vertical line) contains the emission spectra at 
+    the first excitation wavelength.</font></td>
+  </tr>
+</table>
+<p><font face="Verdana">The &quot;philosophy&quot; for two dimensional arrays is the same, 
+therefore if one wants to display the columns (i.e. the variables) of a two way 
+array the second mode is to be chosen<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber3" cellpadding="10">
+  <tr>
+    <td width="50%" align="left" valign="top"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus5.jpg" align="top" width="406" height="141"></font><p>
+    <font face="Verdana">The figure here refers to the Y array for the 
+    Fluorescence data set.</font></td>
+    <td width="50%"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus6.jpg" width="601" height="483"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana">
+<a href="#II Edit">
+<img src="../pics/Up24b.gif" border="0" width="24" height="24"></a><a href="#PlotStruct">
+</a></font></p>
+<hr>
+<p><b><font face="Verdana"><a name="Permute">Permute</a></font></b><p align="left">
+<font face="Verdana">&quot;Single set&quot; data sets can be permuted in any desireable 
+fashion. The only limitation is when both X and Y are loaded; in this case any 
+permutation is accepted so long as at least the first mode remains the same (in 
+other terms, they <u>must</u> have the first mode in common) for both the 
+arrays.<br>
+<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber4" cellpadding="10">
+  <tr>
+    <td width="100%"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus8.jpg" align="left" hspace="10" vspace="10" width="197" height="134">Upon 
+    loading the Fluorescence data set has dimensions: 15 x 66 x 15</font></td>
+  </tr>
+  <tr>
+    <td width="100%"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus7.jpg" align="left" hspace="10" vspace="10" width="386" height="220">By 
+    selecting Edit -&gt; Permute The window on the left opens; if one wants to have 
+    &quot;Emission&quot; as the third mode he/she has to type 3 in the corresponding edit 
+    object and 2 in the edit object relative to the third mode.<br>
+    <img border="0" src="../pics/Editmenus9.jpg" hspace="10" vspace="10" width="205" height="110"><br>
+    After pressing OK on the &quot;Permute data&quot; window the InfoBox shows the new 
+    dimensions of the permuted data set.<br>
+    If the same &quot;mode-index&quot; is repeated an error message is produced, the same 
+    occurs if the dimensions in the first mode are not identical for X and Y or 
+    if the labels in the first mode for X and Y are not the same.<br>
+&nbsp;</font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana">
+<a href="#II Edit">
+<img src="../pics/Up24b.gif" border="0" width="24" height="24"></a><a href="#PlotStruct">
+</a></font></p>
+<hr>
+<p><b><font face="Verdana"><a name="Reshape">Reshape</a></font></b><font face="Verdana"><br>
+<br>
+One or more modes can be split or joined by using this menu.<br>
+If both X and Y are present it is initially asked which one one desires to 
+reshape:<br>
+<img border="0" src="../pics/Editmenus11.jpg" vspace="10" width="301" height="129"><br>
+The following requester allows to decide whether one wants to concatenate 
+(&quot;decrease&quot;) two or more modes or to split (&quot;increase&quot;) them:<br>
+<img border="0" src="../pics/Editmenus10.jpg" hspace="10" vspace="10" width="341" height="129"><br>
+If one chooses &quot;decrease&quot; a window such as the following appears:<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber5" cellpadding="10">
+  <tr>
+    <td width="29%"><font face="Verdana">
+    <img border="0" src="../pics/Editmenus12.jpg" align="left" hspace="10" vspace="10" width="256" height="360"></font></td>
+    <td width="71%" valign="top"><font face="Verdana">The checked mode is the 
+    one to be split; in this case (albeit for this specific data set the choice 
+    is meaningless), it is decided to split the first mode into a 5 x 3 array.<br>
+    The &quot;Evaluate&quot; button will return an error message if the chosen reshaping 
+    is not feasible. The new dimensions will be visible immediately above the 
+    said button.</font><p><font face="Verdana">The &quot;Default&quot; button returns to 
+    the original dimensions so that a new reshape operation can be performed.<br>
+    <br>
+    Press &quot;OK&quot; to accept the reshaping and continue.</font><p>&nbsp;</td>
+    </tr>
+  </table>
+<p><font face="Verdana">If one chooses decrease two or more modes are joined 
+into one (i.e. it is possible to matricise - unfold - an array)<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber6" cellpadding="6">
+    <tr>
+      <td width="33%"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus13a.jpg" align="left" hspace="5" vspace="5" width="256" height="360">First 
+      select the two modes to concatenate</font></td>
+      <td width="33%"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus13b.jpg" align="left" hspace="10" vspace="5" width="256" height="360">By 
+      pressing &quot;Evaluate&quot; the new dimensions are displayed.<br>
+      In this case the array is matricised in the form <i>I</i> x <i>JK</i>.</font></td>
+      <td width="34%" align="left" valign="top"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus14.jpg" align="top" hspace="10" vspace="10" width="192" height="106"><br>
+      After pressing OK the InfoBox shows the new dimensions for the array.<br>
+&nbsp;</font></td>
+    </tr>
+  </table>
+<p><font face="Verdana"><b>NB</b> In case X and Y are present the same reshaping 
+shall occurs on both if the first mode is interested: if after the reshaping the 
+two first modes have different labels (or size in the first mode) an error 
+message will be displayed.</font><p align="center"><font face="Verdana">
+  <a href="#II Edit">
+<img src="../pics/Up24b.gif" border="0" width="24" height="24"></a><a href="#PlotStruct">
+  </a></font></p>
+  <hr>
+<p><b><font face="Verdana"><a name="Labels&amp;Info">Labels &amp; Info</a></font></b><p>
+  <font face="Verdana">This menus allows to edit the additional information 
+  stored associated to the data (both X and Y).<br>
+  It has one or two submenus depending on whether a Y matrix/array is available.<br>
+  <img border="0" src="../pics/Editmenus15.jpg" hspace="5" vspace="5" width="197" height="130"><br>
+  If one imports the array &quot;X&quot; from the &quot;claus.mat&quot; data set, standard labels 
+  are created (i.e. &quot;Sam. #&quot; in the first mode and &quot;Var. #&quot; in the others). The 
+  labels editor appears then as:<br>
+&nbsp;</font><table border="0" cellspacing="1" width="100%" id="AutoNumber7" cellpadding="10">
+    <tr>
+      <td width="34%"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus16.jpg" hspace="10" vspace="10" width="316" height="414"></font></td>
+      <td width="66%" align="left" valign="top"><font face="Verdana">In the 
+      upper right corner the &quot;name&quot; of the data set is visible, immediately 
+      underneath are the dimensions.<br>
+      The listbox in the left part specifies the current labels in the mode 
+      defined in the &quot;Mode&quot; frame.</font><p><font face="Verdana">There are 
+      different ways of defining the labels in a certain mode.<br>
+      It is possible to import them from a .mat file or from a .txt file.<br>
+      In the first case there are three possibilities:</font></p>
+      <ol>
+        <li><font face="Verdana">Cell vector of chars with a number of elements 
+        equal to the number of selected variables</font></li>
+        <li><font face="Verdana">Char array with a number of rows equal to the 
+        the number of selected variables</font></li>
+        <li><font face="Verdana">Vector of scalars with length equal to the 
+        number of variables in the mode (this option is not active unless or 
+        variables were selected). The same values will be employed as scalars to 
+        plot against in the models as well as when displaying the raw data.</font></li>
+      </ol>
+      <p><font face="Verdana">In case one wants to import the labels from a text 
+      file, the latter must have the label for one variable on each line, i.e. 
+      the end of the line is considered as the end of the label.<br>
+&nbsp;</font></td>
+    </tr>
+  </table>
+<p><font face="Verdana">For instance, to import from &quot;claus.mat&quot; the emission 
+wavelengths:<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber8" cellpadding="6">
+    <tr>
+      <td width="31%" valign="top"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus17.jpg" align="left" width="154" height="105">Change 
+      the mode to &quot;Mode 2&quot;</font></td>
+      <td width="42%" valign="top"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus18.jpg" align="left" hspace="10" width="205" height="368">By 
+      right-clicking on the listbox a context-menu appears.</font><p>
+      <font face="Verdana">Choose select all.</font></td>
+      <td width="27%" valign="top"><font face="Verdana">
+      <img border="0" src="../pics/EditMenus19.jpg" vspace="10" width="202" height="134"><br>
+      Select, either from the context menu or from the menu &quot;Files&quot;, the &quot;import 
+      -&gt; from .mat&quot; menu.<br>
+      A requester appears asking for the file and subsequently (unless the file 
+      contain only one variable) which variable to load.<br>
+&nbsp;</font></td>
+    </tr>
+    <tr>
+      <td width="31%" valign="top"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus19b.jpg" align="left" hspace="9" width="198" height="421">Select 
+      EmAx</font></td>
+      <td width="42%" valign="top"><font face="Verdana">To define the labels a 
+      measurement unit is asked. In this case insert &quot;nm&quot;.</font><p>
+      <font face="Verdana">
+      <img border="0" src="../pics/Editmenus20.jpg" width="406" height="122"><br>
+      <br>
+      <b>NB</b> The measurement unit can also be empty; in such case the labels 
+      will be identical to the loaded scalars.</font></td>
+      <td width="27%" valign="top"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus21.jpg" align="left" hspace="9" width="157" height="350">The 
+      new labels are finally visible in the list box.</font></td>
+    </tr>
+  </table>
+<p><font face="Verdana">The name of the data set can be changed via the: Edit -&gt; 
+Rename data set menu;<br>
+&nbsp;</font><table border="0" cellspacing="1" width="100%" id="AutoNumber9" cellpadding="6">
+    <tr>
+      <td width="50%"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus22.jpg" align="left" hspace="10" vspace="10" width="177" height="186">If 
+      one wants to change the information relative to the current mode (e.g. in 
+      the claus data set to rename the second mode as &quot;Emission&quot;), he/she can 
+      choose Edit -&gt; Rename Mode<br>
+      The requester on the right appears:</font></td>
+      <td width="50%"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus23.jpg" width="406" height="215"></font></td>
+    </tr>
+  </table>
+  <p><font face="Verdana">&quot;Name&quot; is the name appearing in the menus as well as 
+  in the titles whenever there is reference to the specific mode.<br>
+  &quot;Axis labels&quot; appears under the axes whenever something (e.g. the loadings) 
+  are plot versus the scalars in this mode.<br>
+  &quot;Default labels&quot; are used when the menu Edit -&gt; Default Names is chosen. The 
+  selected labels are then in the form:<br>
+  &quot;Default-Label #1&quot;.<br>
+  <br>
+  It is possible to rename the single variables also within the editor: select 
+  some variables in the listbox and choose the Edit -&gt;Rename Variables menu 
+  (only Rename in the context menu). A requester allowing to edit the&nbsp; 
+  selected labels appears. <br>
+  <img border="0" src="../pics/Editmenus27.jpg" vspace="10" width="406" height="139"><br>
+  <b>NB </b>The renaming of the variables does not affect the scalars (even when 
+  the scalars have been used to define the labels themselves).<br>
+  <br>
+  One last possibility is to use the &quot;Define variables as -&gt; Prefix + Number&quot; or 
+  &quot;Define variables as -&gt; Number + Meas Un.&quot; menus (the second is available only 
+  if all the variables in the current mode have been selected). A suitable 
+  requester appears:<br>
+  <br>
+  <img border="0" src="../pics/Editmenus28.jpg" width="406" height="157"><br>
+  <br>
+  After pressing on the OK button the labels are updated</font></p>
+  <p><font face="Verdana">
+  <img border="0" src="../pics/Editmenus29.jpg" width="156" height="103"><br>
+  <br>
+  <b>NB</b> The numerical values (<u>only</u> when defined as the Number + Meas. 
+  Unit) are also used as scalars in the plots.<br>
+  <br>
+  If one wants to return to the default values he/she shall just select &quot;Default 
+  names&quot; in the Edit menu or in the context menu.<br>
+  <img border="0" src="../pics/Editmenus30.jpg" vspace="10" width="161" height="180"><br>
+  The change will affect only the selected variables:<br>
+  <br>
+  <img border="0" src="../pics/Editmenus31.jpg" width="157" height="97"><br>
+  <br>
+  It is also possible to edit Author and Description associated to the data set 
+  via the Edit -&gt; Author and Edit -&gt; Description menus. A suitable requester 
+  appears:<br>
+&nbsp;</font></p>
+  <table border="1" cellspacing="1" width="100%" id="AutoNumber10">
+    <tr>
+      <td width="34%"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus24.jpg" hspace="10" vspace="10" width="326" height="431"></font></td>
+      <td width="66%" valign="top"><font face="Verdana">By means of the View -&gt; 
+      Author and View -&gt; Description menus
+      <img border="0" src="../pics/Editmenus25.jpg" vspace="10" hspace="10" width="111" height="83"><br>
+      it is also possible to display these to information:<br>
+      <img border="0" src="../pics/Editmenus26.jpg" vspace="10" hspace="10" width="172" height="123"></font></td>
+    </tr>
+  </table>
+<p align="center"><font face="Verdana">
+<a href="#II Edit">
+<img src="../pics/Up24b.gif" border="0" width="24" height="24"></a><a href="#PlotStruct">
+</a></font></p>
+  <hr>
+<p><b><font face="Verdana"><a name="Select">Select</a></font></b><p>
+  <font face="Verdana">It makes possible to apply the desired models to subsets 
+  of samples/batches or variables; the choice of which one to use is made via 
+  the Edit -&gt; Select submenus:<br>
+  <img border="0" src="../pics/Editmenus32.jpg" hspace="10" vspace="10" width="276" height="167"><br>
+  <b>NB</b> If only X is available the Select Y Variables is not displayed.</font><p>
+  <font face="Verdana">With Select Batches one can assign the Samples/Batches to 
+  the test set/calibration set:<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber11">
+    <tr>
+      <td width="38%"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus33.jpg" hspace="10" vspace="10" width="366" height="535"></font></td>
+      <td width="62%" valign="top"><font face="Verdana">The asterisks identify 
+      the samples/batches that belong to the calibration set.<br>
+      <br>
+      If a T is also present the sample/batch belongs to the Test set (this 
+      option is relevant only for those models - such as (n)PLS1 - that support 
+      the test set validation). </font>
+      <p><font face="Verdana">In the figure on the left sample 6 and 14 are left 
+      out of the computation while samples 4 and 10 represent the calibration 
+      set.<br>
+      <br>
+      In the &quot;Groups&quot; list box the numbers in parenthesis are respectively the 
+      number of samples/batches in the calibration set and the number of 
+      samples/batches in the test set.<br>
+      <br>
+      A context menu in the &quot;Samples&quot; list box allows to highlight subsets in 
+      the sample/batch mode<br>
+      <img border="0" src="../pics/Editmenus34.jpg" hspace="10" vspace="10" align="left" width="248" height="83"><br>
+      or to remove the highlighted samples/batches from both calibration and 
+      test set (remove all from both).</font></td>
+    </tr>
+  </table>
+<p><font face="Verdana">The &quot;Select X Variables&quot; (or Select Y Variables) menu, 
+allows to select subsets of variables in the 2nd, 3rd, ... mode.<br>
+&nbsp;</font><table border="1" cellspacing="1" width="100%" id="AutoNumber12">
+    <tr>
+      <td width="50%" valign="top"><font face="Verdana">
+      <img border="0" src="../pics/Editmenus35.jpg" hspace="10" vspace="10" width="515" height="434"></font></td>
+      <td width="50%" valign="top"><font face="Verdana">The
+      <font color="#800000">'X *'</font> (or <font color="#800000">'Y *'</font>) 
+      marker identifies the variables that will be employed in the computation.<br>
+      <br>
+      The numbers in parenthesis beside the Modes' names are the variables 
+      assigned to the predictors (the first) or the predictands (the second). It 
+      is currently possible to assign X variables to the predictors only and Y 
+      variables to the predictands only.<br>
+      <br>
+      If no variables are selected in one of the modes but there are selections 
+      in others, the complete mode will be used.<br>
+      <br>
+      A context menu allows to select subsets of variables
+      <img border="0" src="../pics/Editmenus36.jpg" hspace="10" vspace="10" align="left" width="213" height="280">(one 
+      every ... of the highlighted ones), to select them all or to desect the 
+      highlighted ones.<br>
+&nbsp;</font></td>
+    </tr>
+  </table>
+<p align="center"><font face="Verdana">
+<a href="#II Edit">
+<img src="../pics/Up24b.gif" border="0" width="24" height="24"></a><a href="#PlotStruct">
+</a></font></p>
+<p><font face="Verdana"><br>
+<a href="files.html"><img src="../pics/back24b.gif" alt="Back to Files" width="24" height="24" border="0"></a> 
+  <a href="factoranalysis.html"><img src="../pics/forward24b.gif" alt="Go to Factor Analysis" width="24" height="24" border="0"></a>
+</font> 
+</body>
+</html>

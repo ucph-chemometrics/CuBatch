@@ -1,0 +1,419 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="en-gb">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Implementing a new model</title>
+</head>
+
+<body link="#000000" vlink="#000000" alink="#000000" bgcolor="#FFFFFF">
+
+<p style="text-indent: 3; line-height: 150%"><u><b>
+<font face="Verdana" size="4">How to implement a new model</font></b></u></p>
+<p style="text-indent: 3; line-height: 150%"><font face="Verdana">Implementing a 
+new model in CuBatch requires the writing of new functions, specific for that 
+model, as well as the editing of some of the existing ones whenever the 
+execution of model-specific code is necessary (e.g. fit a model to a certain 
+data set).</font></p>
+<p style="text-indent: 3; line-height: 150%"><b><font face="Verdana">1.
+<span lang="it">Create the </span> 
+<a name="Model_* directory">Model_* 
+directory</a></font></b><font face="Verdana"><br>
+Creating a directory <span lang="it"><b>..\CuBatch\Model_*</b> (</span>where the asterisk stands for the 
+model name <span lang="it">- </span>e.g. Model_OPA, Model_PARAFAC, Model_Tucker, 
+etc<span lang="it">) </span>for all the files relative to the model is not necessary 
+for CuBatch to work properly, but it is consistent with the existing core of 
+implemented methods<span lang="it"> and helps in retrieving the files relative 
+to them.</span><br>
+This directory shall contain those files, relative to the model, that are called 
+from a file in the main CuBatch directory, from a file in <span lang="it">&quot;</span>..\Cubatch\Common<span lang="it">&quot;</span> or 
+from the main workspace (as in callback functions).<br>
+The main <b>Model_*</b> directory will contain a <b>\private</b> directory with 
+files accessible only from <b>Model_*</b> or <b>&nbsp;Model_*\private</b>.<br>
+Again, the existence of a \private directory is not necessary for the main 
+program to work, but it would be consistent with the rest of the existing code.<br>
+The file names in the Model_* directory should start with the model name, which, 
+for the rest of this document will be symbolised by an asterisk<span lang="it">:
+<b>PARAFAC</b>ActivatePlots, <b>TuckerPlot</b>, etc.</span><br>
+The names in the private directory are not relevant as there is no risk of 
+executing them <span lang="it">from the wrong directory;</span> nevertheless for some functions, some 
+conventions have been used for some of the file's names.</font></p>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana"><b>2. Accessing the data<br>
+</b>The data is available in five data structures &quot;saved&quot; as application-defined 
+data in the main window as well as global variables (some of them):</font></span></p>
+<ol>
+  <li>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana"><i><a href="prog_X.html">X</a></i>, cell vector with one or two elements, the first 
+referring to X and the second to Y</font></span></p>
+  </li>
+  <li>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana"><i><a href="prog_Content_structure.html">Content</a></i>, cell vector of two elements, with the 
+Content objects of respectively X and Y</font></span></p>
+  </li>
+  <li>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana"><i><a href="prog_modelinstructure.html">ModelIn</a></i>, 
+structure with the options and the selections for computing a certain model, it 
+contains also the selection on the sample/batches and the variables</font></span></p>
+  </li>
+  <li>
+<p style="text-indent: 3; line-height: 150%"><span lang="it"><i>
+<font face="Verdana"><a href="prog_modelout_structure.html">ModelOut</a></font></i><font face="Verdana">, 
+structure holding the results of the computation of a model or its application 
+to a new set of data</font></span></p>
+  </li>
+  <li>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana"><i><a href="prog_PlotStruct_structure.html">PlotStruct</a></i><a href="prog_PlotStruct_structure.html" style="text-decoration: none">,</a> 
+structure with the selections for the current plot (if any).</font></span></p>
+  </li>
+</ol>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana">All these can be accessed via the getappdata/setappdata 
+MatLab functions or alternatively using their extended versions
+<a href="prog_getcvdata.html">getcvdata</a>/<a href="prog_setcvdata.html">setcvdata</a>.<br>
+<i><a href="prog_X.html">X</a></i>, <i><a href="prog_modelinstructure.html">ModelIn</a></i> and <i><a href="prog_modelout_structure.html">ModelOut</a></i> 
+exist also as global variables and, as such, are accessed by numerous functions 
+within CuBatch<sup><a href="#1">1</a></sup>. The up-to-date versions of these 
+data structures are still those saved as application-defined data of the main 
+window and this way of accessing them should be used for new models as well.  <br>
+Whenever a certain callback function requires to access these data, it is 
+sufficient to pass the handle of the main figure as an argument or even no 
+argument at all: the main window is in fact traceable for it has the
+<font color="#800000">'userdata'</font> property defined as <font color="#800000">
+'CuBatch'</font>.<br>
+<b>NB</b> <i>Other functions within the GUI can access these data structures and 
+it is therefore suggested to create copies of them within the function and 
+&quot;save&quot; them in the main window only when an 'OK' (or equivalent) button is 
+pressed or no error has occurred.</i></font></span></p>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana">The sample/batches and variable selection is made available 
+through the <a href="prog_modelinstructure.html#sam">ModelIn.sam</a> and <a href="prog_modelinstructure.html#var">ModelIn.var</a> 
+fields.<br>
+In order to use these selection and extract the proper subset of X (and Y) for 
+the calculations the function <a href="prog_DefineArray.html">DefineArray</a> 
+can be used.</font></span></p>
+<p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana">Once the model is calculated the ModelOut structure is to 
+be filled in, particularly important are two fields:
+<a href="prog_modelout_structure.html#modelname">ModelOut.modelname</a> and <a href="prog_modelout_structure.html#modelname">ModelOut.data</a>.
+The <a href="prog_modelout_structure.html#info">ModelOut.info</a> field is a structure with model-specific fields 
+and it need also be filled in (when requested by other model's functions).<br>
+&nbsp;</font></span></p>
+<p style="text-indent: 3; line-height: 150%"><font face="Verdana"><b>
+<span lang="it">3</span>. 
+*function files<br>
+</b>Eight *function files <span lang="it">must be create</span> for
+<span lang="it">every</span> new model:</font></p>
+<ol>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><i>
+  <a name="*ActivatePlots">*ActivatePlots</a></i>: generates the menus under the 'Results'<span lang="it">
+  </span>menu <span lang="it">(having tag <font color="#800000">'res'</font>)
+  </span>associated 
+  to the model currently present in memory (either after calculation or 
+  loading). It shall automatically handle the change in menus if the model is 
+  applied to a new set of data.<span lang="it"> The callback function of the
+  <font color="#800000">'Results'</font> menus must be the <a href="#*Plot">
+  *Plot</a> function of the current model.</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><i>
+  <a name="*Apply">*Apply</a></i>: 
+  handles the application of a model (in the
+  <a href="prog_modelout_structure.html">ModelOut</a> form)<span lang="it"> to 
+   
+  new data. The loading of the new data is made within this function and can 
+  be executed using the <a href="prog_Load_ExtData.html">Load_ExtData</a> 
+  function.<br>
+  The fitting of the existing model to new data is made via the
+  <a href="prog_ApplyModel.html">ApplyModel</a> function, which itself calls the <a href="#*Pred">*Pred</a> function.<br>
+  The results of the projection must be saved in
+  <a href="prog_modelout_structure.html#prediction">ModelOut.prediction</a> and 
+  the function must return the updated ModelOut structure.<br>
+  If the returned ModelOut is empty the procedure will be considered aborted and 
+  the main <a href="prog_modelout_structure.html">ModelOut</a> structure will not be updated with the results of the 
+  projection on new data.</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><i>
+  <a name="*DisplayInfo">*DisplayInfo</a></i><span lang="it">, 
+  displays the information about the current model in the &quot;InfoBox&quot; (i.e. an 
+  axes object having tag: <font color="#800000">'CBInfoFrame'</font>). It must 
+  contain, in the first lines, a call to <a href="prog_DisplayInfo.html">
+  DisplayInfo</a>, which takes care of the data array(s) informations.<br>
+  All the text displayed in the InfoBox shall be given tag <font color="#800000">'textfig'</font>, so that it 
+  can be removed when an update of the display information is 
+  needed.</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><i>
+  <a name="*Fit">*Fit</a></i><span lang="it">, is a function fitting the desired model to a certain set of data. The 
+  requirements of this function are specified in <a href="prog_FitModel.html#FitFun">
+  FitModel</a>. <br>
+  There can be more than one of these 
+  functions for the same model depending for instance on the algorithm that one 
+  desires to employ (e.g. for the PARAFAC model there are two: <a href="prog_PARAFACFit.html">PARAFACFit</a> 
+  and
+  <a href="prog_PARAFACGNFit.html">PARAFACGNFit</a>).</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><i>
+  <a name="*Model">*Model</a></i><span lang="it">, 
+   
+  creates the GUI handling the choices (e.g. number of factors, which 
+  algorithm to use, options, constraints, etc) directly or via other ad-hoc 
+  figure-opening functions present in the Model_* directory (see for instance
+  <a href="prog_PARAFACConstraints.html">PARAFACConstraints</a>).<br>
+  The layout of the modelling window is fixed:<br>
+  <img border="0" src="pics/_Model%20Layout.jpg" align="left" width="650" height="282">The 
+  &quot;Model area&quot; is set in the upper left corner.<br>
+  The &quot;Validation area&quot; is in a frame in the lower left corner.<br>
+  The lower right part of the figure is reserved to the compute/cancel 
+  (bootstrap in some methods) actions.<br>
+  Additional functions that are common to most of the methods (namely 
+  preprocessing and constraints) are handled by buttons located in the upper 
+  right corner.<br>
+  The <font color="#800000">'Preferences'</font> menu is utilised for those options that are model specific 
+  (such as the choice of the algorithm).<br>
+  The <font color="#800000">'Help'</font> menu, on the other hand should have the user-help window for the 
+  implemented model opened in the browser.<br>
+  The calculation/validation of the model can be performed via the function 
+  <a href="prog_FitModel.html">FitModel</a> and <a href="prog_ValidateModel.html">ValidateModel</a>, 
+  which save the results in the corresponding part of the
+  <a href="prog_modelout_structure.html">ModelOut</a> structure.<br>
+  <b>NB</b>. The ModelOut.info field is model-dependent and must be defined and 
+  filled within this function (or one of its subroutines).</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><i>
+  <a name="*Plot">*Plot</a></i><span lang="it">: 
+  it handles the plotting of the results stored in the
+  <a href="prog_modelout_structure.html">ModelOut</a> structure. Currently the 
+  different methods employ various approaches. In general the options can be 
+  restricted to two: </span></font>
+  <ol>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana">
+  <span lang="it">the  </span><i>
+  <a name="*Plot">*Plot</a><span lang="it"> </span></i>
+  <span lang="it">function calls (depending on the tag of the 
+  requesting menu),  specific plotting functions that are all present in the 
+  \private directory (e.g. PARAFAC);</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana">
+  <span lang="it">the plot function handles directly the plot, which is chosen 
+  via one of the input parameters (e.g. Tucker)</span></font></li>
+</ol>
+
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana">
+  <span lang="it">The axes must be given tag <font color="#800000">'cbaxes'</font>.</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana">
+  <i>
+  <a name="*Pred">*Pred</a></i><span lang="it">: function fitting an existing 
+  model (stored in <a href="prog_modelout_structure.html#model">ModelOut.model</a>) 
+  to a set of data. The requirements for this function are specified in <a href="prog_FitModel.html#PredFun">
+  FitModel</a>.</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><i>
+  <a name="*Report">*Report</a></i><span lang="it">: function saving in a .txt 
+  file the results according to the selections&nbsp; made in the window handled 
+  by <a href="prog_SaveReport.html">SaveReport</a> and passed by means of a 
+  suitable structure. This function accepts as inputs, besides the aformentioned 
+  structure, the handle to the file and the handle to the main figure.<br>
+  <b>NB</b> the file must not be closed within *Report as this operation is 
+  performed in <a href="prog_SaveReport.html">SaveReport</a>.</span></font></li>
+</ol>
+
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">The eight files relative to PARAFAC are thoroughly 
+  commented  and can be used as to clarify one possible organisation of the 
+  files.</font></span><p style="text-indent: 3; line-height: 150%">
+<span lang="it"><font face="Verdana"><b>4. Files to modify<br>
+</b>Several files need to be modified in order to fully integrate the new model:</font></span><ul>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">
+  <a name="Regress_menu" href="prog_cubatch_Regress_Menu.html">Regress_menu</a>; 
+  one (or more) line(s) creating the menu calling the <a href="#*Model">*Model</a> 
+  function must be added. The parent object must be GlHan.regress. The tag is used by
+  <a href="#Dispatch_Compute">Dispatch_Compute</a> to call the proper function. 
+  The new-menu's handle is to be saved in GlHan (f.i. as <i>GlHan.modelname</i>) 
+  so that it can be activated/deactivated upon the loading of compatible data 
+  sets.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">
+  <a name="Decomp_menu" href="prog_cubatch_Decomp_Menu.html">Decomp_menu</a>; 
+  one (or more) line(s) creating the menu calling the *Model function must be 
+  added. The parent object 
+  must be GlHan.expl. The tag is used by <a href="#Dispatch_Compute">
+  Dispatch_Compute</a> to call the proper function. The new-menu's handle is to 
+  be saved in GlHan (f.i. as <i>GlHan.modelname</i>) so that it can be 
+  activated/deactivated upon the loading of compatible data sets.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">
+  <a name="Dispatch_Apply" href="prog_cubatch_Dispatch_Apply.html">
+  Dispatch_Apply</a>, the case relative to the new model (via the field <a href="prog_modelout_structure.html">
+  ModelOut.modelname</a>) must be added as to call the proper <a href="#*Apply">*Apply</a> 
+  function.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">
+  <a name="Dispatch_Compute" href="prog_cubatch_Dispatch_Compute.html">
+  Dispatch_Compute</a>, the case relative to the new model (via the tag of the calling menu) 
+  must be added as to call the proper
+  <a href="#*Model">*Model</a> function.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana"><a name="ActivatePlots">ActivatePlots</a>, upon the 
+  loading of suitable data the menu <i>GlHan.modelname</i> must be activated; 
+  this is done in the conditional block starting with</font></span></li>
+</ul>
+<blockquote>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Courier"><font color="#0000FF">if</font> ~isempty(X)</font></span><p style="text-indent: 3; line-height: 150%">
+  <span lang="it"><font face="Verdana">by including the menu handle for the new 
+  model in the proper condition blocks.<br>
+  Also the part relative to <i>
+  <a href="prog_modelout_structure.html">ModelOut</a>,</i> i.e. starting with
+  </font></span>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Courier"><font color="#0000FF">if</font> ~isempty(ModelOut)<br>
+&nbsp;&nbsp; <font color="#008000">%Activate menus depending on the loaded model</font><br>
+&nbsp;&nbsp; <font color="#0000FF">if</font> ~isempty(ModelOut(1).modelname)</font><font face="Verdana">,</font></span><p style="text-indent: 3; line-height: 150%">
+  <span lang="it"><font face="Verdana">is to be updated including the new model 
+  case and allowing the calling of the <a href="#*ActivatePlots">*ActivatePlots</a> 
+  function.</font></span></blockquote>
+<ul>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">
+  <a name="DisplayModel" href="prog_cubatch_DisplayModel.html">DisplayModel</a>, 
+  the case relative to the new model (via <a href="prog_modelout_structure.html">
+  ModelOut.modelname</a>) is to be included, allowing the call for the correct
+  <a href="#*DisplayInfo">*DisplayInfo</a> function.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana"><a name="SaveReport" href="prog_SaveReport.html">
+  SaveReport</a>, the case relative to the new model (via ) must be added so 
+  that *Report is called. The change must be made within the conditional block 
+  starting with the line</font></span></li>
+</ul>
+<blockquote>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">&nbsp;</font><font face="Courier"><font color="#0000FF">switch</font> 
+  ModelOut(1).modelname</font></span></blockquote>
+<ul>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana"><a href="prog_cubatch_RemPath.html" name="rempath">
+  RemPath</a>/<a name="SetPath" href="prog_cubatch_SetPath.html">SetPath</a>, a 
+  line relative to the <a href="#Model_* directory">Model_*</a> directory is 
+  necessary.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana"><a href="prog_defaultplot.html" name="DefaultPlot">
+  DefaultPlot</a>, a case relative to the new model is to be created after:<br>
+  </font><font face="Courier"><font color="#0000FF">try</font>
+  <font color="#0000FF"><br>
+&nbsp;&nbsp; switch</font> mo(1).modelname</font></span></li>
+</ul>
+  <blockquote>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">where mo is the current <a href="prog_modelout_structure.html">
+  ModelOut</a></font></span></blockquote>
+<ul>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana"><a href="prog_ClearUseModel.html" name="ClearUseModel">
+  ClearUseModel</a>, a case relative to the new model is to be created after:<br>
+  </font><font face="Courier"><font color="#0000FF">try</font>
+  <font color="#0000FF"><br>
+&nbsp;&nbsp; switch</font> mo(1).modelname</font></span><p style="text-indent: 3; line-height: 150%">
+  <span lang="it"><font face="Verdana">where mo is the current <a href="prog_modelout_structure.html">
+  ModelOut</a><br>
+&nbsp;</font></span></li>
+</ul>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana"><b><span lang="it">
+  5. </span><span lang="da">Important remarks</span></b></font><p style="text-indent: 3; line-height: 150%">
+<span lang="da">The functions </span>
+  <font face="Verdana"><span lang="da">&nbsp;</span><span lang="it"><a href="prog_FitModel.html#FitFun">FitModel</a></span><span lang="da">,
+<a href="prog_ValidateModel.html">ValidateModel</a> and
+<a href="prog_ApplyModel.html">ApplyModel</a> are made general and fill in the 
+corresponding fields in ModelOut. It is of course possible to implement methods 
+without using these three functions and sometimes it is necessary to do so (read 
+the next paragraphs). <br>
+Among other reasons, their use is nevertheless suggested because they allow the 
+fitting/validation/projection step to be independent from the definition of the 
+ModelOut and because once the <a href="#*Fit">*Fit</a> and the </span> <a href="#*Pred"><span lang="it">
+  *Pred</span></a><span lang="da"> function are defined all the validation 
+methods (as well as some diagnostics) become automatically available.</span></font><p style="text-indent: 3; line-height: 150%">
+  <font face="Verdana"><span lang="it">
+  The functions
+  <a href="prog_OnLineRes.html">OnLineRes</a> and
+  <a href="prog_Residuals_CL.html">Residual_CL</a> are made to be general and 
+  require, as model-dependent input, only the <a href="#*Pred">*Pred</a> function.
+  Thus, defining the <a href="#*Pred">*Pred</a> function makes the Q statistics (on-line and off-line) available for 
+  any new model.<br>
+  <br>
+  The D-Statistic is currently available for three models (PARAFAC, nPLS and 
+  PLS) via the &quot;DLim&quot;s functions in the corresponding private directories. The 
+  same functions can be used for other models so long as the scores are properly 
+  computed. The lack of generality is due to the computation of the 
+  contributions to the D statistic, which differs according to the way the 
+  weights/loadings are defined.</span></font><p style="text-indent: 3; line-height: 150%">
+  <font face="Verdana"><span lang="da">The only current limitation to the 
+generality of the </span><span lang="it"> <a href="prog_FitModel.html#FitFun">
+  FitModel</a></span><span lang="da">, <a href="prog_ValidateModel.html">
+ValidateModel</a>, <a href="prog_ApplyModel.html">ApplyModel</a> and </span> 
+  <a href="prog_OnLineRes.html"><span lang="it">
+  OnLineRes</span></a><span lang="da"> would be for PARAFAC2-like algorithms, 
+where the loadings in (at least) one of the modes is present as a cell vector. 
+No </span> <a href="#*Pred"><span lang="it">
+  *Pred</span></a><span lang="da"> function has been created for this purpose, 
+yet. The problem will be addressed in the</span><span lang="it"> next</span><span lang="da"> releases of the software.</span></font><p style="text-indent: 3; line-height: 150%">
+  <font face="Verdana"><span lang="it">
+  In case the new model requires additional fields  </span><span lang="da">in 
+ModelOut.model, ModelOut.validation or ModelOut.prediction, modify their 
+definition in </span><span lang="it">
+  the <a href="prog_DefineModelOut.html">
+  DefineModelOut</a> function.</span><span lang="da"> This will guarantee the 
+compatibility among the different implemented models</span></font><p style="text-indent: 3; line-height: 150%">&nbsp;<p style="text-indent: 3; line-height: 150%">
+<font face="Verdana"><span lang="da"><b>6. Additional notes</b></span></font><ul>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">A function Check 
+  (alas</font> InitModelIn) in
+  <font face="Verdana"> <a href="#Model_* directory">Model_*</a>\private should 
+  check that the contents of <a href="prog_modelinstructure.html">ModelIn</a> 
+  are compatible with the <a href="#*Model">*Model</a> function.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">A function CheckPlotStruct (alas CheckP) </font>in
+  <font face="Verdana"> <a href="#Model_* directory">Model_*</a>\private should 
+  check that the contents of <a href="prog_PlotStruct_structure.html">PlotStruct</a> 
+  are compatible with the <a href="#*Plot">*Plot</a> function.</font></span></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana">
+  <span lang="it">New files, specific for the single model and handling a GUI 
+  should go in the <a href="#Model_* directory">Model_*</a> directory</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><font face="Verdana">
+  <span lang="it">New files, specific for the single model and <u>not</u> 
+  handling a GUI should go in the <a href="#Model_* directory">Model_*</a>\private 
+  directory</span></font></li>
+  <li>
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+  <font face="Verdana">New files, used for more than one model must go in the 
+  ..\CuBatch\Common directory.</font></span></li>
+</ul>
+
+  <p style="text-indent: 3; line-height: 150%"><span lang="it">
+<font face="Verdana"><sup><a name="1">1</a></sup> The presence of two copies of 
+the same variabels is somewhat suboptimal and this ambiguity is two be removed 
+in the next versions of the program by eliminating the global variables.</font></span></p>
+
+</body></html>

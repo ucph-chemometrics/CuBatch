@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\OnLineRes.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>OnLineRes</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\OnLineRes.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ [<i>SPE</i>,<i>SPElim</i>,<i>Q</i>,<i>Qlim</i><span lang="it">,<i>Scores</i></span>] = OnLineRes(<i>Pred_Fun</i>,<i>Data</i>,<i>ModelPars</i>,<i>Mode</i>,<i>ConfLim</i>,<i>Limit</i>,<i>Cen</i>,<i>Scal</i>,<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Compute the <i>Squared Prediction Error</i> and its confidence 
+limits (if requested), the <i>Q</i> statistics (i.e. the sum of squared 
+residuals) and its confidence limits (if required) and the scores for the model 
+associated to <i>Pred_Fun</i> in an on-line fashion. The &quot;Time&quot; mode is by 
+default the last.<br>
+</span>NB This function will likely undergo some simplification of the syntax as many 
+of the input parameters are contained in the same data structure.<br>
+<br>
+<u>Inputs</u>: <br>
+<i>Pred_Fun</i>: function computing the prediction for the desired model<i>.
+</i>It can be a string (for MatLab</font><sup><font color="#000000">© </font>
+</sup><font face="Verdana,Helvetica,Arial" color="#000000">5.3 or superior) or&nbsp; 
+a function handle (for MatLab</font><sup><font color="#000000">©</font></sup><font face="Verdana,Helvetica,Arial" color="#000000"> 
+6.x or superior)<span lang="it">.</span><br>
+<i>Data</i>:
+</font><font face="Verdana,Helvetica,Arial">array of doubles with the data used 
+to compute the statistics</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<i>ModelPars</i>: model's parameters as required by <i>Pred_Fun</i> 
+(i.e. as a structure 
+<a href="prog_modelout_structure.html#model">ModelOut.model</a>)<br>
+<i>Mode</i>: <span lang="it">fill in mode </span></font><font face="Verdana,Helvetica,Arial">
+method: </font><font face="Verdana,Helvetica,Arial" color="#800000">'<span lang="it">Current
+</span>d<span lang="it">eviation</span>'</font><font face="Verdana,Helvetica,Arial"><span lang="it">/</span></font><font color="#800000" face="Verdana">'zero'</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<i>ConfLim</i>: </font><font face="Verdana,Helvetica,Arial"><span lang="it">
+&quot;alpha&quot;s for the confidence intervals </span>(if empty or not given: 95% and 99%).</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<i>Limit</i>: <span lang="it">compute limits.</span><br>
+<i>Cen<span lang="it">,</span>Scal</i>: </font><font face="Verdana,Helvetica,Arial">
+preprocessing parameters as contained in Model.xpreproc.</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<i>varargin</i>: <span lang="it">additional inputs if required by <i>Pred_Fun</i></span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>SPE</i>: <span lang="it"><i>Squared Prediction Error</i>. It has the same 
+dimensions of <i>Data</i> </span><br>
+<i>SPElim</i>: <span lang="it">confidence intervals for <i>SPE</i></span><br>
+<i>Q</i>: <span lang="it">Sum of Squares of the Residuals computed in an online 
+fashion <i>Data</i></span><br>
+<i>Qlim</i>: <span lang="it">confidence intervals for <i>Q</i> </span><br>
+<span lang="it"><i>Scores</i>: scores computed in an online fashion. The time 
+mode is added as the third (i.e. the <i>Scores</i> is a tridimensional array 
+where the first mode are the batches, the second hold the various factors/LV and 
+the last is time).</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_nPLS1_DLims.html"><span lang="it">Model_nPLS1\</span>DLims</a><span lang="it">,
+<a href="prog_Model_PARAFAC_DLims.html">Model_PARAFAC\</a></span><a href="prog_Model_PARAFAC_DLims.html">DLims</a><span lang="it">,
+<a href="prog_Model_nPLS1_Plot_Partial_RSS_OnLine.html">
+Model_nPLS1\Plot_PartialRSS_Online</a>,
+<a href="prog_Model_PARAFAC_Plot_Partial_RSS_OnLine.html">
+Model_PARAFAC\Plot_PartialRSS_Online</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_Residuals_CL.html">residuals_cl</a><span lang="it">, 
+NWay\nprocess, NWay\nshapes, <i><a href="prog_FitModel.html#PredFun">Pred_Fun</a></i></span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 04-Nov-2002 08:11:30<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+<span lang="it">[1] - </span>Nomikos P., Mac Gregor J.F., &quot;Monitoring batch 
+process using multiway principal component analysis&quot;, AIChE journal, Vol 40, 
+n°8, 1994, 1361-1373<br>
+<span lang="it">[2] -</span> van Sprang E.N.M., Ramaker, H., Westerhuis, J.A., 
+Gurden S.P., Smilde A.K., &quot;Critical evaluation of approaches for on-line batch 
+process monitoring&quot;, Chemical Engineering Science, Vol 57, 2002, 3979-3991<br>
+&nbsp;</font></p>
+</body>
+</html>

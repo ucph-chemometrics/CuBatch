@@ -1,0 +1,110 @@
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Sébastien Gourvénec">
+   <meta name="GENERATOR" content="Mozilla/4.7 [fr] (Win95; U) [Netscape]">
+   <title>winOPA</title>
+</head>
+<body text="#000000" bgcolor="#ffffcc" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana,Helvetica,Arial" color="#000000" size=+1><p><b><u>2- OPA 3D</u></b></font>
+
+<br>
+<br><font face="Verdana,Helvetica,Arial" color="#000000">OPA in 3 dimensions is more suitable for prediction than OPA is. In fact OPA could be employed to analyse a-posteriori a matrix (e.g. a batch), but this method is not really suitable to predict and control a new batch.
+<br><br>OPA 3D is more suitable in the sense that it takes into account variability of several batches and gives as outputs some prediction coefficients that are more robust and more representative of a process for instance.
+<br><br>This method could then be employed during process monitoring to obtain concentration profiles and/or pure spectra of a mixture.
+<br>
+<br>
+For a scientific overview of the method, click <a href="../file/fileopa3d.html">here</a>.
+<br>
+<br>
+<br>1- When pressing the "OPA3D" button in the "Factor Analysis" menu, the user gets a first window. It corresponds to the way of presenting the data.
+<br>
+<br>
+<img SRC="../../pics/windowopa3d.jpg" height=387 width=391 align=CENTER> 
+<br>
+<br>
+<br>The field <B>"Method"</B> is filled with MCR-ALS. This abbreviation stands for "Multivariate Curve Resolution - Alternating Least Squares", which is the method employed to resolve the data (i.e. obtaining the concentration profiles and/or pure spectra).
+<br><br>The field <B>"Batch numbers"</B> corresponds to all batches that should be analysed simulatenously. It is filled according to data that were loaded before.
+<br><br>The button <B>"Initial Inputs"</B> gives the user the possibility to load initial inputs for MCR-ALS and OPA3D. These initial inputs come ideally from OPA performed on a single matrix before but can also come from external knowledge.
+<br><br>When loading the data, it is <B>important</B> to have all matrices that have to be analysed in the same file.
+<br>The user can check that everything he loaded is correct since in this first window, the 3 first fields are filled automatically (field "initial inputs" takes the value "loaded" if initial inputs were correctly loaded).
+<br><br><B>"Column-wise" and "row-wise augmented matrix"</B> correspond to the way of building the augmented matrix (i.e. the unfolded matrix).
+<br>The "Column-wise" augmented matrix is clicked by default since this is the most common case for batch data (mode 2 = wavelengths = same dimension for all batches).
+<br>
+<br>
+2- The second window that appears after this corresponds more to the algorithm.
+<br>
+<br>
+<img SRC="../../pics/windowopa3d2.jpg" height=394 width=386 align=CENTER> 
+<br>
+<br>
+<br><br>The <B>"Maximum number of iterations"</B> and the <B>"Convergence criterion"</B> are parameters of the ALS algorithm.
+<br>Default values are proposed but can be changed.
+<br><br>The field <B>"All species present in all batches"</B> (clicked by default) corresponds to the fact that all components are supposed to be present in all batches.
+<br>Once again, this is the most common case for batch process data since all batches are normally coming from the same process.
+<br>In this version of CuBatch, this restriction is applied. It means that even the other option is present, it can not be chosen "which species are present in different batches".
+<br>The last field is in fact a question so set or not some constraints with different parameters. 
+<br>
+<br>
+3-A 3rd window comes if the question "do you want to use some constraints ?" is answered "yes" (i.e. cliked).
+<br>
+<br>
+<img SRC="../../pics/windowopa3d3.jpg" height=800 width=450 align=CENTER> 
+<br>
+<br> 
+<br>- The 1st constraint is <B>"Unimodality"</B>.
+<br>Unimodality allows only one maximum per profile. It can be applied for concentration and/or spectral profiles.
+<br>Different algorithlms can be applied for unimdality. From the roughest to the softest, we have vertical, horizontal, average.
+<br>The tolerance limit defines how strictly unimlodality shoud be applied.
+<br>
+<br>- The 2nd constraint is <B>"Closure"</B>.
+<br>Closure constrains the total concentration at each time to be constant (fulfilment of the mass equation).
+<br>It normalises the total concentration at each time to a fixed value (unity for instance) by dividing each element of a row of C by the sum of the elements of the row
+<br>The value of the total concentration in the closed system can be set by the user.
+<br>Closure can be applied for concentration or spectral profiles.
+<br>In this version of CuBatch, closure is restricted to one closure for the species concentrations, and this constraint is applied to all matrices.
+<br>The closure condition is also set to the "lower or equal than" condition by default.It allows for some departures of this condition, i.e, slight variations of the total
+concentration in the system may be allowed.
+<br>Last limitation of this version of closure constraint is that all compounds in the data set analysed belong to the closed system.
+<br>
+<br>- The 3rd constraint is <B>"Non-negativity"</B>.
+<br>Non-negativity forces the elements in a profile to be positive. It can be applied for concentration and/or spectral profiles.
+<br>The user can choose the algorithm to apply non-negativity.
+<br>- forced to zero: the negative values in a profile are updated to zero.
+<br>- nnls: non-negative least squares.
+<br>- fnnls: fast non-negative least-squares.
+<br>In this version of CuBatch, once it is chosen to apply non-negativity, it will be automatically applied to all profiles.
+<br>
+<br>- The 4th and the 5th constraints are the <B>"equality constraint"</B>.
+<br>Equality constraints for concentration and spectra : the elements from matrices C and S known beforehand replace those calculated during the optimization process.
+<br>The selection of these constraints is necessary to activate the introduction of the information in the csel and ssel matrices, when present.
+<br>When selected, they activate the use of the information in Csel and/or Ssel in the resolution process.
+<br>In this version of CuBatch, Equality forces the defined values in Csel and/or Ssel to be exactly updated in the concentration profiles and/or spectra.
+<br>or allows for some departures of this condition, i.e, values very close to the ones in Csel/Ssel are allowed.
+<br>
+<br>- The last constraint is the <B>"three-way constraint"</B>.
+<br>The three-way data structure constraints allows for selecting between a trilinear and a non-trilinear
+model to describe the data set. From an operational point of view, it can be said say that a trilinear structure implies a common shape for all profiles related
+to the same compound in the submatrices of an augmented direction (e.g., in a column-wise
+augmented matrix, the profile from the i th compound would have the same shape in all Ci submatrices).
+<br>The default value is "no trilinear structure" because it is recommended, in case of doubt about the trilinearity of the dataset, to choose no trilinear.
+<br>Other options are:
+<br>- trilinear, equal shape and synchronization (all species)
+<br>- trilinear without synchronization (all species) (corrects for trilinear systems with shifted, but equally shaped profiles
+between matrices for the same compound)
+<br>- trilinear and synchronization for only some species (allows for the application of partial trilinearity;
+only to some of the compounds in the data set).
+<br>- selection the mode of application of the trilinearity constraint: application to C matrix, to S matrix, or to C and S matrices.
+<br>
+<br><B>For more details about all constraints, see the proper literature.</B>
+
+<br>
+<br>
+After this window, the iterative resolution procedure starts...
+<br><br>
+
+<a href="winopa.html"><img src="../../pics/back24b.gif" alt="Back to OPA" width="24" height="24" border="0"> <a href="winparafac.html"><img src="../../pics/forward24b.gif" alt="Go to PARAFAC" width="24" height="24" border="0"></a> 
+<p><a href="../factoranalysis.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

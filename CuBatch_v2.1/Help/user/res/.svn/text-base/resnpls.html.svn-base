@@ -1,0 +1,632 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Language" content="en-gb">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+
+<title>nPLS1</title>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+</head>
+
+<body bgcolor="#CCCCFF" vlink="#0000FF">
+<strong>
+<font size="+2" face="Verdana"><a name="Results of nPLS1">Results of nPLS1</a></font></strong><p><font face="Verdana">nPLS1 is a 
+regression model that uses an <i>n-</i>way array to predict a single vector. It 
+represents the extension to the multi-way case of the more spread PLS1 algorithm 
+(see <a href="../file/filenpls.html#References">literature</a>).<br>
+<br>
+Several plots may be of interest, depending on the purpose 
+of the analysis.<br>
+Some of them are available both for X and for the Y</font></p>
+<ul>
+  <li><font face="Verdana"><a href="#Score/Loadings">Scor<span lang="da">es</span></a> plots</font></li>
+  <li><font face="Verdana"><a href="#Explained Variance, PRESS, RMSE">Explained Variance, PRESS, RMSE</a>;</font></li>
+</ul>
+<p><font face="Verdana">while other<span lang="da">s</span> are specific for the X:</font></p>
+<ul>
+  <li><font face="Verdana"><span lang="da"><a href="#Score/Loadings">Weights</a> 
+  plots</span></font></li>
+  <li><a href="#Q-Statistic"><span lang="da"><font face="Verdana">Residuals Sum 
+  of Squares</font></span></a><font face="Verdana"> (<span lang="da"><i>Q-statistics</i></span>), 
+  slab-wise congruence and <a href="#Residual and Model Landscape">residuals landscape</a> (currently available only for 
+  three-way arrays);</font></li>
+  <li><font face="Verdana"><a href="#D-statistic">D-statistic</a><span lang="it">
+  </span>(Hotelling T<sup>2</sup>);</font></li>
+  <li><font face="Verdana"><a href="#Residual and Model Landscape">Model landscapes</a> (currently available only for 
+  three-way arrays);</font></li>
+</ul>
+<p><font face="Verdana">or for the Y:</font></p>
+<ul>
+  <li><font face="Verdana"><span lang="da"><a href="#t vs u"><b>t </b>vs<b> u</b></a></span> plots</font></li>
+  <li><font face="Verdana"><a href="#Predicted vs Measured">Predicted versus measured</a></font></li>
+</ul>
+<p><font face="Verdana">Some other plots become available only in specific 
+cases: </font></p>
+<ul>
+  <li><font face="Verdana">If the last mode is <font color="#800000">'time'</font>, on-line monitoring 
+  statistics become available:</font><ul>
+    <li><font face="Verdana"><a href="#D-statistic on-line">D-statistic on-line</a><span lang="it">
+    </span>(Hotelling T<sup>2</sup>)</font></li>
+    <li><font face="Verdana"><a href="#Q-statistic on-line">Q-statistic on-line</a><span lang="it"> 
+    (<i>Residual Sum of Squares</i>)</span></font></li>
+    <li><font face="Verdana"><a href="#SPE">SPE</a> (<i>Squared Prediction Error</i>)</font></li>
+  </ul>
+  </li>
+  <li><font face="Verdana">If new data is projected on the model yielding new 
+  predictions</font><ul>
+  <li><font face="Verdana"><a href="#Predictions">Predictions</a></font></li>
+</ul>
+  </li>
+</ul>
+<p><span lang="da"><font face="Verdana">The number of models computed and 
+validated depends on the number of Y variables that was originally selected. <br>
+The choice of which predicted variable one desires to look at is done directly 
+in the <font color="#800000">'Results'</font> menu (red mark).<br>
+Whenever the variable name is not in the plot's title, it appears in the InfoBox 
+as the name of the <b>Y</b> data.<br>
+<img border="0" src="../../pics/resnPLS12.jpg" align="left" hspace="10" vspace="10" width="202" height="101"></font></span></p>
+<p><span lang="da"><font face="Verdana">The choice between X and Y plots can be 
+made in the following submenu (yellow).<br>
+The subsequent levels of menus are those that allow the actual choice of the 
+type of plot.<br>
+&nbsp;</font></span></p>
+<table border="0" cellspacing="0" width="100%" id="AutoNumber11" cellpadding="6" style="border-collapse: collapse" bordercolor="#111111">
+  <tr>
+    <td width="50%" align="justify" valign="top"><font face="Verdana"><b>NB</b> 
+    Some plots<span lang="da"> need the number of latent variables</span> to be
+    <span lang="da">specified</span> <span lang="da">(e.g. D-statistic). This is 
+    done via the requester shown on the side.</span></font><p><font face="Verdana">
+    <span lang="it">Whenever projections are presents the corresponding results 
+    are given precedence with respect to the calibration (which can be 
+    displayed, as an option) and the validation. </span></font></td>
+    <td width="50%">
+    <font face="Verdana">
+    <img border="0" src="../../pics/resnPLS11.jpg" width="198" height="423"></font></td>
+  </tr>
+</table>
+<p><font face="Verdana" color="#000000"><a href="resPLS.html">
+<img src="../../pics/back24b.gif" width="24" height="24" border="0" alt="Go to PLS"></a>
+<a href="resivtucker.html">
+<img src="../../pics/forward24b.gif" alt="Go to Tucker-IV" width="24" height="24" border="0"></a> 
+<p><a href="../results.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a>
+</font>
+<p>&nbsp;</p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Score/Loadings">Score/</a></font></b><a name="Score/Loadings"><span lang="da"><b><font face="Verdana">Weights</font></b></span></a></p>
+<p><span lang="da"><font face="Verdana">Weights</font></span><font face="Verdana"> and scores can be displayed in up to tridimensional plots (1D, 2D or 3D)<span lang="it">. 
+If the number of LV is insufficient for a certain plot the submenu is inactive.</span></font></p>
+<p><font face="Verdana">
+<img border="0" src="../../pics/resnPLS13.jpg" width="448" height="257"></font></p>
+<p><font face="Verdana"><span lang="da">After the desired menu is selected, an</span>
+<a name="nPLS1 Plot Control">&quot;<span lang="da">nPLS1</span> Plot Control&quot;</a> 
+window opens:<br>
+<img border="0" src="../../pics/resnpls14.jpg" width="800" height="350"><br>
+<b>The &quot;Axes&quot; frame</b> </font></p>
+<p><font face="Verdana">It allows to choose which <span lang="da">LV</span>, if any, is to be 
+plot along which axis:</font></p>
+<ol>
+  <li><font face="Verdana">1D plot, the X-axis are the scalars for the selected 
+  mode, the scores/<span lang="da">weights</span> are on the Y-axis. Only one menu is in the &quot;Axes&quot; 
+  frame<br>
+  It is possible<span lang="it">,</span> by choosing <span lang="it">&quot;</span>All<span lang="it">&quot;,</span> to plot all the components at the same time<br>
+&nbsp;</font><table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber1">
+    <tr>
+      <td width="400" align="left" valign="top"><font face="Verdana">
+      <img border="0" src="../../pics/resnPLS16.jpg" align="center" width="392" height="286" hspace="10" vspace="10"></font></td>
+      <td width="67%" align="left" valign="top">
+      <font face="Verdana"><a name="Scores">
+      <img border="0" src="../../pics/resnPLS15.jpg" width="546" height="456" align="center" hspace="10" vspace="10"></a></font></td>
+    </tr>
+  </table>
+  </li>
+  <li><font face="Verdana">2D plots, the first menu from the left refers to the 
+  X-axis and the second to the Y-axis. The &quot;<span lang="it">A</span>ll&quot; option is not available.</font></li>
+  <li><font face="Verdana">3D plots, the first menu from the left refers to the 
+  X-axis,the central one to the Y-axis and the last to the Z-axis.<br>
+  The &quot;all&quot; option is not available.</font></li>
+</ol>
+<p><font face="Verdana"><br>
+</font>
+<b><font face="Verdana">The &quot;Validation &amp; prediction&quot; frame </font></b></p>
+<p><font face="Verdana">Its content varies depending on the type of validation 
+(if any) or if the model is applied on external data :</font></p>
+<ul>
+  <li><font face="Verdana"><b>Leave One Out</b> </font>
+  <ul>
+    <li><font face="Verdana"><i>replicates</i> are the scores/<span lang="da">weights</span> computed 
+    at each replicate (i.e. leaving out one sample)</font></li>
+    <li><font face="Verdana"><i>predictions</i> are available only if the 
+    selected mode is the first (namely for the scores) and are the scores 
+    obtained by projecting the left out sample/batch on the <span lang="da">
+    nPLS1</span> model 
+    computed on the remaining samples.</font></li>
+  </ul>
+  </li>
+  <li><b><font face="Verdana">Boostrap</font></b><ul>
+    <li><font face="Verdana"><i>replicates</i> are the scores/loadings computed 
+    at each bootstrap replicate</font></li>
+  </ul>
+  </li>
+  <li><b><font face="Verdana">Test set</font></b><ul>
+    <li><font face="Verdana"><i>predictions</i> are available only for the first 
+    mode (that is for the scores) and are the scores obtained by projecting the 
+    test set samples/batches on the <span lang="da">nPLS1</span> model computed on the calibration 
+    set.</font></li>
+    <li><font face="Verdana">the frame is empty otherwise</font></li>
+  </ul>
+  </li>
+  <li><font face="Verdana"><b>Projection</b></font><ul>
+    <li><font face="Verdana">the frame is empty</font></li>
+  </ul>
+  </li>
+  <li><b><font face="Verdana">No validation</font></b><ul>
+    <li><font face="Verdana">the frame is empty</font></li>
+  </ul>
+  </li>
+</ul>
+<p><font face="Verdana">Choosing to plot <i>replicates</i>/<i>predictions</i> 
+deactivate the &quot;All&quot; option in the 1D plots.<br>
+<span lang="da"><b>NB</b> Due to the intrinsic rotational indeterminacy the <i>
+replicates </i>normally form an &quot;arc&quot; centred in the origin of the axes and do 
+not &quot;cluster&quot; around a specific point. The possibility of displaying them was 
+maintained as it is expected that the suitable rotation to the same model will 
+be implemented in future versions of the software.</span></font></p>
+<p><font face="Verdana"><br>
+<b>The &quot;Display options&quot; frame and the preferences menu</b><br>
+<br>
+The first menu in the frame allows to choose the type of marker:</font></p>
+<ul>
+  <li><b><font face="Verdana">N</font></b><font face="Verdana"><b>o-marker</b>, 
+  no marker is used</font></li>
+  <li><font face="Verdana"><b>Marker</b>, the default is point, alternatives are 
+  available in the <font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'marker'</font> 
+  menu.</font></li>
+  <li><b><font face="Verdana">L</font></b><font face="Verdana"><b>abel</b>, use 
+  the labels for the selected mode</font></li>
+  <li><b><font face="Verdana">I</font></b><font face="Verdana"><b>nteger</b>, 
+  use as labels the scalars for the selected mode. <br>
+  <i>Note</i>: integer is misleading and will be changed in future version as 
+  these scalars need not be integers. </font></li>
+</ul>
+<p><font face="Verdana">The second menu specify whether the a line should link 
+the points (<b>Continuous</b>) or not (<b>Discrete</b>)</font></p>
+<p><font face="Verdana">The submenus in the <font color="#800000">'Preferences'</font> 
+menu are activated/deactivated depending on the choices made on the main control 
+window:</font></p>
+<ul>
+  <li><font face="Verdana">if <i>replicates</i>/<i>predictions</i> are plot the
+  <font color="#800000">'Show model'</font> menu is activated so that the model 
+  can be plot on top of the validation values<br>
+&nbsp;</font><div align="center">
+    <center>
+    <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber3">
+      <tr>
+        <td width="50%" align="center" valign="top"><font face="Verdana">
+        <font color="#800000">'Show model'</font> -&gt; <font color="#800000">
+        'labels'</font> with <i>replicates</i> displayed as<br>
+        green point<span lang="da">s, X score</span>s<br>
+        <img border="0" src="../../pics/resnPLS17.jpg" align="center" hspace="10" vspace="10" width="547" height="458"></font></td>
+        <td width="50%" align="center" valign="top"><font face="Verdana">
+        <font color="#800000">'Show model'</font> -&gt; <font color="#800000">'no'
+        </font>with <i>replicates</i> displayed as<br>
+        scalar<span lang="da">s, Y score</span>s<font color="#800000"><br>
+        <img border="0" src="../../pics/resnPLS18.jpg" align="center" hspace="10" vspace="10" width="539" height="454"></font></font></td>
+      </tr>
+    </table>
+    </center>
+  </div>
+  </li>
+  <li><font face="Verdana">if <i>projections</i> are plot (i.e. scores for a new 
+  set of data) the <font color="#800000">'Show model'</font> menu is activated 
+  so that the model can be plot on top of the validation values.</font></li>
+  <li><font face="Verdana">if the plot is <b>Continuous</b> the
+  <font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'linestyle'</font> 
+  menu becomes active</font></li>
+  <li><font face="Verdana">if the type of marker is <b>Marker</b> the
+  <font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'marker'</font> 
+  menu becomes active.</font><ul>
+    <li><font face="Verdana">if, additionally, <i>replicates</i> are selected, 
+    convex hulls can be used for the replicates of the same sample/batch or 
+    variable (<font color="#800000">'Preferences'</font>-&gt;<font color="#800000">'marker'</font>-&gt;<font color="#800000">'polygons'</font>)<br>
+&nbsp;</font><table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="90%" id="AutoNumber2">
+      <tr>
+        <td width="50%">
+        <font face="Verdana">
+        <img border="0" src="../../pics/resnPLS19.jpg" align="center" hspace="10" vspace="10" width="547" height="456"></font></td>
+        <td width="50%" align="left" valign="top"><font face="Verdana">The green hulls are relative 
+        to the <i>replicates</i>. The black labels represent the final model's 
+        scores.</font></td>
+      </tr>
+    </table>
+    </li>
+  </ul>
+  </li>
+</ul>
+<p><font face="Verdana">The other submenus are:</font></p>
+<ul>
+  <li><font face="Verdana"><font color="#800000">'grid'</font>, turns on and off 
+  the grid</font></li>
+  <li><font face="Verdana"><font color="#800000">'colour'</font>, defines the 
+  colour for the plot. 'Standard' means that the MatLab default colour sequence 
+  is not overridden by any colour selection.</font></li>
+</ul>
+<p><font face="Verdana">Before the changes become visible it is necessary to 
+press the button 'Plot'.</font></p>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><font face="Verdana"><b><a name="Explained Variance, PRESS, RMSE">Explained 
+Varia<span lang="it">tion</span>, PRESS, RMSE</a></b><br>
+&nbsp;</font></p>
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#111111" width="100%" id="AutoNumber4">
+  <tr>
+    <td width="50%" rowspan="3" valign="top"><font face="Verdana">Explained 
+    Varia<span lang="it">tion</span> (expressed as a % of 
+    the total variation in the set), <i>Prediction REsiduals Sum of Squares </i>
+    and <i>Root Mean Squared Error</i> reflect all the goodness of the fit, in 
+    particular:<br>
+    <img border="0" src="../../pics/Eq_ExpVar.gif" width="365" height="96" vspace="10"><br>
+    where the PRESS refers to the calibration or to the validation 
+    samples/batches and TSS stands for <i>Total Sum of Squares</i>.<br>
+    The RMSE is linked to the PRESS by the relation:<br>
+    <img border="0" src="../../pics/Eq_RMSE.gif" width="283" height="75" vspace="10"><br>
+    where <i>n</i> is the number of <span lang="it">&quot;non-missing&quot; </span>elements in the array.<br>
+    They give then the same type of information, albeit in different measurement 
+    units.<br>
+    <br>
+    <span lang="da">This plots are available both for the <u><b>X</b></u> and 
+    the <b>y</b>.<br>
+    The plots on the <u><b>X</b></u> are defined also when new data is projected 
+    on a model. For obvious reasons these values are not available for the <b>y</b>.</span></font><p>
+    <span lang="da"><font face="Verdana">To plot the overall explained variation 
+    the following menu has to be selected</font></span></p>
+    <p><img border="0" src="../../pics/resnpls129.jpg" width="356" height="148"></p>
+    <p><span lang="da">The other submenus will have the EV% plotted against a 
+    specific axis (see figure on the side). <a href="#2) Choose subsets">Subsets 
+    can be chosen, as for the residual sum of squares</a>.</span></p>
+    <p><font face="Verdana"><span lang="da">When the model is validated using 
+    full cross-validation, the EV can be computed both on the complete model or 
+    on the predictions of the samples left out at each step. The choice is made 
+    through a requester</span><span lang="it"> that appears when subsets are 
+    selected in the first mode</span><span lang="da">:<br>
+<img border="0" src="../../pics/resparafac15.jpg" width="321" height="129" vspace="10"><br>
+</span><span lang="it">The default is &quot;Calibration&quot;.<br>
+    A similar choice is to be made when displaying the </span><span lang="da">
+    explained v</span><span lang="it"> versus one mode that is not the first 
+    when test set validation is employed. In this case it is asked wheter the 
+    residuals shall refer to the calibration or to the test set.<br>
+    Again the default is &quot;Calibration&quot;.</span></font></td>
+    <td width="50%" align="center">
+    <font face="Verdana">
+    <img border="0" src="../../pics/resnPLS110.jpg" align="center" hspace="10" vspace="10" width="544" height="454"></font></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+    <font face="Verdana">
+    <img border="0" src="../../pics/resnPLS111.jpg" align="center" hspace="10" vspace="10" width="542" height="460"></font></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+    <font face="Verdana">
+    <img border="0" src="../../pics/resnPLS114.jpg" align="top" hspace="10" vspace="10" width="575" height="526"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><span lang="da"><a name="Q-Statistic"><font face="Verdana">Residuals</font></a><font face="Verdana"> 
+sum of squares (Q-statistics)</font></span><font face="Verdana"><br>
+<br>
+</font></b><font face="Verdana"><span lang="da">This plot involves many 
+selections, besides the choice of the model's rank:<br>
+&nbsp;</span></font></p>
+<table border="0" cellspacing="0" width="100%" id="AutoNumber12" cellpadding="6" style="border-collapse: collapse" bordercolor="#111111">
+  <tr>
+    <td width="54%" valign="top">
+    <font face="Verdana">
+    <img border="0" src="../../pics/resnPLS112.jpg" width="353" height="279"></font><p>
+    <font face="Verdana"><span lang="da">1) Select mode to plot against in the
+    <font color="#800000">'Results'</font> -&gt;<font color="#800000">'Var. 
+    name'</font> -&gt;
+    <font color="#800000">'X plots'</font> -&gt;<font color="#800000"> 'Residuals'</font> 
+    menu</span></font><p><font face="Verdana">
+    <br>
+    &nbsp;</font></td>
+    <td width="46%" valign="top"><font face="Verdana">
+    <a name="2) Choose subsets">
+    <span lang="it">2</span><span lang="da">) </span><span lang="it">Choose</span><span lang="da"> 
+    subsets</span></a><span lang="da"> in </span><span lang="it">various</span><span lang="da"> modes</span></font><p><font face="Verdana">
+    <img border="0" src="../../pics/resparafac19.jpg" align="top" hspace="10" vspace="10" width="156" height="197"><img border="0" src="../../pics/resparafac17.jpg" vspace="10" hspace="10" width="198" height="449"></font></td>
+  </tr>
+  </table>
+<p><font face="Verdana"><span lang="da">When the model is validated using full 
+cross-validation, the  </span><span lang="it">residuals</span><span lang="da"> can be computed both on the complete model or 
+on the predictions of the samples left out at each step. The choice is made 
+through a  requester</span><span lang="it"> that appears when subsets are 
+selected in the first mode</span><span lang="da">:<br>
+<img border="0" src="../../pics/resparafac15.jpg" width="321" height="129" vspace="10"><br>
+</span><span lang="it">The default is &quot;Calibration&quot;.<br>
+A similar choice is to be made when displaying the Q statistic versus one mode 
+that is not the first when test set validation is employed. In this case it is 
+asked wheter the residuals shall refer to the calibration or to the test set.<br>
+Again the default is &quot;Calibration&quot;.</span></font></p>
+<p><font face="Verdana"><span lang="it">If more than one sample is selected and the desired mode is 
+not the first, one plot per sample is displayed. It is possible to see the 
+sample label by clicking on the plot with the left mouse button.<br>
+T</span><span lang="da">he 
+confidence limits for the Q-statistic are computed on the basis of Jackson and 
+Mudholkar and displayed as </span><span lang="it">light blue</span><span lang="da"> 
+solid/dashed lines. The NOC batches/samples </span><span lang="it">
+(the calibration set) </span><span lang="da">are used to compute these limits.<br>
+</span><span lang="it"><b>NB</b> It must be kept in mind that the residuals in 
+the (n)PLS case are unlikely to be normally distributed</span><span lang="da">. 
+A</span><span lang="it">lthough th</span><span lang="da">e confidence limits are 
+computed on the base of the first moments of the residuals and so this is 
+partially accounted, t</span><span lang="it">he</span><span lang="da">ir</span><span lang="it"> 
+meaningfulness is to be deemed very carefully</span><span lang="it">.</span></font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber13">
+  <tr>
+    <td width="50%" valign="top"><font face="Verdana">
+    <img border="0" src="../../pics/resnPLS113.jpg" align="top" hspace="10" vspace="10" width="606" height="511"></font></td>
+  </tr>
+</table>
+<p><font face="Verdana"><span lang="da">Note: if </span><span lang="it">subsets 
+are selected in </span><span lang="da">modes </span><span lang="it">other than 
+the first</span><span lang="da"> th</span><span lang="it">e non-normalised 
+residuals</span><span lang="da"> plot actually displays the contribution plot to 
+the Q-statistic.</span></font></p>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Slab-wise congruence">Slab-wise congruence</a></font></b><font face="Verdana"><br>
+<span lang="da"><br>
+The congruence (i.e. the cosine) between the real data and the model is plotted 
+versus the scalars in the selected modes.<br>
+A value of 1 of the congruence means that the corresponding slab is perfectly 
+recovered by the model, although, due to the noise, this limit is hardly ever 
+attained.</span></font></p>
+<p><font face="Verdana"><span lang="da">When the model is validated using full 
+cross-validation, the congruence can be computed both on the complete model or 
+on the predictions of the samples left out at each step. The choice is made 
+through a  requester:<br>
+<img border="0" src="../../pics/resparafac15.jpg" align="middle" hspace="10" vspace="10" width="321" height="129"></span></font></p>
+<p align="left"><span lang="da"><font face="Verdana">Figure </font></span><font face="Verdana"><span lang="da">
+a) and b) show the congruence for the 66 emission wavelengths of the 
+Fluorescence data set in a 4 LV model for variables <font color="#800000">'DOPA'
+</font>and <font color="#800000">'Tyro'</font>. <br>
+When using nPLS1, different models can be obtained on the same X depending on 
+the predicted variable. It is not surprising then, that some systematicness 
+(likely connected to other compounds) is left in the residuals (figure b) and 
+that the various compounds lead to different congruences profiles (here for the 
+emission mode). </span></font></p>
+<p>&nbsp;</p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber10">
+  <tr>
+    <td width="50%"><font face="Verdana"><span lang="da">a)
+    <font color="#800000">'DOPA'</font><br>
+    </span>
+    <img border="0" src="../../pics/resnPLS115.jpg" align="center" hspace="10" vspace="10" width="547" height="457"></font></td>
+    <td width="50%"><font face="Verdana"><span lang="da">b)
+    <font color="#800000">'Tyro'</font><br>
+    </span>
+    <img border="0" src="../../pics/resnPLS116.jpg" align="center" hspace="10" vspace="10" width="543" height="457"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="D-statistic">D-statistic</a><br>
+<br>
+</font></b><font face="Verdana">The D statistic <span lang="it">is the Hotelling 
+T<sup>2</sup></span> <span lang="it">statistic when a reduced spaces with R 
+components is used instead of <b>x</b> with JK (or JKL, etc) variables; in other 
+terms it is the Mahalanobis distance </span>of a 
+certain sample/batch from the origin of the axes in the model space.<br>
+It is used as a diagnostic tool especially in the field of Multivariate 
+Statistics Process Control (MSPC): if the D-statistics for a certain batch is 
+larger than a threshold determined on the basis of an F-distribution the batch 
+is considered a faulty batch (post-batch analysis). <span lang="da">The 
+D-statistics limits (set at 95 and 99%) depend on the number of samples in the 
+NOC (<i>Normal Operating Conditions</i>) data and on the rank of the model.</span></font></p>
+<ul>
+  <li><font face="Verdana"><span lang="da">A listbox requester appears asking 
+  for the sample/batches which D-statistics is to be plot. One or more 
+  sample/batches can be selected (1)</span></font><div align="center">
+    <center>
+    <table border="0" cellspacing="1" width="89%" id="AutoNumber9">
+      <tr>
+        <td width="30%"><font face="Verdana"><span lang="da">1)<img border="0" src="../../pics/resparafac12.jpg" align="top" hspace="10" vspace="10" width="198" height="449"></span></font></td>
+        <td width="116%"><span lang="da"><font face="Verdana">2)<img border="0" src="../../pics/resparafac11.jpg" align="top" hspace="10" vspace="10" width="544" height="455"></font></span></td>
+      </tr>
+    </table>
+    </center>
+  </div>
+  </li>
+  <li><font face="Verdana"><span lang="da">The limits are shown as red solid 
+  (95%) or dashed (99%) lines. The samples exceeding the 95% limits are in 
+  green. If they exceed the 99% limit the bar is plot in red (2).</span><span lang="it"> 
+  Test set samples/batches are displayed in a different shade of the same 
+  colours.</span></font></li>
+</ul>
+<p><span lang="it"><font face="Verdana">[1] Nomikos P., Mac Gregor J.F., 
+&quot;Monitoring batch process using multiway principal component analysis&quot;, AIChE 
+journal, Vol 40, n°8, 1994, 1361-1373<br>
+[2] </font></span>Westerhuis,J.A.; Gurden,S.P.; Smilde,A.K.<span lang="it">, 
+&quot;Generalized contribution plots in multivariate statistical process monitoring&quot;, 
+Chemometrics and Intelligent Laboratory Systems, Vol 51, 2000, 96-114<br>
+[3] Nomikos P., Mac Gregor J.F., &quot;Multi-way partial least squares in monitoring 
+batch process&quot;, Chemometrics and Intelligent Laboratory Systems, Vol 30, 1995, 
+97-108</span></p>
+<p align="center">
+  <font face="Verdana"><a href="#Results of Parafac">
+  <img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Residual and Model Landscape">Residual and 
+Model Landscape</a></font></b></p>
+<p><font face="Verdana">Residuals in particular are very powerful diagnostic 
+tools. Most of the models work under the assumption that the residuals should be ind<span lang="da">e</span>pendent and identically distributed, possibly according to a normal 
+distribution centred in 0.<br>
+The presence of systematic variation in the residuals may reflect an 
+inappropriate choice of the rank or more simply an inadequacy of the model in 
+explaining the data at hand.<span lang="da"> As nPLS1 do not maximise the 
+explained variation on the X array the residuals can retain some of the 
+systematic variation making the use of the residuals somewhat more difficult.</span></font></p>
+<table border="1" cellspacing="1" width="1245" id="AutoNumber5">
+  <tr>
+    <td width="597" align="center" valign="bottom"><font face="Verdana">A three 
+    <span lang="da">LV</span> model on the fluorescence data (rank 4)
+    <span lang="da">for predicting <font color="#800000">'Tyro'</font> </span>yields very systematic 
+    residuals.<br>
+    <br>
+    <img border="0" src="../../pics/resnPLS117.jpg" align="center" hspace="10" vspace="10" width="541" height="455"></font></td>
+    <td width="645" align="left" valign="bottom">
+    <p align="center"><font face="Verdana">A four <span lang="da">LV</span> model on the same 
+    data<span lang="da"> and predicting <font color="#800000">'Tyro'</font></span>, yields better predictions<span lang="da">;</span>
+    <span lang="da">t</span>he residuals are relatively 
+    non-systematic<span lang="da"> </span>&nbsp;<span lang="da">of </span>much smaller<span lang="da"> 
+    magnitude.</span>
+    <img border="0" src="../../pics/resnPLS118.jpg" align="center" hspace="10" vspace="10" width="541" height="458"></font></td>
+  </tr>
+  <tr>
+    <td width="597" align="center" valign="top">&nbsp;</td>
+    <td width="645" align="left" valign="top">
+    &nbsp;</td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p align="left"><font face="Verdana"><span lang="da"><b><a name="Predicted vs Measured">Predicted vs 
+Measured</a><br>
+<br>
+</b>This plots shows the predicted values versus the measured ones.<br>
+The display options and the number of LVs to use can be chosen via the
+<a href="#nPLS1 Plot Control">&quot;nPLS1 Plot Control&quot;</a> window that opens after 
+clicking on the menu.<br>
+<i>Replicates</i> and <i>predictions </i>can also be plotted when available.<br>
+This plot is not available when new data is projected on the model.<br>
+The green bisecting line represents the optimality, i.e. the predictions are 
+equal to the measured values.<br>
+The black labels always identify the model, while the red ones locate the 
+predictions after the leave one out procedure (like in the figure) or the <i>
+replicate</i> from any resampling method.<br>
+</span>
+<img border="0" src="../../pics/resnPLS119.jpg" align="center" hspace="10" vspace="10" width="541" height="459"></font></p>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p align="left"><font face="Verdana"><span lang="da"><b><a name="t vs u">t vs u</a><br>
+<br>
+</b>nPLS (as well as PLS) regression coefficient define a linear relationship 
+between the scores <b>t</b> of the <b>X</b> array and the scores <b>u</b> of the
+<b>Y</b> array (for (n)PLS1 the <b>y</b> vector). <br>
+The &quot;t vs u&quot; can help in determining the correct number of components: when the 
+correlation between predictors and predictands becomes random (e.g. the t vs u 
+resembles a scatter-shot) there is likely &quot;no model&quot; between <b>X</b> and <b>y</b>. 
+Thus it may be better to use less LVs then the one displayed in the plot as to 
+avoid overfitting.<br>
+The display options are available via the standard &quot;nPLS1 Plot Control&quot; window.<br>
+&nbsp;</span></font></p>
+<table border="1" cellspacing="1" width="100%" id="AutoNumber17">
+  <tr>
+    <td width="50%" align="center" valign="top"><font face="Verdana"><span lang="da">a) there is an 
+    evident correlation between the scores in X and those in y<br>
+    <br>
+    <img border="0" src="../../pics/resnPLS121.jpg" align="center" hspace="10" vspace="10" width="545" height="456"></span></font></td>
+    <td width="50%" align="center" valign="top"><font face="Verdana"><span lang="da">b) the us seem 
+    to vary independently from the ts. The linear model (represented by the 
+    line) does not capture any systematic variation: 6 LVs are too many.<br>
+    </span>
+    <img border="0" src="../../pics/resnPLS120.jpg" align="center" hspace="10" vspace="10" width="544" height="458"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p align="left"><font face="Verdana"><span lang="da"><b><a name="Predictions">Predictions plot</a></b></span><br>
+<br>
+<span lang="da">It is equivalent to the <a href="#Predicted vs Measured">
+predicted vs measured</a> plot with the predictions for the new data projected 
+on the model on the diagonal (i.e. the predictions are, for these values only, 
+used on the x-axis as well).<br>
+&nbsp;</span></font></p>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="D-statistic on-line">D-statistic on-line</a></font></b><font face="Verdana"><br>
+<br>
+<span lang="da">The D-statistic can be computed in an on-line fashion by filling 
+in the incomplete sample/batch. It is possible then to detect the occurrence of 
+a fault during the evolution of the batch itself.<br>
+There are several options for filling in the batches, CuBatch supports two:
+<font color="#800000">'zero'</font> and <font color="#800000">'current 
+deviation'</font>. In the first one the sample/batch is treated as if it 
+proceded like the NOC samples/batches, in the second it is assumed that the 
+difference of the current batch from the NOC samples/batches remains constant 
+for the rest of the batch. For more info see literature.<br>
+</span><span lang="it">The fill-in method is asked every time the plot is 
+requested in the<font color="#800000"> 'advanced'</font> mode and <u>never</u></span><span lang="da"> </span>
+<span lang="it">in the <font color="#800000">'plant'</font> mode.</span><span lang="da"><br>
+The two figures show two possible evolutions, in figure a) no fault occurs, in 
+figure b) the fault occurs at the very beginning of the batch.</span></font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber14">
+  <tr>
+    <td width="50%"><font face="Verdana"><span lang="da">a)</span><img border="0" src="../../pics/resparafac25.jpg" align="top" hspace="10" vspace="6" width="546" height="458"></font></td>
+    <td width="50%"><font face="Verdana"><span lang="da">b)</span><img border="0" src="../../pics/resparafac26.jpg" align="top" hspace="10" vspace="6" width="545" height="451"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="Q-statistic on-line">Q-statistic on-line</a></font></b><font face="Verdana"><br>
+&nbsp;</font></p>
+<table border="0" cellspacing="1" width="100%" id="AutoNumber15">
+  <tr>
+    <td width="52%" align="justify" valign="top"><font face="Verdana">
+    <span lang="da">The Q-statistic can be computed (as well as the D-statistic) 
+    in an on-line fashion by adequately filling in the incomplete batches (see 
+    the <a href="#D-statistic">D-statistics</a> for more details or the 
+    literature).<br>
+    This plot is started by the  <font color="#800000">'On-line' </font>menu 
+    indicated by the light blu circle.<br>
+    <img border="0" src="../../pics/resnPLS122.jpg" align="center" hspace="10" vspace="10" width="450" height="277"><br>
+    The evolution of the Q-statistic is displayed versus the time scalars.<br>
+    The confidence limits for the RSS-online are based on the Jackson and 
+    Mudholkar work.<br>
+    </span>
+    </font><span lang="da"><font face="Verdana">This plot is available 
+    (as the other &quot;on-line&quot; plots) only if the last mode is given name:
+    <font color="#800000">'Time'</font> (case insensitive)<br>
+&nbsp;</font></span></td>
+    <td width="48%" align="center" valign="top"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac23.jpg" align="center" hspace="10" vspace="6" width="545" height="456"></font></td>
+  </tr>
+</table>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr color="#000000" align="left">
+<p><b><font face="Verdana"><a name="SPE">SPE</a></font></b></p>
+<p><span lang="da"><font face="Verdana">The SPE is the Sum of Squares of the 
+Residuals calculated only at time <i>t</i>.<br>
+The evolution of the SPE is plot versus the scalars in the time mode.<br>
+The confidence limits are based again on the Jackson and Mudholkar work.<br>
+This plot is available (as the other &quot;on-line&quot; plots) only if the last mode is 
+given name: <font color="#800000">'Time'</font> (case insensitive)</font></span></p>
+<div align="center">
+  <center>
+<table border="1" cellspacing="0" id="AutoNumber16" style="border-collapse: collapse" bordercolor="#111111" cellpadding="0">
+  <tr>
+    <td><font face="Verdana">
+    <span lang="da">
+    <img border="0" src="../../pics/resnPLS122.jpg" align="center" hspace="10" vspace="10" width="450" height="257"></span></font></td>
+    <td><span lang="da"><font face="Verdana">
+    <img border="0" src="../../pics/resparafac24.jpg" hspace="10" vspace="10" width="546" height="459"></font></span></td>
+  </tr>
+</table>
+  </center>
+</div>
+<p align="center"><font face="Verdana"><a href="#Results of Parafac">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font></p>
+</body>
+</html>

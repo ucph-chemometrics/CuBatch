@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\FacOptScale.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>FacOptScale</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: <span lang="it">..\c</span>u<span lang="it">b</span>atch<span lang="it">\Model_PARAFAC</span>\private\FacOptScale.m
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> [<i>A<span lang="it">s</span></i>,<i>B<span lang="it">s</span></i>,<i>C<span lang="it">s</span></i>,...,<i>a<span lang="it">s</span></i>,<span lang="it"><i>bs</i></span>,<i>c<span lang="it">s</span></i>]</font><font face="Verdana" color="#000000"><span lang="it">
+</span>= FacOptScale (</font><font face="Verdana"><i>A</i>,<i>B</i>,<i>C</i>,...,<i>a</i>,<i>b</i>,<i>c</i><span lang="it">,..<i>.</i></span></font><font face="Verdana" color="#000000">);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">S</span>cales the loading vectors of each factors in the two 
+sets so that the euclidean distance between<span lang="it"> </span>the two of 
+them is minimised<span lang="it">:<br>
+<img border="0" src="pics/OptimalScalingEq1.gif" width="220" height="129"></span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+The set <span lang="it">indicated with <b>a</b><i><sub>m</sub></i><b> </b>(the 
+loading matrix for the <i>m-</i>th mode) </span>is used as a reference.<br>
+It uses a constrained optimisation routine <span lang="it">(via the function
+</span> 
+<a href="prog_Model_PARAFAC_PARAFACScaErr.html">parafacscaerr</a><span lang="it">) 
+and</span> the scaling factor has to be between 0 and 2<span lang="it">.</span><br>
+The norm of each factor is equally spread over the vectors defining it<span lang="it">:<br>
+<img border="0" src="pics/OptimalScalingEq2.gif" width="181" height="50"></span><br>
+<br>
+<u>Inputs</u>: <br>
+</font><font face="Verdana"><i>A</i>,<i>B</i>,<i>C</i>,...</font><font face="Verdana" color="#000000">:
+<span lang="it">loadings set to be scaled<br>
+</span></font><font face="Verdana"><i>a</i>,<i>b</i>,<i>c</i><span lang="it">,...: reference set</span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+</font>
+<font face="Verdana">
+<i>A<span lang="it">s</span></i>,<i>B<span lang="it">s</span></i>,<i>C<span lang="it">s</span></i>,...</font><font face="Verdana" color="#000000">:
+<span lang="it">optimally scaled loadings set <br>
+</span></font><font face="Verdana"><i>a<span lang="it">s</span></i>,<i>b<span lang="it">s</span></i>,<i>c</i><span lang="it">s,...: 
+scaled reference set<br>
+&nbsp;</span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_Compute_Risk.html">Model_PARAFAC\Compute_Risk</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<span lang="it">isodd (returns 1 if argument is odd), normvec 
+(normalises vector to length 1)</span><br>
+<i>External</i>: 
+<a href="prog_Model_PARAFAC_PARAFACScaErr.html">parafacscaerr</a>,
+<a href="prog_Model_PARAFAC_Scale_factors.html">scale_factors</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 11-Oct-2002 19:43:28<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+<span lang="it">[1] - Riu J. and Bro R., &quot;Jack knife for estimation of standard 
+errors and outlier detection in PARAFAC models&quot;, Chemom.Intell.Lab.Syst., Vol. 
+65, 2003, 35-49</span><br>
+[<span lang="it">2</span>] - Tomasi G. and Bro R. &quot;Fitting the PARAFAC model&quot;, 
+Comp.Stat.Data Anal., 2002, Submitted</font></p>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\setcvdata.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>setcvdata</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\setcvdata.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana,Helvetica,Arial" color="#000000"> 
+setcvdata(<i>Handle</i>,</font><font face="Verdana,Helvetica,Arial"><i>name1</i></font><font face="Verdana,Helvetica,Arial" color="#000000">,<i>value1</i>[,</font><font face="Verdana,Helvetica,Arial"><i>name2</i></font><font face="Verdana,Helvetica,Arial" color="#000000">,<i>value2</i>][,...])<br>
+<br>
+<u>Description</u>:<br>
+Assign <i>value*</i> of the application-defined data with name specified by  </font>
+<font face="Verdana,Helvetica,Arial"><i>name*</i></font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+in the object with handle <i>Handle</i>. If the application-defined data does 
+not exist it will be created.<br>
+It differs from the standard setappdata because it allows to more than one 
+assignment in a single call.<br>
+<i>value1</i> is assigned to <i>name1</i>,<i> value2</i> is assigned to <i>name2</i>, 
+and so forth.<br>
+<i>Note</i>: the  </font><font face="Verdana,Helvetica,Arial" color="#800000">'<i>applicationdata</i>'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+property is present for any object but it cannot be accessed straightforwardly 
+via the standard set/get commands (see setappdata, getappdata)</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+<u>Inputs</u>: <br>
+<i>name</i>: string defining the application-defined data name<br>
+</font>
+<font face="Verdana,Helvetica,Arial"><i>value</i>: value to assign to application-defined 
+data <i>name</i></font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it"><a href="../../../Help/Programmer/prog_ActivatePlots.html">ActivatePlots</a></span>, <span lang="it">
+<a href="../../../Help/Programmer/prog_CuBatch.html">CuBatch</a>, 
+<a href="../../../Help/Programmer/prog_defaultplot.html">DefaultPlot</a>,
+</span>
+<a href="../../../Help/Programmer/prog_DefineArray.html">DefineArray</a>, <span lang="it">
+<a href="../../../Help/Programmer/prog_EditLabels.html">EditLabels</a>,
+<a href="prog_cubatch_ImportData.html">ImportData</a>, 
+<a href="../../../Help/Programmer/prog_nPLS1Model.html">nPLS1Model</a>,
+<a href="prog_nPLS1ActivatePlots.html">nPLS1ActivatePlots</a>, 
+<a href="../../../Help/Programmer/prog_nPLS1PlotControls.html">nPLS1PlotControls</a>,
+<a href="prog_opasplot.html">OPAsplot</a>, OPA3splot,
+<a href="prog_PARAFACActivatePlots.html">PARAFACActivatePlots</a>, 
+<a href="../../../Help/Programmer/prog_PARAFACConstraints.html">PARAFACConstraints</a>, 
+<a href="../../../Help/Programmer/prog_PARAFACModel.html">PARAFACModel</a>, 
+<a href="../../../Help/Programmer/prog_PARAFACOptions.html">PARAFACOptions</a>, 
+<a href="../../../Help/Programmer/prog_PARAFACPlotControls.html">PARAFACPlotControls</a>,&nbsp; 
+<a href="../../../Help/Programmer/prog_PARAFAC2Constraints.html">PARAFAC2Constraints</a>,
+<a href="prog_PARAFAC2plot.html">PARAFAC2Plot</a>,
+<a href="prog_PermuteWindow.html">PermuteWindow</a>, </span>
+<a href="../../../Help/Programmer/prog_PreProcess.html">PreProcess</a>,<span lang="it">
+<a href="../../../Help/Programmer/prog_tuckerconstraints.html">TuckerConstraints</a>,
+<a href="prog_tuckerplot.html">TuckerPlot</a>,&nbsp;
+<a href="prog_tuckerviplot.html">TuckerVIPlot</a> 
+<a href="../../../Help/Programmer/prog_tuckervipreprocess.html">TuckerviPreProcess</a>,
+<a href="prog_SaveReport.html">SaveReport</a>, 
+<a href="../../../Help/Programmer/prog_SelectSamples.html">SelectSamples</a>, 
+<a href="../../../Help/Programmer/prog_SelectVariables.html">SelectVariables</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: <span lang="it">setappdata (MatLab buildin function)</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 14-Aug-2002 15:39:46<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_PARAFAC\PARAFACPlot.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PARAFACPlot</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..\cubatch</span>\Model_PARAFAC\PARAFACPlot.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ PARAFACPlot (<i>FigHandle</i>,<i>MainFig</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Handles the plotting functions for the desired PARAFAC model.<br>
+It checks the PlotStruct structure and the position of the plotting axes within 
+the figure.<br>
+The plotting functions are called via feval and the name of the function to call 
+is stored in the menu's tag.<br>
+If </span>
+<i>FigHandle</i><span lang="it"> is </span> </font>
+<span lang="it"><font face="Verdana,Helvetica,Arial" color="#800000">'default 
+plot'</font><font face="Verdana,Helvetica,Arial" color="#000000"> and </font>
+</span><font face="Verdana,Helvetica,Arial" color="#000000"><i>MainFig<span lang="it">
+</span></i><span lang="it">is a ModelOut structure the default plot (i.e. 
+explained variation)<b> </b>is shown.<br>
+</span></font><span lang="it"><font face="Verdana,Helvetica,Arial" color="#000000">If the plotting function returns a cell the second element is saved in the 
+&quot;main&quot; <a href="prog_modelout_structure.html">ModelOut</a> (i.e. the one stored 
+in the main window as </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+ 'Results'</font><font face="Verdana,Helvetica,Arial" color="#000000">). This 
+feature allows saving the statistics when they are computed.<br>
+<b>NB</b>
+The double handle is necessary as the call may occur from two different windows 
+(the main and the one created by </font> </span>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<a href="prog_Model_PARAFAC_PARAFACPlotControls.html">Model_PARAFAC\PARAFACPlotControls</a><span lang="it">).<br>
+</span>
+<br>
+<u>Inputs</u>: <br>
+<i>FigHandle</i>: <span lang="it">handle to the figure with the
+<a href="prog_modelout_structure.html">ModelOut</a> structure</span><br>
+<i>MainFig</i>: <span lang="it">if not inserted is set to </span>
+<i>FigHandle<span lang="it">. </span></i><span lang="it">Otherwise it is the 
+handle to the main figure.</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it"><a href="prog_defaultplot.html">DefaultPlot</a>, </span>
+<a href="prog_Model_PARAFAC_PARAFACActivatePlots.html">Model_PARAFAC\PARAFACActivatePlots</a>,
+<a href="prog_Model_PARAFAC_PARAFACPlotControls.html">Model_PARAFAC\PARAFACPlotControls</a><br>
+<span lang="it"><b>NB.</b> The call is made from the base work-space and not 
+from </span>
+<a href="prog_Model_PARAFAC_PARAFACActivatePlots.html">Model_PARAFAC\PARAFACActivatePlots</a><span lang="it">. 
+The latter function defines PARAFACPlot(<i>MainFig</i>) as the callback function 
+for the plotting menus.</span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;N<span lang="it">ones</span><br>
+<i>External</i>: 
+<a href="prog_Model_PARAFAC_CheckPlotStruct.html">checkplotstruct</a>,
+<a href="prog_Model_PARAFAC_PARAFACDisplayInfo.html">parafacdisplayinfo</a>,
+<a href="prog_getcvdata.html">getcvdata</a>,
+<a href="prog_CheckAxes.html">checkaxes</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 11-Oct-2002 18:41:14<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Dataset references</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#CCFFFF">
+<p><strong><font face="Verdana,Helvetica,Arial" size=+1>Reference Data sets</font></strong></p>
+<p><font face="Verdana,Helvetica,Arial">Here is a list of some datasets which have been used to test <em>CuBatch .</em> 
+  They are available in the sub-repertory &quot;data&quot; in the &quot;CuBatch&quot; 
+  directory.</p>
+<p>NB: ms is an abbreviation for &quot;multiple set&quot;:it means you have to 
+  import more than one data in the *.mat object: for this You have to choose multiple 
+  set in the submenu<em> import data from *.mat</em> (<a href="files.html">see 
+  &quot;files&quot; help</a>).</p>
+<p><strong><a name="bat"></a>bat.mat</strong></p>
+<p><font size="3">contents: B1,..., B29.</font></p>
+<p><font size="3">missing data: no</font></p>
+<p><font size="3">Methods:</font><strong> </strong><a href="file/filepca.html">PCA</a> 
+  (ms), <a href="file/file/opa.html">OPA</a>, <a href="file/fileivpca.html">IV-PCA</a> 
+  (with viscosity.mat), <a href="file/filepls.html">PLS</a> (with viscosity.mat)</p>
+<p>Description: 144 NIR spectra from batch process (29 batches at different times) 
+</p>
+<p><strong><a name="fluorescence"></a>fluorescence.mat</strong></p>
+<p>contents: X,Y</p>
+<p><font size="3">missing data: no.</font></p>
+<p><font size="3">Methods:</font><strong> </strong><a href="file/fileparafac.html">Parafac</a> 
+  (X),<a href="file/filetucker.html">Tucker</a> (X),<a href="file/filepca.html">PCA</a> 
+(X), <a href="file/filepls.html">PLS</a> (X,Y), <a href="file/filenpls.html">
+nPLS</a> (X,Y)</p>
+<p>Usemodel: It is suggested to use the <a href="files.html#Data to .mat file">
+&quot;Export data to .mat&quot;</a> and export samples 6 and 10.</p>
+<font face="Verdana,Helvetica,Arial">
+<p>Description: 15 solutions containing DOPA, hydroquinone, tyrosine and 
+tryptophan in different amounts (two levels) were examined using a Cary Eclipse 
+fluorescence spectrophotometer. The excitation wavelengths ranged between 230 
+and 300 nm measured at intervals of 5 nm, the emission was measured at 282 nm to 
+412 nm with 2 nm steps and the scatter has been removed by subtracting a blank 
+from each sample. 6 replicates of each solution were analysed leading to 6 
+different arrays of dimensions 15 x 66 x 15.<br>
+X contains the fluorescence spectra relative to the first replicate of the data 
+set. <br>
+Y contains the concentrations (in coded units, i.e. 0/1) relative to the first 
+replicate of the data set. </p>
+<p><A name="matrice"></A><strong>Matrice.mat</strong> </p>
+<p><font size="3">2D datasets </font></p>
+<p><font size="3">missing data: no</font></p>
+<p><font size="3">size :144 x 700</font></p>
+<p><font size="3">Methods:</font><strong> </strong><a href="file/filepca.html">PCA</a>, 
+  <a href="file/file/opa.html">OPA</a>, <a href="file/fileivpca.html">IV-PCA</a> 
+  (with visco.mat), <a href="file/filepls.html">PLS</a> (with visco.mat)</p>
+<p>Description: 144 NIR spectra from batch process (29 batches at different times) 
+</p>
+<p><a name="predclim"></a><strong>predclim.mat</strong></p>
+<p>contents: </p>
+  <li>X (3D, 12x24x2)</li>
+  
+<li>Y (3D, 12x24x6) </li>
+<p><font size="3">missing data: no.</font></p>
+<p><font size="3">Methods:</font><strong> </strong><a href="file/filetucker.html">Tucker</a> 
+  (X or Y), <a href="file/fileparafac.html">Parafac</a>, (X or Y) <a href="file/fileivpca.html">IV-Tucker</a> 
+  (X and Y), <a href="file/filepca.html">PCA</a> (X or Y).</p>
+<p>Usemodel: </p>
+<p>Description: X</p>
+<p><strong><a name="sebmatrix"></a>VUBdatatest.mat</strong></p>
+<p>contents: X9, X12, X15, X24, X27, spurs.</p>
+<p><font size="3">Methods:</font><strong> </strong><a href="file/filepca.html">PCA</a> 
+  (with one X*), <a href="file/fileopa.html">OPA</a> (with one X*), <a href="file/fileparafac2.html">parafac2</a> 
+  (with some X*), <a href="file/fileopa3d.html">OPA-3D</a> (with some X* and spurs).</p>
+<p>For confidentiality reasons, this dataset is not a real dataset.
+<br>5 batches (called X9, X12,...etc) present different lengths (varying from 71 to 143) and a same number of variables (201). 
+The samples can be considered as spectra (even if they look like noise, the information is present and comes from real NIR spectra) 
+while variables can be considered as wavelengths.
+This dataset is particurlarly suitable for OPA on one single matrix (X15 for instance) and OPA3D. For this later case, spurs can be used as initial inputs of the method (size: 3 x 201).
+<br>The dataset can also be used for PARAFAC2 since "slabs" of the cube are not from equal length and also for PCA.
+</p>
+<p><font face="Verdana, Arial, Helvetica, sans-serif"><a href="files.html"><img src="../pics/back24b.gif" alt="Go to files menu" width="24" height="24" border="0"></a> 
+  </font> </p>
+</body>
+</html>

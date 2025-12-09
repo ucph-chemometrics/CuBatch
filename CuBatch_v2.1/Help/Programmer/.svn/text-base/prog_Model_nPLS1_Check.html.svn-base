@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\Check.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Check</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Model_nPLS1\private\Check.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ Check (<i>ModelIn</i>,<i>CVHan</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Activates or deactivates the menus of the
+<a href="prog_nPLS1Model.html">nPLS1Model</a> window depending on the content of 
+the <a href="prog_modelinstructure.html">ModelIn</a> structure. This function is 
+called after any even occurs in such window.<br>
+For example when the user activates the Bootstrap option the relative menus are 
+activated by this function together with the edit-uicontrol to insert the number 
+of replicates for the method.</span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>ModelIn</i>: <span lang="it"><a href="prog_modelinstructure.html">ModelIn</a> 
+structure</span><br>
+<i>CVHan</i>: <span lang="it">structure with the handles to the objects within 
+the <a href="prog_nPLS1Model.html">nPLS1Model</a> window (only those that 
+require action in case of an event)</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_nPLS1_nPLS1Model.html">Model_nPLS1\nPLS1Model</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 27-Oct-2002 09:36:16<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

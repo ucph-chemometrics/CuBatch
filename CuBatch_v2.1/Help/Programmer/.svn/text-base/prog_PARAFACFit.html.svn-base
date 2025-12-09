@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_PARAFAC\PARAFACFit.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PARAFACFit</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: CuBatch\Model_PARAFAC\PARAFACFit.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Model_Parameters</i> = PARAFACFit (<i>X</i>,<i>F</i>,<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it"><i><a href="prog_FitModel.html">Fit_Fun</a></i> fitting the 
+PARAFAC model to the array X using an ALS algorithm (the NWay toolbox 
+implementation).</span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>: <span lang="it">double array of data</span><br>
+<i>F</i>: <span lang="it">number of components to extract.</span><br>
+<i>varargin</i>: <span lang="it">the additional inputs (beside <i>X </i>and <i>F</i>) 
+for the parafac function ..\Nway\PARAFAC.m (i.e. Options, Constraints, etc).</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Model_Parameters</i>: <span lang="it">structure with three fields</span></font></p>
+
+<ul>
+  <li><span lang="it"><font face="Verdana,Helvetica,Arial"><i>xfactors</i>:</font><font face="Verdana,Helvetica,Arial" color="#000000">
+  cell vector with the loading matrices</font></span></li>
+  <li><span lang="it"><font face="Verdana,Helvetica,Arial"><i>nbfactors</i>: <i>
+  F</i></font></span></li>
+  <li>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+  <span lang="it"><i>iterations</i>: number of iterations for fitting (</span><i>Model_Parameters<span lang="it">.iteration</span></i><span lang="it">(1)) 
+  and refining&nbsp; (</span><i>Model_Parameters<span lang="it">.iteration</span></i><span lang="it">(2))
+  </span>
+</font>
+  </li>
+</ul>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_Calculate.html">Model_PARAFAC\Calculate</a><span lang="it"> 
+via <a href="prog_ValidateModel.html">ValidateModel</a> and
+<a href="prog_FitModel.html">FitModel</a> </span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: <span lang="it">NWay\</span>parafac<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 11-May-2002 16:14:44<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

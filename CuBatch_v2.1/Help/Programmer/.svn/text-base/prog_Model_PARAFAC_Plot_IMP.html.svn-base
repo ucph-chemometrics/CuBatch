@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\Plot_IMP.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Plot_IMP</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..\cubatch\Model_PARAFAC</span><span lang="da">\private</span>\Plot_IMP.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+[<i>Axes</i>,<i>MO</i>] = Plot_IMP (<i>PlotStruct</i>,<i>ModelOut</i>,<i>MainFig</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="da">Plots the IMP (<i>Identity Match Plot</i>) for a the component
+selected in the control figure opened with </span>
+<a href="prog_Model_PARAFAC_PARAFACPlotControls.html"><span lang="da">PARAFAC</span><span lang="da">P</span>lot<span lang="da">C</span>ontrols</a><span lang="da">.</span><span lang="it"><br>
+For the axes specified by
+<i>Axes</i> the </span></font>
+  <span lang="it">
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'ModelOut'</font><font face="Verdana,Helvetica,Arial" color="#000000">
+application-defined data is set, and it contains a copy of <i>ModelOut</i>.(employed
+by <a href="prog_PARAFACDisplayInfo.html">PARAFACDisplayInfo</a>)</font></span><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+&nbsp;</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Inputs</u>: <br>
+<i>PlotStruct</i>: <span lang="it"><a href="prog_PlotStruct_structure.html">
+PlotStruct</a> structure</span><br>
+<i>ModelOut</i>: <span lang="it"><a href="prog_modelout_structure.html">ModelOut</a>
+structure for the current model</span><br>
+<i>MainFig</i>: <span lang="it">main figure handle</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Axes</i>: <span lang="it">handle of the axes  </span>
+<span lang="da">with the IMP.</span><br>
+<i>MO</i>: <span lang="it">empty</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_PARAFACActivatePlots.html">Model_PARAFAC\PARAFACActivatePlots</a><br>
+<span lang="it"><b>NB.</b> The </span>
+<span lang="da">actual </span>
+<span lang="it">call is made from </span>
+<span lang="da"><a href="prog_PARAFACPlot.html">PARAFACPlot</a> via feval </span>
+<span lang="it">and not from </span>
+<a href="prog_Model_PARAFAC_PARAFACActivatePlots.html">Model_PARAFAC\PARAFACActivatePlots</a><span lang="it">.</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>:
+<a href="prog_Nway_parafac.html">parafac</a>,
+<a href="prog_Model_PARAFAC_PARAFACPlotControls.html">parafacplotcontrols</a>,
+<a href="prog_PlotTargetLine.html">plottargetline</a>,
+<a href="prog_PlotValidation.html">plotvalidation</a>,
+<a href="prog_Model_PARAFAC_SelectModel.html">selectmodel</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 11-Oct-2002 18:41:06<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+[<span lang="it">1</span>] - Riu J. and Bro R., &quot;Jack knife for estimation of 
+standard errors and outlier detection in PARAFAC models&quot;, Chemom.Intell.Lab.Syst., 
+Vol. 65, 2003, 35-49</font></p>
+</body>
+</html>

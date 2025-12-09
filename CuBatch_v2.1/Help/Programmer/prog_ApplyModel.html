@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\ApplyModel.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>ApplyModel</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\Common\ApplyModel.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+<i>Pred</i> = ApplyModel (<i>PredFun</i>,<i>X</i>,<i>Y</i>,<i>Model_Parameters</i>,<i>Pred</i>,<i>InitialSize</i>,<i>FillInMode</i>,<span lang="it"><i>PreProcess</i>,</span><i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+Applies a model, as defined within <i>Model_Parameters</i>, to a new set of 
+data, represented by X (and Y when necessary).<br>
+In order to allow &quot;on-line&quot; applications<span lang="it">,</span> 'filling in' is also supported, 
+according to Nomikos and Mc. Gregor<br>
+<br>
+<u>Inputs</u>: <br>
+<i><a href="prog_FitModel.html#PredFun">PredFun</a></i>:<i> </i>function computing the prediction for the desired model<i>.
+</i>It can be a string (for MatLab</font><sup><font color="#000000" face="Verdana">© </font>
+</sup><font face="Verdana" color="#000000">5.3 or superior) or&nbsp; 
+a function handle (for MatLab</font><sup><font color="#000000" face="Verdana">©</font></sup><font face="Verdana" color="#000000"> 
+6.x or superior)<i><br>
+X</i>: double array with the new data<i><br>
+Y</i>:<i> </i>double array with the Y data (in case an additional array is 
+needed - see Instrumental Variables Models)<i><br>
+Model_Parameters</i>:<i> </i>model's parameters as required by <i>PredFun</i> 
+(i.e. as a structure <a href="prog_modelout_structure.html#model">ModelOut.model</a>)<i><br>
+PredIn</i>: structure where to save the results (i.e.&nbsp; structure<i> </i>
+<a href="prog_modelout_structure.html#prediction">ModelOut.prediction</a>)<i><br>
+InitialSize</i>: size of the batch before the filling-in<span lang="it"> 
+(stored in <i><a href="prog_modelout_structure.html">ModelOut.info.initialsize</a></i>)</span><i><br>
+FillInMode</i>: <span lang="it">fill-in mode </span>in case the model
+<span lang="it">can be</span> applied &quot;on-line&quot; <span lang="it">(i.e. 
+the last mode has been given name </span></font><span lang="it">
+<font face="Verdana" color="#800000">'time'</font><font face="Verdana" color="#000000"> 
+- case insensitive) </font></span><font face="Verdana" color="#000000">and the length of the new 
+&quot;batch&quot; is not identical to the NOC batches<span lang="it">. It can 
+either be </span></font>
+<font face="Verdana" color="#800000">'<span lang="it">Current
+</span>d<span lang="it">eviation</span>' </font>
+<font face="Verdana"><span lang="it">or</span>
+<font color="#800000">'<span lang="it">Z</span>ero'<br>
+</font><span lang="it"><i>PreProcess</i>: <i>PreProcess</i>: </span>Stores the preprocessing information for the model of 
+    reference.<br>
+    It contains two fields: <font color="#800000">'modx'</font> (for X) and
+    <font color="#800000">'mody'</font> (for Y).<span lang="it"> </span>Each of them has two fields: <font color="#800000">'cen'</font> and
+    <font color="#800000">'scal'</font>, which are row vectors of the same 
+    length as the original X and Y and refer to centre and scaling.<br>
+    1 means centre/scale according to mean and standard deviation.<span lang="it">
+<br>
+</span>The <font color="#800000">'scal'</font> values can also be 2 (scaling with 
+    Root Mean Squares) or 3 (scaling with Frobenius norm)</font><font face="Verdana,Helvetica,Arial"> </font>
+<font face="Verdana"><span lang="it">.</span></font><font face="Verdana" color="#000000"><i><br>
+varargin</i>: additional inputs as (and if) required by <i>PredFun</i><br>
+<u><br>
+Outputs</u>:<br>
+<i>Pred<span lang="it">Out</span></i>: structure (<a href="prog_modelout_structure.html#prediction">ModelOut.prediction</a>) 
+holding the results for the new set of data.<br>
+<u><br>
+Called by</u>:<br>
+<a href="prog_PARAFACApply.html">PARAFACApply</a>,
+<a href="prog_nPLS1Apply.html">nPLS1Apply</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: Names and hyperlinks<br>
+<i>External</i>: <span lang="it">Nway\nprocess</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 26-Oct-2002 23:07:10<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+<span lang="it"><font face="Verdana">[1] Nomikos P., Mac Gregor J.F., 
+&quot;Monitoring batch process using multiway principal component analysis&quot;, AIChE 
+journal, Vol 40, n°8, 1994, 1361-1373</font></span></p>
+</body>
+</html>

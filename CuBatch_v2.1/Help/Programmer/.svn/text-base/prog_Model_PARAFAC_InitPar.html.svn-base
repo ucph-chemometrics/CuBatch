@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\InitPar.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b><a name="InitPar">InitPar</a></b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: <span lang="it">..\cubatch\Model_PARAFAC</span>\private\InitPar.m
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+<span lang="it">[</span><i>conv</i><span lang="it">,<i>A</i>,<i>B</i>,<i>C</i>,...]</span> = InitPar (<i>X</i>,<i>F</i>,<i>Mode</i>,<i>Iter</i>,<i>Tol</i>,<i>Const</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Find initial estimates for a PARAFAC model with <i>F </i>
+components fit on <i>X</i></span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:<span lang="it"> array of double</span><br>
+<i>F</i>: <span lang="it">number of factors to extract</span><br>
+<i>Mode</i>: <span lang="it">six type of initialisation are available</span></font></p>
+
+<div align="left">
+  <table border="1" width="690" height="98" id="AutoNumber1">
+    <tr>
+      <td width="285" height="16"><span lang="it">
+      <font color="#800000" face="Verdana">'orth'</font></span></td>
+      <td width="389" height="16"><font face="Verdana"><span lang="it">ten starts with orthogonal 
+      random matrices. The best is picked after </span>
+      </font>
+<font face="Verdana" color="#000000">
+      <i>Iter</i><span lang="it"> iterations</span></font></td>
+    </tr>
+    <tr>
+      <td width="285" height="16"><font color="#800000" face="Verdana"><span lang="it">'random'</span></font></td>
+      <td width="389" height="16"><font face="Verdana"><span lang="it">ten starts with random 
+      matrices. The best is picked after </span>
+      </font>
+<font face="Verdana" color="#000000">
+      <i>Iter</i><span lang="it"> iterations</span></font></td>
+    </tr>
+    <tr>
+      <td width="285" height="16"><font color="#800000" face="Verdana"><span lang="it">'nipals'</span></font></td>
+      <td width="389" height="16"><font face="Verdana"><span lang="it">the matrices are obtained via 
+      SVD </span></font></td>
+    </tr>
+    <tr>
+      <td width="285" height="20"><font color="#800000" face="Verdana"><span lang="it">'swatld'</span></font></td>
+      <td width="389" height="20">
+<font face="Verdana" color="#000000">
+<a href="prog_Model_PARAFAC_swatld.html"><span lang="it">SWATLD</span></a><span lang="it">
+      </span>
+</font>
+      <font face="Verdana">
+      <span lang="it">algorithm, available only up to 3 way and no missing 
+      values</span></font></td>
+    </tr>
+    <tr>
+      <td width="285" height="15"><font color="#800000" face="Verdana"><span lang="it">'dltd'</span></font></td>
+      <td width="389" height="15"><font face="Verdana"><span lang="it">DTLD</span></font><font face="Verdana" color="#000000"><span lang="it">
+      </span>
+</font>
+      <font face="Verdana">
+      <span lang="it">algorithm, available only up to 3 way and no missing 
+      values</span></font></td>
+    </tr>
+    <tr>
+      <td width="285" height="15"><font color="#800000" face="Verdana"><span lang="it">'best'</span></font></td>
+      <td width="389" height="15"><font face="Verdana"><span lang="it">uses all the possible 
+      initalisations and picks the best one</span></font></td>
+    </tr>
+  </table>
+</div>
+
+<p>
+<font face="Verdana" color="#000000">
+<br>
+<i>Iter</i>: <span lang="it">max number of iterations for the iterative methods</span><br>
+<i>Tol</i>: <span lang="it">tolerance (i.e. relative fit decrease) for 
+convergence in the iterative methods</span><br>
+<i>Const</i>: <span lang="it">constraints (if required the initial values are 
+found according to constraints); the format is identical to the one used for 
+PARAFAC.m</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>conv</i>: <span lang="it">returns 0 if the initialisation does not converge 
+within the max number of iter.</span><br>
+<span lang="it"><i>A</i>,<i>B</i>,<i>C</i>,...: initial estimations for the 
+loadings</span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_Calculate.html">Model_PARAFAC\Calculate</a>,
+<a href="prog_Model_PARAFAC_GNParafac.html">Model_PARAFAC\GNParafac</a>,
+<a href="prog_Model_PARAFAC_GenParafac.html">Model_PARAFAC\GenParafac</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<span lang="it">swatld</span><br>
+<i>External</i>: dtld, kr, <span lang="it">ini, </span>missmult, nmodel, normit, nshape, parafac<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 05-Nov-2002 18:22:24<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u></font></p>
+ 
+<p align="center">
+<font face="Verdana"><a href="#GenParafac"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font>
+</p>
+ 
+<hr>
+<p><font face="Verdana"><font size="+2"><b><span lang="it">
+<u><a name="SWATLD">SWATLD</a></u></span></b></font><br>
+&nbsp;</font></p>
+
+<p><font face="Verdana" color="#0000FF">function </font>
+<font face="Verdana">[<i>A</i>,<i>B</i>,<i>C</i>,<i>errflag</i>,<i>iter</i>] 
+= swatld(<i>X</i>,<i>A0</i>,<i>B0</i>,<i>tol</i>,<i>maxiter</i>)</font><font face="Verdana" color="#000000"><br>
+<br>
+<u>Description</u>:<br>
+<span lang="it">Fits a PARAFAC model to a three way array via <i>Self-Weighted 
+Alternating Trilinear Decomposition<br>
+</i></span>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:<span lang="it"> array</span><br>
+<span lang="it"><i>A0</i>,<i>B0</i></span>: <span lang="it">initial estimations 
+for the loading 
+matrices <i>A </i>and <i>B</i> (here random matrices)<br>
+<i>tol</i>: convergence criterion based on the relative decrease in fit<br>
+<i>maxiter</i>: maximum number of iterations.<br>
+</span>
+<br>
+<u>Outputs</u>: <br>
+<span lang="it"><i>A</i>,<i>B</i>,<i>C</i></span>: <span lang="it">loading 
+matrices<br>
+</span><i>errflag</i><span lang="it">: </span>indicates normal exit (0) or 
+maximum number of iterations (1)<br>
+<span lang="it"><i>iter</i>: number of iterations<u><br>
+<br>
+</u></span><u>Subroutines</u><span lang="it">:</span> <br>
+<span lang="it"><i>Internal</i>:&nbsp;&nbsp;&nbsp; </span>none<span lang="it"><br>
+<i>External</i>:&nbsp;&nbsp;&nbsp; nmodel</span><br>
+<br>
+<u>Author</u>: <span lang="it"><br>
+Faber N.M.<br>
+...<br>
+Modified by:<br>
+Giorgio Tomasi</span> <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>:
+<!--webbot bot="Timestamp" S-Type="EDITED" S-Format="%d-%b-%y" startspan -->05-gen-03<!--webbot bot="Timestamp" endspan i-checksum="15369" --> <br>
+<br>
+<u>Contact</u>: <span lang="it">Giorgio Tomasi</span>,
+<a href="mailto:gt@kvl.dk?subject=Cubatch"><span lang="it">gt</span>@kvl.dk</a> <br>
+<br>
+<u>References</u> <br>
+<span lang="it">[1] </span>Chen et al. Chemometrics and Intelligent Laboratory 
+Systems, 52 (2000) 75-86.</font></p>
+
+<p align="center"><font face="Verdana"><a href="#GenParafac"> 
+<img
+ border="0" src="../pics/Up24b.gif" width="24" height="24"></a><a href="#ModelOut%20structure"> 
+</a></font></p>
+ 
+<p>&nbsp;</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<br>
+</font>
+</p>
+</body>
+</html>

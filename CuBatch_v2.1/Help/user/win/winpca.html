@@ -1,0 +1,104 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>wintucker</title>
+</head>
+<body text="#000000" bgcolor="#FFFFCC" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<p><font face="Verdana,Helvetica,Arial" color="#000000" size=+1><b><u>6- PCA</u></b></font> 
+  <font face="Verdana,Helvetica,Arial"><br>
+  <br>
+  <br>
+  PCA model is a 2-way model. For an overview of the method, click <a href="../file/filepca.html">here</a>.</font></p>
+<p><font face="Verdana,Helvetica,Arial"><strong>Some specifications:</strong></font></p>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial"> It allows missing data. </font></li>
+  <li><font face="Verdana,Helvetica,Arial">For N-way data, data are automatically 
+    unfolded, 1st mode against the others.</font></li>
+  <li><font face="Verdana,Helvetica,Arial">It allows multiple sets.<br>
+    &nbsp; </font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial"><img SRC="../../pics/windowpca.jpg" height=324 width=366 align=RIGHT> 
+  </font>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;Number of PC&quot;</strong> 
+    is the place where the user puts the number of PC he wants to execute PCA.</font></li>
+</ul>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;OK&quot; button</strong> 
+    executes PCA model. A default plot is returned after run (unless an information 
+    appears). The other plots are available in the menu &quot;results&quot;. </font></li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;bootstrap&quot; button</strong> 
+    executes PCA model on original and resampled (by bootstrap) data. The user 
+    will obtain the same plot as preceeding, but with a bootstrap estimation of 
+    stability of the model (convex hulls, etc...). Bootstrap can be naive or residual 
+    , see &quot;Preferences/bootstrap&quot;. <em>Available only for 3D!</em></font></li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;Preprocessing&quot; window</strong> 
+    allows the user to choose 4 classical preprocessings. </font>
+    <ul>
+      <li><font face="Verdana,Helvetica,Arial">Column-centered: it substracts 
+        to each component of the matrix X (corresponding to the data set) the 
+        mean of its column. Widespread!</font></li>
+      <li><font face="Verdana,Helvetica,Arial">Row-centered: it substracts to 
+        each component of the matrix X the mean of its row. Not frequently used.</font></li>
+      <li><font face="Verdana,Helvetica,Arial">Column-scaled: it divides to each 
+        component of the matrix X the euclidean norm of its column. </font></li>
+      <li><font face="Verdana,Helvetica,Arial">Row-scaled: it divides to each 
+        component of the matrix X the euclidean norm of its row. </font></li>
+    </ul>
+  </li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;Close&quot; button</strong> 
+    closes the &quot;PCA&quot; window.</font></li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>Validation window</strong>:(<em>Available 
+    only for 3D!</em>): 3 methods in order to help the user to choose the number 
+    of PC he needs are available. </font>
+    <ul>
+      <li><font face="Verdana,Helvetica,Arial">Cross-Validation</font></li>
+      <li><font face="Verdana,Helvetica,Arial">Naive bootstrap</font></li>
+      <li><font face="Verdana,Helvetica,Arial">Residual bootstrap 
+        <p>How to do validation? Check the box &quot;Validation&quot;, choose 
+          your method and push&quot;OK&quot; button: a plot will be drawn.</p>
+        </font></li>
+    </ul>
+  </li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial">------------------------------------------------------------------------- 
+  </font>
+<p><font face="Verdana,Helvetica,Arial"><em><strong>Submenus and sub-windows:</strong> 
+  </em> </font>
+<p><font face="Verdana,Helvetica,Arial"><em>Choice of algorithms:</em> </font>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial">Nipals: Nipals is an iterative algorithm 
+    which is sesuential, i.e. it calculates singular components step by step. 
+    He is also more economic in memory than svd. He is mainly powerful when we 
+    want few main singular components (generally not more than 10).</font></li>
+  <li><font face="Verdana,Helvetica,Arial">SVD :uses the Matlab built-in function 
+    &quot;svd&quot; which decomposes matrices in singular values thanks to QR 
+    decompositions principles. It can occur full memory problems in case of large 
+    data sets: then try Nipals algorithm.</font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial">N.B. : When missing data, Nipals is automatically 
+  used.</font></p>
+<p><font face="Verdana,Helvetica,Arial"><em>Bootstrap options:</em> </font>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial">Bootstrap model : naive (resampling 
+    the horizontal slabs of X) and residual (resampling the horizontal slabs of 
+    the residuals of PCA(X)).</font></li>
+  <li><font face="Verdana,Helvetica,Arial">Bootstrap replicates: Number of bootstrap 
+    resamplings .</font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial"><img src="../../pics/windowtuckermenu.jpg" width="405" height="121"> 
+  </font>
+<p><font face="Verdana,Helvetica,Arial"><a href="winparafac2.html"><img src="../../pics/back24b.gif" alt="Back to PCA" width="24" height="24" border="0"></a>
+<a href="wintucker.html"> 
+  <img src="../../pics/forward24b.gif" width="24" height="24" border="0"></a> </font>
+<p><font face="Verdana,Helvetica,Arial"><a href="../factoranalysis.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a> 
+  </font>
+<p>&nbsp; 
+<p>&nbsp; 
+<p>&nbsp; 
+<p>&nbsp; 
+</body>
+</html>

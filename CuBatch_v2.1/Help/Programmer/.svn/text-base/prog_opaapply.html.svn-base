@@ -1,0 +1,52 @@
+<html>
+<HEAD>
+<TITLE>The Cubatch Programmer</TITLE>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="generator" CONTENT="Programmer's File Editor">
+<META NAME="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+<META NAME="Description" CONTENT="Cubatch Help">
+<META NAME="Keywords" CONTENT="Cubatch Help"
+<META NAME="Author" CONTENT="Sébastien Gourvénec">
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</HEAD>
+
+<body bgcolor="#FFFFFF" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+<font size ='+2' face="Verdana,Helvetica,Arial" color="#000000"><U><B>Opaapply</B></font></U><br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000"><U>File</U>: opaapply.m
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000"><U>Location</U>: ..\Cubatch\model_OPA
+<br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">First necessary m-file when applying OPA model to another new matrix<br>
+<br>
+This m-file allows the user to load new data, and displays some informations about the existing OPA model.
+Since different models are implemented in CuBatch, differents functions "name_of_the_method_apply" exist.
+<br>
+<br>function <a href="prog_modeloutstructure.html">ModelOut</a>  = OPApply(<a href="prog_modeloutstructure.html">ModelOut</a>)
+<br>
+<br><U>Inputs</U>:
+<br><a href="prog_modeloutstructure.html">ModelOut</a>: Structure for outputs (after modelling step)
+<br>
+<br><U>Outputs</U>:
+<br><a href="prog_modeloutstructure.html">ModelOut</a>: Structure for outputs (after modelling step)
+<br>
+<br><U>Subroutines</U>
+<br>Calls also <a href="prog_opadisplayinfo.html">opadisplayinfo</a> and <a href="prog_opaactivateplots.html">opaactivateplots</a>
+<br>
+<br><U>Author</U>: 
+<br>Sébastien Gourvénec
+<br>ChemoAC, V.U.B., Laarbeeklaan 103,
+<br>B-1090  Brussel
+<br>Belgium
+<br>Date: July 2002
+<br>    
+<br><U>Contact</U>: Sébastien Gourvénec: <A HREF="mailto:sebastien.gourvenec@vub.ac.be">sebastien.gourvenec@vub.ac.be</a>
+<br>
+<br><U>References</U>
+<br>
+
+
+</font>
+</body>
+</html>

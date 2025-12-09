@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\DefineArray.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>DefineArray</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\Common\DefineArray.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+ [<i>Data</i>,<i>Con</i>,<i>Sams</i>] = DefineArray (<i>Model</i>,<i>XorY</i>,<i>CalorTest</i>,<i>Flag</i>);<br>
+<br>
+<u>Description</u>:<br>
+It extracts the subset according to the selection of both samples/batches and 
+variables stored in the ModelIn structure (in
+<a href="../../Help/Programmer/prog_modelinstructure.html#sam">sam</a> and
+<a href="../../Help/Programmer/prog_modelinstructure.html#var">var</a>, respectively)</font><span lang="it"><font face="Verdana" color="#800000">.</font></span><font face="Verdana" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>Model</i>: <a href="../../Help/Programmer/prog_modelinstructure.html">ModelIn</a> structure<i><br>
+XorY</i>: <span lang="it">it is the index within the X data structure. If 1, <i>
+Data</i> refers to X{1}, if 2, to X{2} (i.e. Y).<br>
+</span>
+</font>
+<font face="Verdana">The need to specify within this function is a relish of an 
+old syntax, currently one variable <span lang="it">is</span> assigned either to 
+X or to Y if it belongs to X{1} or X{2} respectively.<font color="#000000">This ambiguity will likely be removed in the next revision 
+of this file.</font></font><font face="Verdana" color="#000000"><i><br>
+CalorTest</i>: <span lang="it">it can assume values </span>1<span lang="it">,
+</span>2<span lang="it">, or </span>0<span lang="it">;<i> Data</i> will then 
+contain the samples</span></font><font face="Verdana">/batches assigned
+<span lang="it">respectively </span>to the <span lang="it">c</span>alibration 
+set<span lang="it">,to the t</span>est set<span lang="it"> or to </span>both<span lang="it">.</span></font><font face="Verdana" color="#000000"><i><br>
+Flag</i>: determines the class of the elements of <i>Data</i><span lang="it"> 
+(i.e. cbdataset or double/cell)</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>Data</i>:<i> </i>is a cell vector length 1 or 2 (obsolete ambiguity that will 
+be removed in the next release). If <i>Flag</i> is 1,<i> Data</i> is a cell 
+array of <a href="../../Help/Programmer/CBDataSet%20Object/prog_cbdataset.htm">cbdataset</a> objects 
+(either of type:
+</font>
+<font face="Verdana" color="#800000">'Data'</font><font face="Verdana" color="#000000"> 
+or </font>
+<font face="Verdana" color="#800000">'Batch'</font><font face="Verdana" color="#000000">, 
+depending on the type of the sets stored in the 
+<a href="../../Help/Programmer/prog_x.html">X</a> data 
+structure). If <i>Flag</i> is 0, <i>Data</i> is an <i>n</i>-way array for 
+'single set' - i.e. of type </font>
+<font face="Verdana" color="#800000">'Data' </font>
+<font face="Verdana" color="#000000">- data sets and a cell 
+vector for 'multiple set' - i.e. of type </font>
+<font face="Verdana" color="#800000">'Batch' </font>
+<font face="Verdana" color="#000000">- data sets (to account for 
+possibly different lengths).<br>
+<i>Con</i>: cell vector of<i> </i>length 1 or 2 with the Content object<i>s</i> 
+relative to the selection.<br>
+<i>Sams</i>: position of the samples/batches in the 
+<a href="../../Help/Programmer/prog_x.html">X</a><i>
+</i>data structure.<br>
+<i>Vars</i>: cell vector where each element refers to a mode of the selected array 
+(either X or Y, with the same ambiguity as before). Each element contains the 
+selected variables in the original array in the corresponding mode.<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it"><a href="prog_Model_nPLS1_Calculate.html">Model_nPLS1\Calculate</a>, 
+<a href="prog_Model_PARAFAC_Calculate.html">Model_PARAFAC\Calculate</a>, 
+<a href="prog_ExportData.html">ExportData</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<span lang="it">none</span><br>
+<i>External</i>: 
+<a href="prog_getcvdata.html">getcvdata</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 21-Oct-2002 07:49:04<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

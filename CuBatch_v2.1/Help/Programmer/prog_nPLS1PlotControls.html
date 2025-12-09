@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_nPLS1\nPLS1PlotControls.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>nPLS1PlotControls</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\Model_nPLS1\nPLS1PlotControls.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+<i>Handles_Win</i> = nPLS1PlotControls (<i>PlotStruct</i>,<i>ModelOut</i>,<i>MainFig</i>,<i>Add_in</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">It opens the window allowing to choose some options for the 
+desired plots.<br>
+The execution is paused the first time this window is called and resumed after 
+the first plot.<br>
+Until another plot is selected from the menus of the main window the last window 
+created with this function is kept open. Any choice therefore made in such a 
+window will refer to the model saved as </span></font><span lang="it">
+<font face="Verdana" color="#800000">
+'ModelOut'</font><font face="Verdana" color="#000000">
+in the current axes.<br>
+</font></span>
+<font face="Verdana" color="#000000">
+<a href="prog_Model_nPLS1_nPLS1Plot.html">n<span lang="it">PLS</span>1<span lang="it">P</span>lot</a><span lang="it"> 
+is called every time the </span>
+</font>
+<span lang="it">
+<font face="Verdana" color="#800000">
+'Plot'</font><font face="Verdana" color="#000000">
+button is pressed apart from the very first time. In the latter case the 
+execution will simply be resumed within the calling function.</font></span><font face="Verdana" color="#000000"><br>
+<span lang="it">It defines the application-defined data:</span></font></p>
+
+<ul>
+  <li><font face="Verdana"><span lang="it"><i>Results</i>: <a href="prog_modelout_structure.html">
+  ModelOut</a> structure</span></font></li>
+  <li><font face="Verdana"><span lang="it"><i>PlotStruct</i>:
+  <a href="prog_PlotStruct_structure.html">PlotStruct</a> structure</span></font></li>
+  <li><font face="Verdana"><span lang="it"><i>Handles</i>: handles to some objects within the 
+  &quot;Control&quot; figure</span></font></li>
+  <li><font face="Verdana"><span lang="it"><i>MainFig</i>: handle to the main window</span></font></li>
+</ul>
+
+<p>
+<font face="Verdana">
+<span lang="it">Some of these are named and created to mimic the main figure's 
+application defined data relevant for the plotting.</span></font><font face="Verdana" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>PlotStruct</i>:
+</font>
+<font face="Verdana">
+<span lang="it"><a href="prog_PlotStruct_structure.html">PlotStruct</a></span></font><font face="Verdana" color="#000000"><span lang="it"> 
+structure</span><br>
+<i>ModelOut</i>:
+</font>
+<font face="Verdana">
+<span lang="it"><a href="prog_modelout_structure.html">ModelOut</a> </span>
+</font>
+<font face="Verdana" color="#000000"><span lang="it">structure</span><br>
+<i>MainFig</i>: <span lang="it">handle to the main figure</span><br>
+<i>Add_in</i>: <span lang="it">1 (0 is default) if the selector for the desired 
+number of LVs must not be visible (i.e. in </span>
+<a href="prog_Model_nPLS1_Plot_Predictions.html">Model_nPLS1\Plot_Predictions</a><span lang="it"> 
+such a feature is useless as the number of LVs is predefined).</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>Handles_Win</i>: <span lang="it">handle to the figure opened by this function</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_nPLS1_Plot_Pred_Meas.html">Model_nPLS1\Plot_Pred_Meas</a>,
+<a href="prog_Model_nPLS1_Plot_Predictions.html">Model_nPLS1\Plot_Predictions</a>,
+<a href="prog_Model_nPLS1_Plot_TU_Loadings.html">Model_nPLS1\Plot_TU_Loadings</a>,
+<a href="prog_Model_nPLS1_Plot_XY_Loadings.html">Model_nPLS1\Plot_XY_Loadings</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_cenwindow.html">cenwindow</a>,
+<a href="prog_ctag.html">ctag</a>,
+<a href="prog_cval.html">cval</a>,
+<a href="prog_getcvdata.html">getcvdata</a>,
+<a href="prog_GuiNames.html">guinames</a>,
+<a href="prog_Model_nPLS1_nPLS1Plot.html">npls1plot</a>,
+<a href="prog_Model_nPLS1_nPLS1PlotControls.html">npls1plotcontrols</a>,
+<a href="prog_setcvdata.html">setcvdata</a>,
+<a href="prog_SkCell.html">skcell</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 02-Nov-2002 19:02:28<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

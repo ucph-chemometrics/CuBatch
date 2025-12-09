@@ -1,0 +1,50 @@
+<html>
+
+<head>
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>CuBatch</title>
+<base target="main">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana,Helvetica,Arial" size="4">CuBatch</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" size="-1">
+<a href="prog_AboutCuBatch.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> AboutCuBatch</a><br>
+<a href="prog_ActivatePlots.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> ActivatePlots</a><br>
+<a href="prog_CuBatch.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> CuBatch</a><br>
+<a href="prog_DisplayInfo.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> DisplayInfo</a><br>
+<a href="prog_EditLabels.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> EditLabels</a><br>
+<a href="prog_ExportData.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> ExportData</a><br>
+<a href="prog_PermuteWindow.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> PermuteWindow</a><br>
+<a href="prog_ResizeCuBatch.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> ResizeCuBatch</a><br>
+<a href="prog_SaveReport.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> SaveReport</a><br>
+<a href="prog_SelectSamples.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> SelectSamples</a><br>
+<a href="prog_SelectVariables.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> SelectVariables</a><br>
+<br>
+<font face="Verdana,Helvetica,Arial" size="4">Private</font></p>
+<a href="prog_cubatch_AvModels.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> AvModels</a><br>
+<a href="prog_cubatch_Decomp_Menu.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> Decomp_Menu</a><br>
+<a href="prog_cubatch_Dispatch_Apply.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> Dispatch_Apply</a><br>
+<a href="prog_cubatch_Dispatch_Compute.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> Dispatch_Compute</a><br>
+<a href="prog_cubatch_DisplayModel.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> DisplayModel</a><br>
+<a href="prog_EvaluateReshape.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> EvaluateReshape</a><br>
+<a href="prog_cubatch_ImportData.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> ImportData</a><br>
+<a href="prog_cubatch_Initialise.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> Initialise</a><br>
+<a href="prog_PermuteWindow.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> PermuteWindow</a><br>
+<a href="prog_cubatch_Regress_Menu.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> Regress_Menu</a><br>
+<a href="prog_ReshapeWindow.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> ReshapeWindow</a><br>
+<a href="prog_cubatch_RemPath.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> RemPath</a><br>
+<a href="prog_cubatch_SetPath.html" style="text-decoration: none"><img src="pics/bullet.gif" border=0 width=8 height=8> SetPath</a><br>
+<a style="text-decoration: none" href="prog_viewdata.html"><img src="pics/bullet.gif" border=0 width=8 height=8> viewdata</a><br>
+<p>
+<a href="progmenu.html" target="menu"><img border="0" src="../pics/Back24b.gif" width="24" height="24"></a></p>
+
+</body>
+
+</html>

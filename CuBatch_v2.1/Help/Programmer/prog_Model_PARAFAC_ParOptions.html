@@ -1,0 +1,356 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\ParOptions.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>ParOptions</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: <span lang="it">..\c</span>u<span lang="it">b</span>atch\<span lang="it">Model_PARAFAC\</span>private\ParOptions.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+<i>Options</i> = ParOptions (<i>varargin</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Defines the Options for
+<a href="prog_Model_PARAFAC_GenParafac.html">GenPARAFAC</a> and
+<a href="prog_Model_PARAFAC_GNParafac.html">GNPARAFAC</a><br>
+</span>
+<br>
+<u>Inputs</u>: <br>
+<i>varargin</i>: <span lang="it">it can be one structure (in which case the 
+function controls only if the values in the structure are available) or a list 
+of option names and obtions values<br>
+</span>
+<i>Options</i> = ParOptions (<span lang="it"><i>optionname1</i>,<i>optionvalue1</i>,<i>optionname2,....</i></span>);<br>
+<span lang="it">In the latter case the non specified options will have default 
+value.</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>Options</i>: <span lang="it">Options structure</span></font></p>
+
+<table border="1" cellpadding="2" cellspacing="1" width="100%" id="AutoNumber1">
+  <tr>
+    <td width="15%" align="center" style="line-height: 200%; margin-top:3; margin-bottom:3">
+    <font face="Verdana"><b><span lang="da">Field</span></b></font></td>
+    <td width="23%" align="center" style="line-height: 200%; margin-top:3; margin-bottom:3">
+    <font face="Verdana"><b><span lang="da">Values</span></b></font></td>
+    <td width="62%" align="center" style="line-height: 200%; margin-top:3; margin-bottom:3">
+    <font face="Verdana"><span lang="da"><b>Function</b></span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">cles </font>
+    </td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'on'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">activate <i>Components Loadings Equal Scaling</i></span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">compmaxiter
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 3)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">maximum number of iterations for the compression step</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">compmode
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">0 (Default), # </span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">which mode is to be compressed (Default &quot;all&quot;)</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">compression
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'on'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">activate compression</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">diagnostics
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'on'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">activate the display of the initial diagnostics for the 
+    PARAFAC model</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">display
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'none'</font>/# (Default: 1)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">if <font color="#800000">'none'</font> nothing is shown, 
+    otherwise the fit and other local diagnostics are shown every # iteration</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">fitconvcrit
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: eps)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">convergence criterion: relative fit value</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="frin">frin</a> </font>
+    </td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'on'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">activate <i>Factor Reparametrisation by Infinite Norm</i></span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="gradconvcrit">gradconvcrit</a>
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 10<sup>-9</sup>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">convergence criterion: gradient infinite norm</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="initialisation">initialisation</a></font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'random'</font>/<font color="#800000">'orth'</font>/<font color="#800000">'nipals'<br>
+    </font>/<font color="#800000">'dtld'</font>/<font color="#800000">'swatld'</font>/<font color="#800000">'best'
+    </font>(Default: <font color="#800000">'random'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">initialisation method, see
+    <a href="prog_Model_PARAFAC_InitPar.html">InitPar</a></span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="inititer">inititer</a>
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 5)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3">
+    <font face="Verdana">
+    <span lang="it">max number of iterations for iterative initialisation 
+    methods</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">inittol
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 10<sup>-5</sup>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">convergence criterion for iterative initialisation method: 
+    relative fit decrease</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">jacsv </font>
+    </td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'off'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">compute Jacobian Singular Values</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">lambdaudpar
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">[#1,#2]</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">factor for updating the damping parameter (#1 &gt; 1, 0&lt;#2&lt;1)
+    </span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">lambdaupdate
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'levmar'</font>/<font color="#800000">'hbn'</font>/<font color="#800000">'alpha'
+    </font>(Default:<font color="#800000">'levmar'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">original Levenberg-Marquadt/same as <font color="#800000">
+    'levmar'</font> but using a continuous instead o a discreat threshold 
+    function/based on the step length(if applicable)</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="large">large</a> </font>
+    </td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'off'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">if <font color="#800000">'on'</font> , it uses
+    <a href="prog_Model_PARAFAC_ParJac.html">PARJac</a>, if
+    <font color="#800000">'off'</font> it uses
+    <a href="prog_Model_PARAFAC_ParJacS.html">PARJacS</a></span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="linesearch">linesearch</a>
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'none'</font>/<font color="#800000">'diverg'</font>/<font color="#800000">'iter'</font> 
+    (Default: <font color="#800000">'none'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">no line search/do line-search when divergence occur/do 
+    line-search at every iteration</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="maxiter">maxiter</a>
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 500)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">max. number of iterations in fitting</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">newton </font>
+    </td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'off'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">if <font color="#800000">'on'</font> , the full second 
+    derivatives are computed</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">normeqsolver
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <font color="#800000">'ldivide'</font>,<font color="#800000">'pcg'</font>,<font color="#800000">'cholesky'</font><span lang="da"><br>
+    (Default: </span><font color="#800000">'ldivide'</font><span lang="da">)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">method for solving normal equation system: 
+    ldivide/preconditioned conjugate gradients/cholesky and back substitution</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="parconvcrit">parconvcrit</a>
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 10<sup>-8</sup>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">convergence criterion: relative change in the parameters</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">pcgmaxiter
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 20)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">max. number of iterations when using </span>
+    <font color="#800000">'pcg'<span lang="da"> </span></font><span lang="da">as 
+    a solver</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">pcgprecond
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">matrix (Default: [])</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">preconditioner for </span><font color="#800000">'pcg'</font></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">pcgtol </font>
+    </td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 10<sup>-5</sup>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">tolerance for </span><font color="#800000">'pcg'</font></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="refmaxiter">refmaxiter</a>
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 10000)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">max. number of iterations in refining</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    relfitconvcrit</font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 10<sup>-6</sup>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">convergence criterion: relative fit decrease in refining the 
+    solution</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">separate
+    </font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"><font color="#800000">'on'</font>/<font color="#800000">'off'
+    </font>(Default:<font color="#800000">'off'</font>)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">if <font color="#800000">'on'</font> , variable separation 
+    is employed</span></font></td>
+  </tr>
+  <tr>
+    <td width="15%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <a name="tuckextra">tuckextra</a></font></td>
+    <td width="23%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da"># (Default: 2)</span></font></td>
+    <td width="62%" style="line-height: 200%; margin-top:3; margin-bottom:3"><font face="Verdana">
+    <span lang="da">Tucker extra components for compression; the extracted 
+    Tucker3 model has dimensions [<i>F+</i>#<i> F+</i>#<i> F+</i>#]</span></font></td>
+  </tr>
+</table>
+
+<p>
+<font face="Verdana" color="#000000">
+<u><br>
+Called by</u>:<br>
+<a href="prog_Model_PARAFAC_PARAFACGNFit.html">Model_PARAFAC\PARAFACGNFit</a>,
+<a href="prog_Model_PARAFAC_GNParafac.html">Model_PARAFAC\GNParafac</a>,
+<a href="prog_Model_PARAFAC_GenParafac.html">Model_PARAFAC\GenParafac</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: <span lang="da">None</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 07-Jun-2002 19:16:08<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

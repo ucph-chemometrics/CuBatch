@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Programmer's File Editor">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta name="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+  <meta name="Description" CONTENT="Cubatch Help">
+  <meta name="Keywords" CONTENT="Cubatch Help">
+  <meta name="Author" CONTENT="Sébastien Gourvénec">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>common\Svd2.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Svd2</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: CuBatch\common\Svd2.m</font>
+</p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana,Helvetica,Arial" color="#000000"> 
+  [<i>U</i>,<i>S,V</i>] = Svd2 (<i>X</i>,<i>k</i>);<br>
+<br>
+<u>Description</u>:<br>
+  singular values decomposition</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+  (quicker than svd when n&lt;p, X being of size [n,p]:in this case , it rather 
+  uses the 'eig' Matlab built-in function.)<br>
+<br>
+<u>Inputs</u>: <br>
+  <i>X</i>: matrix (data)<br>
+  <i>k</i>: no more used (kept by homogeneity with svd function)<br>
+</font>
+</p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Outputs</u>:<br>
+  <i>U</i>: see help svd<br>
+  <i>S</i>: see help svd</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+  <em>V</em>: see help svd</font> </p>
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Called by</u>:<br>
+  <a href="prog_acpf.html">acpf</a><br>
+  </font></p>
+<p><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+  <u>Subroutines</u>:<br>
+  <i>Internal</i>: None<br>
+  <i>External</i>: None<br>
+  </font> </p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Author</u>: <br>
+  Jorge Verd&uacute;-Andr&eacute;s (ChemoAC)<br>
+  Dienst FABI, Vrije Uiversiteit Brussel <br>
+  Laarbeeklaan 103, 1090-Jette, Belgium<br>
+  <br>
+  <u>Last modified</u>: 15-Nov-2002 13:04:44<br>
+  <br>
+  <u>Contact</u>: Christophe Durville, <a href="mailto:cdurpp@ifrance.com?subject=Cubatch"> 
+  cdurpp@ifrance.com</a> <br>
+  <br>
+  <u>References</u><br>
+  </font> </p>
+</body>
+</html>

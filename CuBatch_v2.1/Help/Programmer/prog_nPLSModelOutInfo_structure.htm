@@ -1,0 +1,78 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="it">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>ModelOut.info for (n)PLS models</title>
+</head>
+
+<body link="#0000FF" vlink="#0000FF" alink="#0000FF">
+
+<p><u><b><font face="Verdana" size="5"><a name="Top">ModelOut.info
+ structure</a> for (n)PLS models</font></b></u></p>
+ 
+<p><font face="Verdana">The ModelOut.info structure contains  the information
+ that are specific to the corresponding set of (n)PLS models stored in the
+<a href="prog_modelout_structure.html">ModelOut</a> structure. </font></p>
+ 
+<p><font face="Verdana">Its contents are created in the
+<a href="prog_Model_nPLS1_Calculate.html">Model_nPLS1\Calculate</a> function.
+</font></p>
+ 
+<p><font face="Verdana">It contains the following fields:<br>
+&nbsp;</font></p>
+ 
+<div align="center">
+  <center>
+ 
+<table border="1" cellspacing="1" width="80%" id="AutoNumber1">
+  <tr>
+    <td width="12%">&nbsp;</td>
+    <td width="54%"><font face="Verdana"><b>Content</b></font></td>
+    <td width="34%"><font face="Verdana"><b>Class</b></font></td>
+  </tr>
+  <tr>
+    <td width="12%"><font face="Verdana">content</font></td>
+    <td width="54%"><font face="Verdana">Content object of the set of data selected for 
+    calibration/validation (i.e. it includes calibration and test set)</font></td>
+    <td width="34%"><font face="Verdana"><a href="Content%20Object/prog_Content.html">content</a> 
+    object</font></td>
+  </tr>
+  <tr>
+    <td width="12%"><font face="Verdana">fillin</font></td>
+    <td width="54%"><font face="Verdana">Type of fill-in when using on-line approaches.<br>
+    It can either be <font color="#800000">'zero'</font> or<font color="#800000"> 'current deviation'</font>.</font></td>
+    <td width="34%"><font face="Verdana">char vector</font></td>
+  </tr>
+  <tr>
+    <td width="12%"><font face="Verdana">initialsize</font></td>
+    <td width="54%"><font face="Verdana">Initial size (in the last mode only) of a new set of data. 
+    It is set by <a href="prog_Load_ExtData.html">Load_ExtData</a> upon loading 
+    of the new set.</font></td>
+    <td width="34%"><font face="Verdana">double</font></td>
+  </tr>
+  <tr>
+    <td width="12%"><font face="Verdana">preprocess</font></td>
+    <td width="54%"><font face="Verdana">Stores the preprocessing information for the model of 
+    reference.<br>
+    It contains two fields: <font color="#800000">'modx'</font> (for X) and
+    <font color="#800000">'mody'</font> (for Y).<br>
+    Each of them has two fields: <font color="#800000">'cen'</font> and
+    <font color="#800000">'scal'</font>, which are row vectors of the same 
+    length as the original X and Y and refer to centre and scaling.<br>
+    1 means centre/scale according to mean and standard deviation.<br>
+    The <font color="#800000">'scal'</font> values can also be 2 (scaling with 
+    Root Mean Squares) or 3 (scaling with Frobenius norm)<br>
+&nbsp;</font></td>
+    <td width="34%"><font face="Verdana">structure</font></td>
+  </tr>
+</table>
+
+  </center>
+</div>
+
+</body>
+
+</html>

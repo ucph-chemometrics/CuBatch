@@ -1,0 +1,96 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>wintucker</title>
+</head>
+<body text="#000000" bgcolor="#FFFFCC" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<p><font face="Verdana,Helvetica,Arial" color="#000000" size=+1><b><u>6- Tucker</u></b></font> 
+  <font face="Verdana,Helvetica,Arial"><br>
+  <br><font face="Verdana,Helvetica,Arial" color="#000000">
+  Tucker model is an N-way model. For a scientific overview of the method, click 
+  <a href="../file/filetucker.html">here</a>.<br>
+  <br>
+  &nbsp; <strong>Some specifications:</strong></font></p>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial"> It allows missing data. </font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial"><img SRC="../../pics/windowtucker.jpg" height=324 width=366 align=RIGHT> 
+  </font>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial">&quot;<strong>Num.factors</strong>&quot; 
+    is the place where the user puts the N parameters.</font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial"> The user has to write &quot;-1&quot; 
+  when he does not want to reduce the correponding mode (Tucker2/1 ). </font>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;OK&quot; button</strong> 
+    executes Tucker model.A default plot is returned after run (unless an information 
+    appears). The other plots are available in the menu &quot;results&quot;. </font></li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;bootstrap&quot; button</strong> 
+    excutes Tucker model on original and resampled (by bootstrap) data. The user 
+    will obtain the same plot as preceeding, but with a bootstrap estimation of 
+    stability of the model (convex hulls, etc...). Available only for 3D!</font></li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;Preprocessing&quot; button</strong> 
+    opens a new window, see below.</font></li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>&quot;Postprocessing&quot; 
+    button</strong> opens a new window, see below.</font></li>
+  <li><font face="Verdana,Helvetica,Arial">&quot;close&quot; button closes the 
+    window.</font></li>
+  <li><font face="Verdana,Helvetica,Arial"><strong>Validation window</strong>:(Available 
+    only for 3D!)The global stability of the model is estimated for different 
+    parameters between <br>
+    [1 1 1] and &quot;num. factors&quot; number. After having chosen the maximal 
+    parameters, the user has to click on the &quot;OK&quot; button. A surface 
+    is plotted .</font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial">------------------------------------------------------------------------- 
+  </font>
+<p><font face="Verdana,Helvetica,Arial"><em><strong>Submenus and sub-windows:</strong> 
+  </em> </font>
+<p><font face="Verdana,Helvetica,Arial"><em>preprocess menu:</em> </font>
+<p><font face="Verdana,Helvetica,Arial">see parafac window. </font>
+<p><font face="Verdana,Helvetica,Arial"><img src="../../pics/windowtuckerpreprocess.jpg" width="441" height="170"> 
+  </font>
+<p><font face="Verdana,Helvetica,Arial"><em>post-processing window:</em> </font>
+<p><font face="Verdana,Helvetica,Arial"><img src="../../pics/windowtuckerpostprocess.jpg" width="366" height="225"> 
+  </font>
+<p><font face="Verdana,Helvetica,Arial">Tucker solutions are subspaces:we can 
+  choose the basis of these subspaces , in order to have the most interpretable 
+  solution. Basis can be found in order to maximise different criteria. </font>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial">maximise the diagonale of the core 
+    (when the core is cubic)</font></li>
+  <li><font face="Verdana,Helvetica,Arial">maximise the slice-wise diagonale of 
+    the core (when the 2 first dimensions of the core are equal.</font></li>
+  <li><font face="Verdana,Helvetica,Arial">maximise thesquared variance of the 
+    core.</font></li>
+  <li><font face="Verdana,Helvetica,Arial">No rotation:default, i.e. Singular 
+    Value Decomposition of the columns of the loadings. </font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial"><em>Tucker options:</em></font></p>
+<p><font face="Verdana,Helvetica,Arial"><img src="../../pics/windowtuckeroptions.jpg" width="286" height="305"> 
+  </font>
+<p><font face="Verdana,Helvetica,Arial">It is used to affect parameters of the 
+  Tucker algorithm. </font>
+<p>&nbsp; 
+<p><font face="Verdana,Helvetica,Arial"><em>Bootstrap options:</em> </font>
+<ul>
+  <li><font face="Verdana,Helvetica,Arial">Bootstrap model : naive (resampling 
+    the horizontal slabs of X) and residual (resampling the horizontal slabs of 
+    the residuals of Tucker(X)).</font></li>
+  <li><font face="Verdana,Helvetica,Arial">Bootstrap replicates: Number of replicates.</font></li>
+</ul>
+<p><font face="Verdana,Helvetica,Arial"><img src="../../pics/windowtuckermenu.jpg" width="405" height="121"> 
+  </font>
+<p><font face="Verdana,Helvetica,Arial"><a href="winpca.html"><img src="../../pics/back24b.gif" alt="Back to PCA" width="24" height="24" border="0"></a>&nbsp; </font>
+<p><font face="Verdana,Helvetica,Arial"><a href="../factoranalysis.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a> 
+  </font>
+<p>&nbsp; 
+<p>&nbsp; 
+<p>&nbsp; 
+<p>&nbsp; 
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\getcvdata.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>getcvdata</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\getcvdata.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana" color="#000000"> 
+[<i>value1</i>[,<i>value2</i>][,...]] = getcvdata(<i>Handle</i>,</font><font face="Verdana" color="#800000">'<i>name1</i>'</font><font face="Verdana" color="#000000">[,</font><font face="Verdana" color="#800000">'<i>name2</i>'</font><font face="Verdana" color="#000000">][,...])</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Description</u>:<br>
+  </font><font face="Verdana" color="#000000">gets the value of the application-defined data with name specified by  </font>
+<font face="Verdana" color="#800000">'<i>name</i>'</font><font face="Verdana" color="#000000"> 
+in the object with handle <i>Handle</i>. If the application-defined data does 
+not exist, an empty matrix will be returned in <i>value*</i>.<br>
+It differs from the standard getappdata because it allows to more than one 
+assignment in a single call.<br>
+<i>value1</i> is assigned the content of</font><font face="Verdana" color="#800000"> '<i>name1</i>'</font><font face="Verdana" color="#000000">,<i> value2</i> is 
+assigned the content of  </font>
+<font face="Verdana" color="#800000">'<i>name2</i>'</font><font face="Verdana" color="#000000">, and so forth.<br>
+<i>N<span lang="it">B</span></i>: the </font>
+<font face="Verdana" color="#800000">'<i>applicationdata</i>'</font><font face="Verdana" color="#000000"> 
+property is present for any object but it cannot be accessed straightforwardly 
+via the standard set/get commands (see setappdata, getappdata<span lang="it">, 
+setcvdata</span>)</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<span lang="it"><i>Handle</i></span>: <span lang="it">handle to the object</span><br>
+</font><font face="Verdana" color="#000000"><i>name</i>: string defining the application-defined data name</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+</font>
+<font face="Verdana">
+<i>value</i>: value of application-define 
+data <i>name</i></font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it"><a href="prog_ActivatePlots.html">ActivatePlots</a></span>, <span lang="it">
+<a href="prog_CuBatch.html">CuBatch</a>, <a href="prog_defaultplot.html">DefaultPlot</a>,
+</span>
+<a href="prog_DefineArray.html">DefineArray</a>, <span lang="it">
+<a href="prog_EditLabels.html">EditLabels</a>, 
+<a href="prog_nPLS1Model.html">nPLS1Model</a>, <a href="prog_nPLS1Plot.html">nPLS1Plot</a>, 
+<a href="prog_nPLS1PlotControls.html">nPLS1PlotControls</a>, 
+<a href="prog_nPLS1Report.html">nPLS1Report</a>, 
+<a href="prog_Model_nPLS1_CheckPlotStruct.html">Model_nPLS1\CheckPlotStruct</a>, 
+<a href="prog_opa.html">OPA</a>, OPA3Report, 
+<a href="prog_PARAFACConstraints.html">PARAFACConstraints</a>, 
+<a href="prog_PARAFACModel.html">PARAFACModel</a>, 
+<a href="prog_PARAFACOptions.html">PARAFACOptions</a>, 
+<a href="prog_PARAFACPlotControls.html">PARAFACPlotControls</a>, 
+<a href="prog_PARAFACReport.html">PARAFACReport</a>, 
+<a href="prog_Model_PARAFAC_CheckPlotStruct.html">Model_PARAFAC\CheckPlotStruct</a>, 
+<a href="prog_PARAFAC2Constraints.html">PARAFAC2Constraints</a>, </span>
+<a href="prog_PreProcess.html">PreProcess</a>,<span lang="it">
+<a href="prog_tuckerconstraints.html">TuckerConstraints</a>, 
+<a href="prog_tuckervipreprocess.html">TuckerviPreProcess</a>, 
+<a href="prog_ResizeCuBatch.html">ResizeCuBatch</a>, 
+<a href="prog_SelectSamples.html">SelectSamples</a>, 
+<a href="prog_SelectVariables.html">SelectVariables</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>:
+</font>
+<font face="Verdana" color="#000000"> <span lang="it">getappdata.m (internal 
+MatLab function)</span></font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 10-Sep-2001 12:10:52<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

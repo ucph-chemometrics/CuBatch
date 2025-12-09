@@ -1,0 +1,271 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>datastructures\PlotStruct.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b><a name="PlotStruct">PlotStruct</a><span lang="it"> 
+structure</span></b></u></font></p>
+
+<p>
+<span lang="it"><font face="Verdana">The PlotStruct structure contains the 
+selection and the options for the current plot (i.e. the marker type, color, 
+etc)</font></span><font face="Verdana"><br>
+<br>
+<span lang="it">It has the following fields:</span></font></p>
+
+<div align="center">
+  <center>
+  <table border="1" width="95%" id="AutoNumber1" height="319" cellpadding="4">
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><b><span lang="it">Name</span></b></font></td>
+      <td width="59%" height="18"><font face="Verdana"><b><span lang="it">Content</span></b></font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">additional</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana"><span lang="it">Structure with non general 
+      fields (i.e. not applicable for any model)<br>
+&nbsp;</span></font><div align="center">
+        <center>
+        <table border="1" width="90%" id="AutoNumber2" height="22" cellpadding="4">
+          <tr>
+            <td width="15%" height="2"><font face="Verdana"><span lang="it">batch</span></font></td>
+                  <td width="85%" height="2"><font face="Verdana"><span lang="it">Takes the value of the selected batch (third mode) 
+	to plot loadings corresponding to this batch. Available for PARAFAC 2 and OPA 3D models.
+                   </span></font></td>
+          </tr>
+          <tr>
+            <td width="15%" height="2"><font face="Verdana"><span lang="it">batchyn</span></font></td>
+                  <td width="85%" height="2"><p><font face="Verdana"><span lang="it">1 
+                      or 0:1 when batches have to be distinguished by different 
+                      colors on the plots.</span></font></p>
+                    <p><font face="Verdana">(available for PCA when multiple sets 
+                      loaded) </font></p></td>
+          </tr>
+          <tr>
+            <td width="15%" height="2"><font face="Verdana"><span lang="it">hotelling</span></font></td>
+            <td width="85%" height="2"><font face="Verdana"><span lang="it">Variables of hotelling 
+            ellipsoid on the plot:<br>
+&nbsp;</span></font><div align="center">
+              <center>
+              <table border="1" cellspacing="1" width="90%" id="AutoNumber3" cellpadding="2">
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">exist</span></font></td>
+                            <td width="88%"><font face="Verdana"><span lang="it">1 
+                              or 0: present on the plot or not</span></font></td>
+                </tr>
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">confid</span></font></td>
+                  <td width="88%"><font face="Verdana">default levels of con<span lang="da">f</span>idence region</font></td>
+                </tr>
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">size</span></font></td>
+                  <td width="88%"><font face="Verdana">size to trace ellipsoid</font></td>
+                </tr>
+              </table>
+              </center>
+            </div>
+            </td>
+          </tr>
+          <tr>
+            <td width="15%" height="2"><font face="Verdana"><span lang="it">plotvi</span></font></td>
+                  <td width="85%" height="2"><p><font face="Verdana"><span lang="it">for 
+                      IV-PCA and IV-Tucker</span></font></p>
+                    <p><font face="Verdana">3-vector, for example [1 0 1]:</font></p>
+                    <p><font face="Verdana">means that is shown only first and 
+                      third plots (corresponding to Y and QxY).</font></p></td>
+          </tr>
+          <tr>
+            <td width="15%" height="2"><font face="Verdana"><span lang="it">potential</span></font></td>
+            <td width="85%" height="2"><font face="Verdana"><span lang="it">Variables of potential 
+            functions:<br>
+&nbsp;</span></font><div align="center">
+              <center>
+              <table border="1" cellspacing="1" width="90%" id="AutoNumber4">
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">exist</span></font></td>
+                            <td width="88%"><font face="Verdana"><span lang="it">1 or 0: 
+                              present on the plot or not</span></font></td>
+                </tr>
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">liss</span></font></td>
+                  <td width="88%"><font face="Verdana">lissage constant</font></td>
+                </tr>
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">num</span></font></td>
+                            <td width="88%"><font face="Verdana"><span lang="it">1or 
+                              0: 1 means potential contours will be scaled.</span></font></td>
+                </tr>
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">plot</span></font></td>
+                  <td width="88%"><font face="Verdana">kin<span lang="da">d</span> of plot:<span lang="da">
+                  </span>contour, contourf, etc..</font></td>
+                </tr>
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">size</span></font></td>
+                            <td width="88%"><font face="Verdana">the region represented 
+                              <span lang="da">b</span>y the axes is divided in size*size re<span lang="da">c</span>tangles in 
+                              order to estimate the density of the potential function.</font></td>
+                </tr>
+              </table>
+              </center>
+            </div>
+            </td>
+          </tr>
+          <tr>
+            <td width="15%" height="1"><font face="Verdana"><span lang="it">quality</span></font></td>
+            <td width="85%" height="1"><font face="Verdana"><span lang="it">Structure with the 
+            options relative to the quality parameter (Tucker, PCA, Tucker-IV, 
+            PCA-IV).<br>
+&nbsp;</span></font><div align="center">
+              <center>
+              <table border="1" cellspacing="1" width="90%" id="AutoNumber5">
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">exist</span></font></td>
+                            <td width="88%"><font face="Verdana"><span lang="it">1 
+                              or 0: present on the plot or not</span></font></td>
+                </tr>
+                <tr>
+                  <td width="12%"><font face="Verdana"><span lang="it">limqual</span></font></td>
+                            <td width="88%"><font face="Verdana"><span lang="it">real 
+                              number between 0 and 1, corresponfds to the gap 
+                              under which the modality has not sufficiently good 
+                              quality to be drawn on the plot ( it is in grey)</span></font></td>
+                </tr>
+              </table>
+              </center>
+            </div>
+            </td>
+          </tr>
+          <tr>
+            <td width="15%" height="1"><font face="Verdana"><span lang="it">shadow</span></font></td>
+                  <td width="85%" height="1"><font face="Verdana"><span lang="it">1 
+                    or 0:for 3D plots, possibility to haves shadows of the plot 
+                    on the 3 different planes constituted by the axes.</span></font></td>
+          </tr>
+          <tr>
+            <td width="15%" height="1"><font face="Verdana"><span lang="it">state</span></font></td>
+                  <td width="85%" height="1"><p><font face="Verdana">for Tucker:<span lang="da">
+                  </span>uses 
+                      normed (1) or weighted(0)<span lang="da"> </span>loadings</font></p>
+                    </td>
+          </tr>
+          <tr>
+            <td width="15%" height="1"><font face="Verdana"><span lang="it">type</span></font></td>
+            <td width="85%" height="1"><p><font face="Verdana"><span lang="it"><font color="#800000">'X'</font> 
+                      or <font color="#800000">'Y'</font> depending on the array 
+                      the plot refers to (used by nPLS and PLS)</span></font></p>
+                    </td>
+          </tr>
+          <tr>
+            <td width="15%" height="1"><font face="Verdana"><span lang="it">validation</span></font></td>
+            <td width="85%" height="1">
+            <ul>
+              <li><font face="Verdana"><span lang="it">0, do not show validation results</span></font></li>
+              <li><font face="Verdana"><span lang="it">1, show prediction for the validation part 
+              (i.e. for test set or leave one out)</span></font></li>
+              <li><font face="Verdana">2<span lang="it">,</span> show replicates <span lang="it">(</span>in 
+              leave one out<span lang="it"> and bootstrap</span>)</font></li>
+            </ul>
+            </td>
+          </tr>
+        </table>
+        </center>
+      </div>
+      </td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">color</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana"><span lang="it">Letter code (for instance<font color="#800000"> 
+      'b'</font>, <font color="#800000">'c'</font> or <font color="#800000">'k'</font>) 
+      or vector of three doubles defining the color for the plot</span></font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">factors</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana">Component/Factor/LV for the three possible 
+      axes<span lang="it"> of a plot</span></font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">format</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana"><span lang="it">Vector of length 2:</span></font><ol>
+        <li><font face="Verdana">1: number,<br>
+        2: label<span lang="it">,</span><br>
+        3: marker<span lang="it">,</span><br>
+        4: no-marker<span lang="it">;</span></font></li>
+        <li><font face="Verdana">1<span lang="it">: </span>discrete<span lang="it">,</span><br>
+        <span lang="it">2: </span>continuous<span lang="it">.</span></font></li>
+      </ol>
+      </td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">grid</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana"><span lang="it"><font color="#800000">'on'</font>/<font color="#800000">'off'</font>, 
+      turn the grid on or off</span></font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">linestyle</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana"><span lang="it">all the possible linestyles 
+      allowed by MatLab</span></font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">marker</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana"><span lang="it">all the possible markers 
+      allowed by Matlab plus <font color="#800000">'polygon'</font> in which 
+      case convex hulls are used as markers for the replicates.</span></font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">nummode</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana">number of the selected mode for plots<span lang="it">.<br>
+      It </span>can be a vector for mixed modes <span lang="it">plot </span>in
+      <span lang="it">T</span>ucker and <span lang="it">T</span>uckervi</font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">plotdims</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana"><span lang="it">Number of dimensions for the 
+      plot:</span></font><ol>
+        <li><font face="Verdana"><span lang="it">1D plot, </span></font></li>
+        <li><font face="Verdana"><span lang="it">2D plot, </span></font></li>
+        <li><font face="Verdana"><span lang="it">3D plot.</span></font></li>
+      </ol>
+      </td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">type</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana">Type of plot. E.g. <font color="#800000">'<span lang="it">Plot_</span>Loadings'</font>,<font color="#800000">'<span lang="it">Plot_</span>Explained_Variance'</font>, 
+      etc<span lang="it">.<br>
+      In particular for PARAFAC and (n)PLS it is the name of the function 
+      relative to the plot one wants to display.</span></font></td>
+    </tr>
+    <tr>
+      <td width="8%" height="18"><font face="Verdana"><i><span lang="it">visible</span></i></font></td>
+      <td width="59%" height="18"><font face="Verdana">Model visible or not in the plot<span lang="it">.</span><br>
+      Possible values: <span lang="it"><font color="#800000">'on'</font>/<font color="#800000">'off'</font></span>
+      </font>
+      <p><font face="Verdana"><span lang="it">I</span>n PARAFAC and nPLS/PLS also:</font></p>
+      <ul>
+        <li><font face="Verdana"><font color="#800000">'label'</font> the model is plot using labels 
+        overimposed to validation (if that is also plotted)</font></li>
+        <li><font face="Verdana"><font color="#800000">'marker'</font> the model is plot using 
+        markers overimposed to validation (if that is also plotted)</font></li>
+        <li><font face="Verdana"><font color="#800000">'number'</font> the model is plot using 
+        numbers overimposed to validation (if that is also plotted)</font></li>
+      </ul>
+      </td>
+    </tr>
+  </table>
+  </center>
+</div>
+<p align="center"><font face="Verdana">
+<a href="#PlotStruct">
+<img src="../pics/Up24b.gif" border="0" width="24" height="24"> </a></font></p>
+</body>
+</html>

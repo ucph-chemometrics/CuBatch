@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\DLims.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>DLims</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\<span lang="it">Model_PARAFAC\private</span>\DLims.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Stats<span lang="it">Out</span></i> = DLims(<i>Pred_Fun</i>,<i>Mode</i>,<i>Limit</i>,<i>Data</i>,<i>Model</i>,<i>Validation</i>,<i>ConfLim</i>,<i>FillIn</i>,<i>Segments</i>,<i>Stats<span lang="it">In</span></i>,<i>Cen</i>,<i>Scal</i><span lang="it">,<i>PreProc</i></span><i>);<br>
+<br>
+</i>
+<u>Description</u>:<br>
+Computes the D-statistics, values, its limits, the contribution to the 
+D-statistic of the different variables in the various dimensions of the array<span lang="it"> 
+for a given nPLS1/PLS1 model.</span><br>
+Apart from the contributions the statistics can be computed 
+both in an </font><font face="Verdana,Helvetica,Arial" color="#800000">'offline'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+and an </font><font face="Verdana,Helvetica,Arial" color="#800000">'online'</font><font face="Verdana,Helvetica,Arial" color="#000000"> 
+mode.<br>
+<b>NB</b> This function will likely undergo some simplification<span lang="it">s 
+in the future releases</span> of the syntax as many 
+of the input parameters are contained in the same data structure.<br>
+<br>
+<br>
+<u>Inputs</u>: <br>
+</font><font face="Verdana,Helvetica,Arial"><i>Pred_Fun</i></font><font face="Verdana,Helvetica,Arial" color="#000000">: 
+function computing the prediction for the desired model<i>.
+</i>It can be a string (for MatLab</font><sup><font color="#000000">© </font>
+</sup><font face="Verdana,Helvetica,Arial" color="#000000">5.3 or superior) or&nbsp; 
+a function handle (for MatLab</font><sup><font color="#000000">©</font></sup><font face="Verdana,Helvetica,Arial" color="#000000"> 
+6.x or superior)<br>
+</font><font face="Verdana,Helvetica,Arial"><i>Mode</i>: <font color="#800000">'on'</font>/<font color="#800000">'off'</font>
+</font>
+<font face="Verdana">&nbsp;</font><span lang="it"><font face="Symbol">=&gt;</font></span><font face="Verdana">&nbsp;
+<font color="#800000">'online'</font>/<font color="#800000">'offline'<br>
+</font></font><font face="Verdana,Helvetica,Arial"><i>Limit</i>: 0/1<i> </i>compute/do not compute D-statistics limits (based on <i>
+Data</i> for the D-statistics contributions)<br>
+<i>Data</i>: array of doubles with the data used to compute the statistics<i><br>
+Model</i>: </font><font face="Verdana,Helvetica,Arial" color="#000000">model's parameters as required by <i>Pred_Fun</i> 
+(i.e. as a structure 
+<a href="prog_modelout_structure.html#model">ModelOut.model</a>)<br>
+</font><font face="Verdana,Helvetica,Arial"><i>Validation</i>:<i> </i>model's parameters as determined throught the validation 
+procedure (<a href="prog_modelout_structure.html#validation">ModelOut.validation</a>). <span lang="it"> It 
+is not currently used but it can be employed in future releases to compute 
+confidence limits for the contributions to the D-statistic.</span><i><br>
+ConfLim</i>: <span lang="it">&quot;alpha&quot;s for the confidence intervals </span>(if empty or not given: 95% and 99%). <br>
+<i>FillIn</i>: fill in method: </font><font face="Verdana,Helvetica,Arial" color="#800000">'<span lang="it">Current
+</span>d<span lang="it">eviation</span>'</font><font face="Verdana,Helvetica,Arial"><span lang="it">/</span></font><font face="Verdana"><font color="#800000">'zero'</font>, necessary only when <i>
+Mode</i> is </font>
+<font color="#800000" face="Verdana,Helvetica,Arial">'on'</font><font face="Verdana,Helvetica,Arial"><i><br>
+Segments</i>: Validation segments (<a href="prog_modelout_structure.html#segments">ModelOut.validation.segments</a>)<i>. </i>
+Necessary only for D-statistics contributions.<i><br>
+</i>NB. this parameter is somewhat superfluous as already contained in <i>
+Validation</i> and therefore will likely be eliminated in future versions<i><br>
+StatsIn</i>:<i> </i>structure holding the statistics (if previously calculated)<i><br>
+Cen,Scal</i>: preprocessing parameters as contained in Model.xpreproc.<br>
+</font>
+<font face="Verdana"><span lang="it"><i>PreProcess</i>: </span>Stores the preprocessing information for the model of 
+    reference.<br>
+    It contains two fields: <font color="#800000">'modx'</font> (for X) and
+    <font color="#800000">'mody'</font> (for Y).<span lang="it"> </span>Each of them has two fields: <font color="#800000">'cen'</font> and
+    <font color="#800000">'scal'</font>, which are row vectors of the same 
+    length as the original X and Y and refer to centre and scaling.<br>
+    1 means centre/scale according to mean and standard deviation.<span lang="it">
+<br>
+</span>The <font color="#800000">'scal'</font> values can also be 2 (scaling with 
+    Root Mean Squares) or 3 (scaling with Frobenius norm)</font><font face="Verdana,Helvetica,Arial"> <br>
+NB </font><font face="Verdana,Helvetica,Arial" color="#000000">&nbsp;</font><font face="Verdana,Helvetica,Arial"> 
+these parameters are somewhat superfluous as already contained in <i>Model</i> 
+and therefore will likely be eliminated in future versions</font><font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Outputs</u>:<br>
+</font>
+<font face="Verdana,Helvetica,Arial"><i>StatsOut</i>: structure holding the 
+various statistics relative to <i>Data</i>. With respect to <i>StatsIn</i> the 
+fields relative to the D-statistics (with respect to <i>Mode</i>) are filled in. </font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it">
+<a href="prog_Model_PARAFAC_Plot_D_Statistic.html">
+Model_PARAFAC\Plot_DStatistics</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<span lang="it">None</span><br>
+<i>External</i>: 
+<a href="prog_OnLineRes.html">onlineres</a><span lang="it">, <i>
+<a href="prog_FitModel.html#PredFun">Pred_Fun</a></i></span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 04-Nov-2002 12:05:42<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+<span lang="it"><font face="Verdana">[1] Nomikos P., Mac Gregor J.F., 
+&quot;Monitoring batch process using multiway principal component analysis&quot;, AIChE 
+journal, Vol 40, n°8, 1994, 1361-1373<br>
+[2] </font></span>Westerhuis,J.A.; Gurden,S.P.; Smilde,A.K.<span lang="it">,&quot;</span><font FACE="Verdana">Generalized 
+contribution plots in multivariat statistical process monitoring</font><span lang="it"><font face="Verdana">&quot;</font>, 
+Chemometrics and Intelligent Laboratory Systems, Vol 51, 2000, 96-114</span></p>
+</body>
+</html>

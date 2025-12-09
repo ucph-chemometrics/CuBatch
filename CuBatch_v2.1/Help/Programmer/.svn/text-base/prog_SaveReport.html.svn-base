@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>CuBatch\SaveReport.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>SaveReport</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: <span lang="it">..\c</span>u<span lang="it">b</span>atch\SaveReport.m
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+ SaveReport (<i>MainFig</i>);<br>
+<br>
+<u>Description</u>:<br>
+  </font><span lang="it">
+<font face="Verdana" color="#000000">
+ Saves the informations (such as labels, description, author,...) relative to a 
+loaded set of data or to the data employed for computing a model.<br>
+It produces a window allowing to choose which information to save in the report 
+and passes the generated ReportStruct to the model-specific *Report functions. 
+It also passes the file handle relative to the generated txt files and handles 
+its closure.<b><br>
+</b>The report structure has the following fields:</font></span></p>
+
+<ul>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'data'</font><font face="Verdana" color="#000000">, save data info,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'file'</font><font face="Verdana" color="#000000">, txt file name,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'maxlabels'</font><font face="Verdana" color="#000000">, maximum labels saved 
+  per mode,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'm_info'</font><font face="Verdana" color="#000000">, save model information,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'm_results'</font><font face="Verdana" color="#000000">, save model results,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'p_info'</font><font face="Verdana" color="#000000">,save new data 
+  information,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'p_results'</font><font face="Verdana" color="#000000">,save projection 
+  results,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'v_info'</font><font face="Verdana" color="#000000">,save validation 
+  information,</font></span></li>
+  <li><span lang="it">
+<font face="Verdana" color="#800000">
+  'v_results'</font><font face="Verdana" color="#000000">,save validation 
+  results.</font></span></li>
+</ul>
+
+<p>
+<span lang="it"><font face="Verdana">The *_info and *_results are logical 
+vectors of length 10. Currently only the first element is set to 0/1, the others 
+can be used in the future for finer tuning of the saved information.<br>
+</font>
+<font face="Verdana" color="#000000">
+ <b><br>
+NB</b>, It must be remembered (when implementing a new method) that the txt file
+<b>must</b> not be closed in the model-specific function.</font></span><font face="Verdana" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>MainFig</i>: <span lang="it">handle to the main figure.</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_CuBatch.html">CuBatch</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_cenwindow.html">cenwindow</a>,
+<a href="prog_ctag.html">ctag</a>,
+<a href="prog_cval.html">cval</a>,
+<a href="prog_setcvdata.html">setcvdata</a><span lang="it">, *Report</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 02-Nov-2002 19:24:20<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

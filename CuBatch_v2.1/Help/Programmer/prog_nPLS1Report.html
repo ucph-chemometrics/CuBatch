@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_nPLS1\nPLS1Report.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>nPLS1Report</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Model_nPLS1\nPLS1Report.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+ nPLS1Report (<i>MainFig</i>,<i>ReportStruct</i>,<i>Fil_id</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Handles the report for the Model/Validation/Projection parts 
+when the current model (i.e. the model saved in the </span></font>
+<span lang="it">
+<font face="Verdana,Helvetica,Arial" color="#800000">
+ 'Results'</font></span> <span lang="it"><font face="Verdana,Helvetica,Arial">
+application-defined data of the main figure) is either nPLS1 or PLS.</font></span><font face="Verdana,Helvetica,Arial" color="#000000"><span lang="it"><br>
+The parts to report are defined in the <i>ReportStruct</i> structure, which is 
+passed by the calling function.</span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>MainFig</i>: <span lang="it">handle to the main figure</span><br>
+<i>ReportStruct</i>: <span lang="it"><i>ReportStruct</i> structure, with flags 
+relative to which information should be saved in the .txt file</span><br>
+<i>Fil_id</i>: <span lang="it">handle to the .txt file</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_SaveReport.html">SaveReport</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_getcvdata.html">getcvdata</a>,
+<a href="prog_Nway_nshape.html">nshape</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 04-Nov-2002 11:21:02<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

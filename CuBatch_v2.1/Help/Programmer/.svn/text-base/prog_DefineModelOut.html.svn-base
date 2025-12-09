@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\DefineModelOut.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>DefineModelOut</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\DefineModelOut.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana,Helvetica,Arial">[<i>ModelOut</i>,<i>PlotStr</i>] 
+= DefineModelOut</font><font face="Verdana,Helvetica,Arial" color="#000000">;<br>
+<br>
+<u>Description</u>:<br>
+Initialise (as empty or as default values when necessary) the
+<a href="../../Help/Programmer/prog_modelout_structure.html">ModelOut</a> and
+<a href="../../Help/Programmer/prog_structure_PlotStruct.html">PlotStruct</a> data structures<span lang="it">.<br>
+</span></font>&nbsp;<font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+</font>
+<font face="Verdana,Helvetica,Arial"><i>ModelOut</i>: &quot;empty&quot; </font><font face="Verdana,Helvetica,Arial" color="#000000">
+<a href="../../Help/Programmer/prog_modelout_structure.html">ModelOut</a></font><font face="Verdana,Helvetica,Arial"> structure<i><br>
+PlotStr</i>: &quot;empty&quot; </font><font face="Verdana,Helvetica,Arial" color="#000000">
+<a href="../../Help/Programmer/prog_structure_PlotStruct.html">PlotStruct</a></font><font face="Verdana,Helvetica,Arial"> 
+structure</font><font face="Verdana,Helvetica,Arial" color="#000000"> <br>
+&nbsp;</font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_FitModel.html">FitModel</a>,
+<a href="../../Help/Programmer/prog_ImportData.html">ImportData</a>,
+<a href="prog_Load_ExtData.html">Load_ExtData</a>,
+<a href="prog_ValidateModel.html">ValidateModel</a><span lang="en-us">, 
+<a href="prog_Model_nPLS1_Calculate.html">Model</a></span><a href="prog_Model_nPLS1_Calculate.html"><span lang="da">_nPLS1</span><span lang="it">\Calculate</span></a><span lang="it">, 
+<a href="prog_Model_PARAFAC_Calculate.html">Model_PARAFAC\Calculate</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<span lang="it">None</span><br>
+<i>External</i>: 
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 04-Nov-2002 16:51:18<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

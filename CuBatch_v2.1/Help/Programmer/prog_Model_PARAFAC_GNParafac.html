@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\GNParafac.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>GNParafac</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: CuBatch\private\GNParafac.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+ [<i>Factors</i>,<i>fit</i>,<i>it</i>,<i>FitStory</i>,<i>ConvCond</i>,<i>LmSt</i>,<i>JacSV</i><span lang="it">,<i>Grad</i></span>] = GNParafac (<i>X</i>,<i>F</i>,<i>Options</i>,<span lang="it"><i>A</i>,<i>B</i>,<i>C</i></span>);<br>
+<br>
+<u>Description</u>:<br>
+  Fits a PARAFAC model to a three way array using a <span lang="it">
+Levenberg-Marquadt </span>algorithm<br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:<span lang="it"> array of doubles</span><br>
+<i>F</i>: <span lang="it">number of factors to extract</span><br>
+<i>Options</i><span lang="it"> (optional)</span>: <span lang="it">see </span>
+<a href="prog_Model_PARAFAC_ParOptions.html"><span lang="it">PARO</span>ptions</a><br>
+<i>A</i><span lang="it">,</span><i>B</i><span lang="it">,</span><i>C</i>:
+<span lang="it">initial estimations for the loading matrices<br>
+&nbsp;</span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>Factors</i>: <span lang="it">cell vector with the estimations for the factors 
+(each element contains a matrix with the loadings in the corresponding mode)</span><br>
+<i><br>
+fit</i>: <span lang="it">final value of the loss function</span><br>
+<i><br>
+it</i>: <span lang="it">number of iterations necessary to reach convergence</span><br>
+<i><br>
+FitStory</i>: <span lang="it">values of the loss functions along the iterations</span><br>
+<br>
+<i>ConvCond</i> : set to 1 when a the convergence criteria is met</font></p>
+
+<ol>
+  <li>
+<font face="Verdana" color="#000000">
+  <i>ConvCond</i>(1) relative decrease in fi<span lang="it">t</span></font></li>
+  <li>
+<font face="Verdana" color="#000000">
+  <i>ConvCond</i>(2) relative change in parameters</font></li>
+  <li>
+<font face="Verdana" color="#000000">
+  <i>ConvCond</i>(3) ratio between loss function and total sum of squares</font></li>
+  <li>
+<font face="Verdana" color="#000000">
+  <i>ConvCond</i>(4) gradient infinity norm</font></li>
+  <li>
+<font face="Verdana" color="#000000">
+  <i>ConvCond</i>(5) J'*J matrix is <span lang="it">nearly </span>singular in 
+  more than 5 consecutive iterations</font></li>
+  <li>
+<font face="Verdana" color="#000000">
+  <i>ConvCond</i>(<span lang="it">6</span>) max number of iterations reached</font></li>
+</ol>
+
+<p>
+<font face="Verdana" color="#000000">
+<i>LmSt</i>: it contains the values of the Lambda damping parameter along with 
+the iterations in the first column.<span lang="it"> T</span>he second column 
+contain the &quot;large&quot; iteration number (i.e. the number of Jacobian estimations)<br>
+<br>
+<span lang="it"><i>JackSV</i>: singular values of the Jacobian (only for LM 
+algorithm). See
+<a href="prog_Model_PARAFAC_GNParafac.html">GNPARAFAC</a></span><br>
+<br>
+<span lang="it"><i>Grad</i>: gradient value upon convergence</span></font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_GenParafac.html">Model_PARAFAC\GenParafac</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: Names and hyperlinks<br>
+<i>External</i>: 
+<a href="prog_Model_PARAFAC_CleanX.html">cleanx</a>,
+<a href="prog_Nway_dtld.html">dtld</a>,
+<a href="prog_Nway_fac2let.html">fac2let</a>,
+<a href="prog_Model_PARAFAC_GNLineSearch.html">gnlinesearch</a>,
+<a href="prog_Model_PARAFAC_GNParafac.html">gnparafac</a>,
+<a href="prog_Model_PARAFAC_InitPar.html">initpar</a>,
+<a href="prog_Nway_kr.html">kr</a>,
+<a href="prog_Nway_nmodel.html">nmodel</a>,
+<a href="prog_Nway_nshape.html">nshape</a>,
+<a href="prog_Model_PARAFAC_ParJac.html">parjac</a>,
+<a href="prog_Model_PARAFAC_ParJacS.html">parjacs</a>,
+<a href="prog_Model_PARAFAC_ParOptions.html">paroptions</a>,
+<a href="prog_Model_PARAFAC_PFLoss.html">pfloss</a>,
+<a href="prog_Model_PARAFAC_Scale_factors.html">scale_factors</a>,
+<a href="prog_Model_PARAFAC_swatld.html">swatld</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 15-May-2002 18:40:52<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><span lang="it">[1]</span> 
+- Gill P.E., Murray W., Wright M.H., &quot;Practical Optimization&quot;, (Academic Press: 
+1986).<br>
+</font>
+<font face="Verdana,Helvetica,Arial">[<span lang="it">2</span>] - Tomasi G. and 
+Bro R. &quot;Fitting the PARAFAC model&quot;, Comp.Stat.Data Anal., 2002, Submitted</font></p>
+</body>
+</html>

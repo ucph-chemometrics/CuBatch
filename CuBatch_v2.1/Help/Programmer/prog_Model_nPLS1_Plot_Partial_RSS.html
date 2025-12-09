@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\Plot_Partial_RSS.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Plot_Partial_RSS</b></u></font><font face="Verdana"><br>
+<br>
+<u>Location</u>: ..\cubatch\Model_nPLS1\private\Plot_Partial_RSS.m </font>
+</p>
+
+<p>
+<font face="Verdana" color="#0000ff">function</font><font face="Verdana"> </font>
+<font face="Verdana" color="#000000">
+[<i>Axes</i>,<i>MO</i>]<span lang="it"> </span>= Plot_Partial_RSS (<i>PlotStruct</i>,<i>ModelOut</i>,<i>MainFig</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="da">It plots the sum of squares of the residuals vs the scalars in 
+the mode specified in <i>PlotStruct</i>.nummode.<br>
+Additional selections can be made so that subsets of variables (or 
+sample/batches) are used.<br>
+If only one sample/batch is selected and the mode is not the first, confidence 
+limits, computed with <a href="prog_Residuals_CL.html">Residuals_CL</a>, are 
+automatically displayed.<br>
+If 'leave one out' validation has been calculated it is asked which scores are 
+to be used: those from the complete models or the &quot;predicted&quot; ones.<br>
+When the model has been applied to new data this plot automatically applies to 
+the new data; the confidence limits are  computed on the original 
+data set.<br>
+This plot is currently available only for the X matrix.<br>
+</span>
+  <span lang="it">For the axes specified by <i>Axes</i> the </span>
+  </font>
+<span lang="it">
+<font face="Verdana" color="#800000">
+'ModelOut'</font><font face="Verdana" color="#000000">
+application-defined data is set, and it contains a copy of <i>ModelOut</i>.(employed 
+by <a href="prog_nPLS1DisplayInfo.html">nPLS1DisplayInfo</a>)</font></span><font face="Verdana" color="#000000"><br>
+&nbsp;</font></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Inputs</u>: <br>
+<i>PlotStruct</i>: <span lang="it"><a href="prog_PlotStruct_structure.html">
+PlotStruct</a> structure</span><br>
+<i>ModelOut</i>: <span lang="it"><a href="prog_modelout_structure.html">ModelOut</a> 
+structure for the model selected via the menus in the main window.</span><br>
+<i>MainFig</i>: <span lang="it">main figure handle</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>Axes</i>: <span lang="it">handle of the axes where the  </span>
+<span lang="da">Residuals</span><span lang="it"> </span><span lang="da">are</span><span lang="it"> plot.<br>
+</span>
+<i>MO</i>: <span lang="it"><a href="prog_ModelOut_structure.html">ModelOut</a> structure with the updated statistic. Empty if no new statistic was computed.</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_nPLS1_nPLS1ActivatePlots.html">Model_nPLS1\nPLS1ActivatePlots</a><br>
+<span lang="it"><b>NB.</b> The </span>
+<span lang="da">actual </span>
+<span lang="it">call is made from</span><span lang="da">
+<a href="prog_nPLS1Plot.html">nPLS1Plot</a> via feval </span>
+<span lang="it">and not from </span>
+<a href="prog_Model_nPLS1_nPLS1ActivatePlots.html">Model_nPLS1\nPLS1ActivatePlots</a><span lang="it">.</span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_cenwindow.html">cenwindow</a>,
+<a href="prog_Nway_nshape.html">nshape</a>,
+<a href="prog_Residuals_CL.html">residuals_cl</a>,
+<a href="prog_Model_nPLS1_SelectModel.html">selectmodel</a><span lang="it">,
+<a href="prog_DispInfo.html">dispinfo</a></span><br>
+<span lang="it"><b>NB </b>DispInfo is set as the </span>
+</font>
+<span lang="it">
+<font face="Verdana" color="#800000">
+'ButtonDownFcn'</font><font face="Verdana" color="#000000">
+of the line plots when the residuals are displayed versus any mode but the first 
+one.</font></span><font face="Verdana" color="#000000"><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 15-Oct-2002 11:25:24<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<span lang="it">[1] - Jackson, J.E., Mudholkar, G.S., &quot;Control Procedures for Residuals associated 
+with Principal Components Analysis&quot;, Technometrics, 21, (1979), 341<br>
+[2] - </span>Nomikos P., Mac Gregor J.F., &quot;Monitoring batch process using 
+multiway principal component analysis&quot;, AIChE journal, Vol 40, n°8, 1994, 
+1361-1373<br>
+<span lang="it">[3] - Nomikos P., Mac Gregor J.F., &quot;Multi-way partial least 
+squares in monitoring batch process&quot;, Chemometrics Intell. Lab Syst., Vol 30, 
+1995, 97-108<br>
+&nbsp;</span></font></p>
+</body>
+</html>

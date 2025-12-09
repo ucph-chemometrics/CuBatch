@@ -1,0 +1,61 @@
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Sébastien Gourvénec">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>winOPA</title>
+</head>
+<body text="#000000" bgcolor="#ffffcc" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana,Helvetica,Arial" color="#000000" size=+1><p><b><u>1- OPA</u></b></font>
+
+<br>
+<br><font face="Verdana,Helvetica,Arial" color="#000000">The Orthogonal Projection Approach (OPA) is a self-modelling curve resolution method.
+OPA could be employed during process monitoring to obtain concentration profiles and/or pure spectra 
+of a mixture.
+This method works in <b>two steps</b>:
+<br><br>1- In the first step of this method, <b>the right number of components</b> presents in the mixture has to be selected according to a dissimilarity criterion.
+This step is completely <b>interactive</b> and <b>the user has to select</b> as many components as he thinks necessary. 
+This selection should be stopped when random dissimilarity profiles are obtained (see theory in the reference for more details).
+<br><br>2- After this selection, the second step is Multivariate Curve Resolution using Alternating Least Squares <b>(MCR-ALS)</b>. It is applied 
+to resolve the data matrix X into the pure component spectra and their related individual concentration profiles. 
+
+<br>
+<br>
+For a scientific overview of the method, click <a href="../file/fileopa.html">here</a>.
+<br>
+<br>
+
+On a 2-way matrix (spectra by variables for instance), OPA could be performed in the two directions.
+<br>
+<br>
+<img SRC="../../pics/windowopa.jpg" height=111 width=156 align=CENTER> 
+
+<br>
+<br>
+Dissimilarity plots are then available to select "pure variables" (pv) or "pure spectra" (ps)
+<br>
+<br>
+<img SRC="../../pics/windowopa2.jpg" height=574 width=566 align=CENTER> 
+<br>
+<br>
+On these dissimilarity plots, one can decide to select pv / ps or to stop the selection to go to the resolution step of OPA (MCR-ALS).
+<br>
+To select one pure variable or one pure spectrum, you click on "Select the maximum" and you get the next dissimilarity plot.
+If you want to come back to the previous one and to cancel the selection, go to "Reset" menu (at the top).
+<br>
+<br>
+Before performing the resolution, you can set some parameters and also some constraints
+<br>
+<br>
+<img src="../../pics/windowopa3.jpg" height=425 width=476 align=CENTER>
+<br>
+<br>
+After this window, the iterative resolution procedure starts...
+<br>
+<br>
+
+<a href="../factoranalysis.html"><img src="../../pics/back24b.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"> <a href="winopa3d.html"><img src="../../pics/forward24b.gif" alt="Go to OPA 3D" width="24" height="24" border="0"></a> 
+<p><a href="../factoranalysis.html"><img src="../../pics/Rewind24.gif" alt="Back to Factor Analysis" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

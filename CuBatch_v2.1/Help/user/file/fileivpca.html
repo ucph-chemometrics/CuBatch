@@ -1,0 +1,57 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>tucker</title>
+</head>
+<body text="#000000" bgcolor="#FFCC33" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana">
+<b><font size=+1><img src="../../pics/edit24.gif" width="24" height="24"> DESCRIPTION 
+OF IV-PCA METHOD</font></b> </font> 
+<p><font face="Verdana"><b>Historic:</b> PCA with Instrumental Variables appear for the first time 
+  in Rao (1964). The method has been mainly developed by Robert Sabatier in France 
+  (in the biometry sector). </font> 
+<p><font face="Verdana"><b>Aim:</b> IV-PCA can be seen either as a causal model, either as a predictive 
+  model. It is employed in both cases in the case there are much correlated variables 
+  for X (nxp)and Y(nxq). There are 2 parameters to choose, one for X and one for 
+  Y, pcx and pcy. </font>
+<p><font face="Verdana"><em>Causal model</em>: It is in this case a PCA of Y, with linear constraints 
+  (related to X) on the mode of the objects, in order to underline the variations 
+  of Y due to X (see criterion). </font> 
+<p><font face="Verdana"><em>Predictive model</em>: it can be a robust predictive model too.Suppose 
+  X is of rank p and Y of rank q: </font> 
+<ul>
+  <li><font face="Verdana">if pcy=q, then IV-PCA is a PCR model (Principal Components Regression) .this 
+    case occurs notably when there is only one response variable y (pcy=q=1).</font></li>
+  <li><font face="Verdana">if pcx=p, then IV-PCA is a RRR model (Reduced Rank Regression, called Redundancy 
+    Analysis too).<br>
+  </font>
+  </li>
+</ul>
+<p><font face="Verdana"><b>Criterion:</b> <br>
+  <img src="../../pics/equations/ACPVI.GIF" width="326" height="154"></font></p>
+<p><font face="Verdana"><b>Algorithm:</b> The algorithm uses projection tools associate to Singular 
+  Values Decomposition algorithms, and classical regression tools.</font></p>
+<p><font face="Verdana"><b>Code:</b> The code comes from CReS, using built-in Matlab function &quot;svd&quot; 
+  and &quot;svds&quot;, and chemo m-file &quot;svd2&quot;. </font>
+<p><font face="Verdana"><b>Applications: </b>Biometry,... </font> 
+<p><font face="Verdana"><b>Dataset reference:</b> bat.mat (X), viscosity.mat (Y)
+</font>
+<p><font face="Verdana"><b>References:</b> </font> 
+<p><font face="Verdana"><strong>Rao C.R</strong>., <em>The use and interpretation of principal components 
+  analysis in applied research</em>, Sankhya, serie A, Vol 26, 1964, 329-357
+</font>
+<p><font face="Verdana"><strong>Sabatier, R., Lebreton, J.D. and Chessel D.,</strong> <em>Principal 
+  component analysis with instrumental variables as a tool for modelling composition 
+  data</em>, 1989, 341-352 in COPPI, R. &amp; BOLASCO, S. (Eds) Multiway data 
+  analysis. North Holland, Amsterdam </font>
+<p> <font face="Verdana"> <strong>Franc A.</strong>,<em> Etude alg&eacute;brique des multitableaux: 
+  apports de l'analyse tensorielle</em>, PhD thesis, 1992, Universit&eacute; de 
+  Montpellier. </font>
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana"><a href="../win/winivpca.html"><img src="../../pics/Rewind24.gif" alt="Go to IV-PCA window description" width="24" height="24" border="0"></a>
+</font>
+</body>
+</html>

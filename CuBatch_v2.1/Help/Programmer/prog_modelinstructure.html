@@ -1,0 +1,366 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="it">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>New Page 0</title>
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p><b><u><font face="Verdana" size="5"><a name="ModelIn structure">ModelIn
+structure</a></font></u></b></p>
+<p><font face="Verdana">The ModelIn structure contains the necessary
+informations for CuBatch to handle one <a href="../Programmer/prog_session.htm">session</a>.<br>
+It contains the following fields:</font></p>
+<ul>
+  <li><font face="Verdana"><i><a href="#Constraints">constraints</a></i></font></li>
+  <li><i><font face="Verdana"><a href="#data">data</a> </font></i></li>
+  <li><i><font face="Verdana"><a href="#file">file</a> </font></i></li>
+  <li><i><font face="Verdana"><a href="#modelname">modelname</a> </font></i>
+  </li>
+  <li><i><font face="Verdana"><a href="#nbfactors">nbfactors</a> </font></i>
+  </li>
+  <li><i><font face="Verdana"><a href="#options">options</a> </font></i></li>
+  <li><i><font face="Verdana"><a href="#valmethod">valmethod</a> </font></i>
+  </li>
+  <li><i><font face="Verdana"><a href="#sam">sam</a> </font></i></li>
+  <li><i><font face="Verdana"><a href="#samlabs">samlabs</a> </font></i></li>
+  <li><i><font face="Verdana"><a href="#var">var</a> </font></i></li>
+  <li><i><font face="Verdana"><a href="#xpointer">xpointer</a></font></i></li>
+</ul>
+<hr>
+<p><a name="Constraints"><font face="Verdana" size="4">c</font></a><font face="Verdana" size="4"><a name="Constraints">onstraints</a>:</font></p>
+<p><font face="Verdana">The constraint field is a vector of structures where
+each element correspond to a specific constraint.<br>
+The constraints currently implemented are 6 (and are available depending on the
+model):</font></p>
+<ol>
+  <li><font face="Verdana" color="#800000">'closure'</font></li>
+  <li><font face="Verdana" color="#800000">'equality'</font></li>
+  <li><font face="Verdana" color="#800000">'non-negativity'</font></li>
+  <li><font face="Verdana" color="#800000">'orthogonality'</font></li>
+  <li><font face="Verdana" color="#800000">'threeway'</font></li>
+  <li><font face="Verdana" color="#800000">'unimodality'</font></li>
+</ol>
+<p><font face="Verdana">The fields of the constraint structure are the
+following:</font></p>
+<div align="center">
+  <center>
+<table border="3" cellspacing="1" id="AutoNumber1" width="80%">
+  <tr>
+    <td width="150"><i><font face="Verdana">algorithm</font></i></td>
+    <td width="749"><font face="Verdana">name of the algorithm to fit the
+    constraints</font></td>
+  </tr>
+  <tr>
+    <td width="150"><i><font face="Verdana">modes </font></i></td>
+    <td width="749"><font face="Verdana">row vector where each element is set to
+    one if the constraint is applied to a mode (dimension/way) </font></td>
+  </tr>
+  <tr>
+    <td width="150"><i><font face="Verdana">constants</font></i></td>
+    <td width="749"><font face="Verdana">vector (or scalar) defining possible
+    constants required by the constraint</font></td>
+  </tr>
+  <tr>
+    <td width="150"><i><font face="Verdana">core </font></i></td>
+    <td width="749"><font face="Verdana">core constraints</font></td>
+  </tr>
+  <tr>
+    <td width="150"><i><font face="Verdana">factors </font></i></td>
+    <td width="749"><font face="Verdana">factor constraints (for equality
+    constraints)</font></td>
+  </tr>
+  <tr>
+    <td width="150"><i><font face="Verdana">name </font></i></td>
+    <td width="749"><font face="Verdana">name of the constraint</font></td>
+  </tr>
+  <tr>
+    <td width="150"><i><font face="Verdana">value</font></i></td>
+    <td width="749"><font face="Verdana">1 if the constraint is applied, 0 otherwise</font></td>
+  </tr>
+</table>
+  </center>
+</div>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="data">data</a>:</font></p>
+<p><font face="Verdana">this field (also a structure) contains the informations
+on the data selection and possibly a rearranged form of the data array (when
+requested by the fitted model).</font></p>
+<div align="center">
+  <center>
+<table border="3" cellspacing="1" id="AutoNumber2" width="80%">
+  <tr>
+    <td width="149"><i><font face="Verdana">augmentedmatrix</font></i></td>
+    <td width="750"><font face="Verdana">The unfolded data matrix (built from several single matrices)</font></td>
+  </tr>
+  <tr>
+    <td width="149"><i><font face="Verdana">dataparafac2 </font></i></td>
+    <td width="750"><font face="Verdana">Special format of the data matrix to apply the PARAFAC2 model (cell array because of slabs of different size) </font></td>
+  </tr>
+  <tr>
+    <td width="149"><i><font face="Verdana">initialinput </font></i></td>
+    <td width="750"><font face="Verdana">Initial inputs for OPA 3D</font></td>
+  </tr>
+  <tr>
+    <td width="149"><i><font face="Verdana"><a href="#sam">sam</a>,<a href="#samlabs">samlabs</a>,<a href="#var">var</a></font></i></td>
+    <td width="750"><font face="Verdana">these three fields are empty in the
+    current version of CuBatch. In future version they will substitute the
+    corresponding fields in ModelIn</font></td>
+  </tr>
+  <tr>
+    <td width="149"><i><font face="Verdana">sizes </font></i></td>
+    <td width="750"><font face="Verdana">Vector of sizes of different slabs (useful
+      for PARAFAC2 and PCA model (multiple sets))</font></td>
+  </tr>
+</table>
+  </center>
+</div>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="file">file</a>: </font></p>
+<p><font face="Verdana">It contains the information on the data imported in
+CuBatch. It is a vector of 2 structures where the first element refers to X and
+the second to Y.</font></p>
+<div align="center">
+  <center>
+<table border="1" cellspacing="1" width="80%" id="AutoNumber3">
+  <tr>
+    <td width="18%"><font face="Verdana">file</font></td>
+    <td width="82%"><font face="Verdana">full path for the file containing the
+    array</font></td>
+  </tr>
+  <tr>
+    <td width="18%"><font face="Verdana">matrices</font></td>
+    <td width="82%"><font face="Verdana">name of the array loaded in the file.
+    In case of multiple sets it is a cell vector with the name of each set as
+    elements</font></td>
+  </tr>
+  <tr>
+    <td width="18%"><font face="Verdana">size</font></td>
+    <td width="82%"><font face="Verdana">empty in case of single sets and a
+    vector with the number of rows (or horizontal slabs) of each set.</font></td>
+  </tr>
+</table>
+  </center>
+</div>
+<p><font face="Verdana">The fields 'matrices' and 'size' overlap some of the
+features of the
+<a href="file:///D:/MatLab/CuBatch/help/Programmer/CBDataSet%20Object/prog_cbdataset.htm">
+CBDataSet</a> object</font></p>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="modelname">modelname</a>:</font></p>
+<p><font face="Verdana">String of characters with the name of the model.</font></p>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="nbfactors">nbfactors</a>:</font></p>
+<p><font face="Verdana">Structure with two fields</font></p>
+<ul>
+  <li><font face="Verdana"><i>min</i>: scalar or vector with the lowest model
+  dimension being used</font></li>
+  <li><font face="Verdana"><i>max</i>: scalar or vector with the largest model
+  dimension being used</font></li>
+</ul>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="options">options</a>:</font></p>
+<div align="center">
+  <center>
+<table border="1" cellspacing="1" width="80%" id="AutoNumber4">
+  <tr>
+    <td width="19%"><font face="Verdana">algorithm</font></td>
+    <td width="81%"><font face="Verdana">Options regarding the algorithm used to
+    fit a specific model. The values may change depending on the model itself</font><blockquote>
+      <table border="1" cellspacing="1" id="AutoNumber5" width="660">
+        <tr>
+          <td width="101"><font face="Verdana">constants</font></td>
+          <td width="546"><font face="Verdana">vector of constants for fitting
+          the model (e.g. convergence criterion, initialisation, etc)</font></td>
+        </tr>
+        <tr>
+          <td width="101"><font face="Verdana">maxiter</font></td>
+          <td width="546"><font face="Verdana">max number of iterations, it may
+          be a vector (e.g. for PARAFAC) when more </font></td>
+        </tr>
+        <tr>
+          <td width="101"><font face="Verdana">name</font></td>
+          <td width="546"><font face="Verdana">name of the actual algorithm
+          employed in fitting</font></td>
+        </tr>
+        <tr>
+          <td width="101"><font face="Verdana">value</font></td>
+            <td width="546"><font face="Verdana">vector of constants for fitting
+              the model (e.g. convergence criterion, initialisation, etc)</font></td>
+        </tr>
+      </table>
+    </blockquote>
+    </td>
+  </tr>
+  <tr>
+    <td width="19%"><font face="Verdana">commonmodes</font></td>
+    <td width="81%"><p><font face="Verdana">Number of modes which are common for
+        X and Y in IV-Tucker. By definition they have to be placed first. (use
+        edit/permute if data ar not well organised).</font></p>
+      <p><font face="Verdana">example: </font></p>
+      <ul>
+        <li><font face="Verdana">X = batches *time * wavelength</font></li>
+        <li><font face="Verdana">Y = batches *time* process variables</font></li>
+      </ul>
+      <p><font face="Verdana">In this case, there are 2 common modes (the 2 first).</font></p></td>
+  </tr>
+  <tr>
+    <td width="19%"><font face="Verdana">rotate</font></td>
+    <td width="81%"><p><font face="Verdana">rotation of the core after Tucker
+        model.</font></p>
+      <ul>
+        <li><font face="Verdana">0: no rotation.</font></li>
+        <li><font face="Verdana">1: maximise the rotation of the core.</font></li>
+        <li><font face="Verdana">2: maximise the slice-wise diagonale of the core.</font></li>
+        <li><font face="Verdana">3: maximise the squared variance of the core.</font></li>
+      </ul></td>
+  </tr>
+  <tr>
+    <td width="19%"><font face="Verdana">species</font></td>
+    <td width="81%"><ul>
+        <li><font face="Verdana">'val': validation part</font></li>
+        <li><font face="Verdana">'met': method part</font></li>
+      </ul></td>
+  </tr>
+  <tr>
+    <td width="19%"><font face="Verdana">direction</font></td>
+    <td width="81%"><font face="Verdana">gives the direction in which the OPA model is applied. 
+The user can look the the direction of the first mode or of the second one.
+Can take the values 1 or 2</font></td>
+  </tr>
+</table>
+  </center>
+</div>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="valmethod">valmethod</a>: </font></p>
+<p><font face="Verdana">String defining the validation method, if any. Possible
+  values are:</font></p>
+<ul>
+  <li><font face="Verdana">'cv', cross validation (has to be changed in 'loo' in the future)</font></li>
+  <li><font face="Verdana">'loo', leave one out validation</font></li>
+  <li><font face="Verdana">'nboo', na<span lang="da">ï</span>ve bootstrapping</font></li>
+  <li><font face="Verdana">'rboo', residual bootstrapping</font></li>
+  <li><font face="Verdana">'test', test set validation</font></li>
+</ul>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="sam">sam</a>:</font></p>
+<p><font face="Verdana">Structure relative to samples/batches selection. It uses
+the
+<a href="file:///D:/MatLab/CuBatch/help/Programmer/MarkLab%20Object/prog_marklab.htm">
+marklab</a> object. Some fields are a remnant from earlier versions of CuBatch
+where sample groups were allowed</font></p>
+<div align="center">
+  <center>
+<table border="1" cellspacing="1" width="80%" id="AutoNumber6">
+  <tr>
+    <td width="17%"><font face="Verdana">sample</font></td>
+    <td width="83%"><font face="Verdana">samples included in the sample group.
+    The vector contains the position of the sample (i.e. the index referring to
+    the horizontal slabs of X) constituing the sample group. <br>
+    One cannot change this field using the GUI.</font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">name</font></td>
+    <td width="83%"><font face="Verdana">Name of the sample-group. Not
+    accessible from the GUI. By default is <font color="#800000">'All Samples'</font></font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">sel</font></td>
+    <td width="83%"><font face="Verdana">marklab object defining the selection
+    of the samples (i.e. calibration set/test set, etc)</font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">cen</font></td>
+    <td width="83%"><font face="Verdana">vector of length two. The first element
+    refers to centring in X and the second to centring in Y.</font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">scal</font></td>
+    <td width="83%"><font face="Verdana">vector of length two. The first element
+    refers to scaling in X and the second to centring in Y.</font></td>
+  </tr>
+</table>
+  </center>
+</div>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="samlabs">samlabs</a>: </font></p>
+<p><font face="Verdana"><a href="../Programmer/Label%20Object/prog_Label.htm">Label</a> object
+referring to the samples. Although it is redundant (it is accessible by means of
+<a href="../Programmer/prog_x.htm">X</a>), it is saved here for simplicity as in this fashion
+there is no need to move around the whole data set every time the labels are
+requested or to extract them.</font></p>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="var">var</a>: </font></p>
+<p><font face="Verdana">Is the equivalent of <a href="#sam">sam</a> only
+referring to the variables. It is a vector of structures, each element referring
+to a data array (currently only X - the first - and Y - the second).</font></p>
+<div align="center">
+  <center>
+<table border="1" cellspacing="1" width="80%" id="AutoNumber6">
+  <tr>
+    <td width="17%"><font face="Verdana">dims</font></td>
+    <td width="83%"><font face="Verdana">dimensions of the array (excluding the
+    first which is retained in <a href="#sam">ModelIn.sam</a></font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">name</font></td>
+    <td width="83%"><font face="Verdana">Name of the array</font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">sel</font></td>
+    <td width="83%"><font face="Verdana">
+    <a href="../Programmer/MarkLab%20Object/prog_marklab.htm">marklab</a> object defining the
+    selection of the variables in the different modes</font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">cen</font></td>
+    <td width="83%"><font face="Verdana">vector of length equal to the number of
+    dimensions of the array of reference minus one (i.e. the sample/batch mode).
+    The <i>n</i><sup>th</sup> element refers then to the centring across the&nbsp;
+    <i>n</i><sup>th</sup>+1 mode of the array of reference</font></td>
+  </tr>
+  <tr>
+    <td width="17%"><font face="Verdana">scal</font></td>
+    <td width="83%"><font face="Verdana">vector of length equal to the number of
+    dimensions of the array of reference minus one (i.e. the sample/batch mode).
+    The <i>n</i><sup>th</sup> element refers then to the scaling within the&nbsp;
+    <i>n</i><sup>th</sup>+1 mode of the array of reference</font></td>
+  </tr>
+</table>
+  </center>
+</div>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+<hr>
+<p><font face="Verdana" size="4"><a name="xpointer">xpointer</a>:</font></p>
+<p><font face="Verdana">Handle to CuBatch main figure. It allows not to pass the
+data array as a parameter to subroutines reducing the risk of problems in the
+memory management.</font></p>
+<p align="center"><font face="Verdana"><a href="#ModelIn structure">
+<img border="0" src="../pics/Up24b.gif" width="24" height="24"></a></font></p>
+
+</body>
+
+</html>

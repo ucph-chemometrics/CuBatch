@@ -1,0 +1,30 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Gourvenec">
+   <meta name="GENERATOR" content="Mozilla/4.7 [fr] (Win95; U) [Netscape]">
+   <title>window</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<b><u><font face="Verdana,Helvetica,Arial" size=+1>VII Window</u></font></b><br>
+<br>
+<p><img SRC="../pics/menuswindow.jpg" BORDER=0 height=114 width=469 align=LEFT> 
+  <br>
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<li><font face="Verdana,Helvetica,Arial"><b>Copy to Window</b></li>
+<br><br><font face="Verdana,Helvetica,Arial">This function allows the user to copy a graph on another window, that is different from the main CuBatch window.
+It helps to compare, for instance, graphical results by keeping separetly several graphs (that overwrite normally in the main CuBatch window).
+The new windows takes by default the name of the active graph (i.e. the graph that is displayed on the main CuBatch window), but the user can change it manually</li>
+<br>
+<br><li><font face="Verdana,Helvetica,Arial"><b>Close all</b>
+<br><br><font face="Verdana,Helvetica,Arial">Closes all figures and graphs that were copied with the function "Copy to window".
+</li>
+<br>
+<p><font face="Verdana, Arial, Helvetica, sans-serif"><a href="results.html"><img src="../pics/back24b.gif" alt="Back to Results" width="24" height="24" border="0"></a> 
+  <a href="help.html"><img src="../pics/forward24b.gif" alt="Go to Help" width="24" height="24" border="0"></a></font> 
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>CuBatch\DisplayInfo.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>DisplayInfo</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..</span>\CuBatch\DisplayInfo.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>AxH</i> = DisplayInfo (<i>MainFig</i>,<i>X</i>);<br>
+<br>
+<u>Description</u>:<br>
+If <i>X</i> is empty display <a href="../Help/pics/windowcubatch.jpg">initial window</a> (with information about Authors in 
+the <a href="../Help/Programmer/prog_InfoBox.html">InfoBox</a> and about the help)<br>
+If <i>X</i> is the data structure <a href="../Help/Programmer/prog_x.html">X</a>, it displays the 
+corresponding information in the <a href="../Help/Programmer/prog_InfoBox.html">InfoBox</a><br>
+If <i>X</i> is a handle, this function handles the events linked to  </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+<span lang="it">'</span>click here 
+for more<span lang="it">'</span></font><font face="Verdana,Helvetica,Arial" color="#000000">
+text in the <a href="../Help/Programmer/prog_InfoBox.html">InfoBox</a> by opening a new 
+<span lang="it">figure</span> displaying the Description and the Author of the corresponding set (if 
+any).<br>
+<br>
+<br>
+<u>Inputs</u>: <br>
+<i>MainFig</i>: handle to CuBatch main window<br>
+<i>X</i>: <span lang="it">either the</span> 
+<a href="../Help/Programmer/prog_x.html">X</a> data structure<span lang="it"> or</span> handle to&nbsp; </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+<span lang="it">'</span>click here 
+for more<span lang="it">'</span></font><font face="Verdana,Helvetica,Arial" color="#000000">
+object<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>AxH</i>: Handle to the initial help axes (Optional)<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_CuBatch.html">CuBatch</a>,
+<a href="prog_cubatch_DisplayModel.html">DisplayModel</a>,
+<a href="prog_ResizeCuBatch.html">ResizeCuBatch</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>:&nbsp;<span lang="it">none</span><br>
+<i>External</i>:
+<a href="prog_GuiNames.html">guinames</a>,
+<a href="prog_screensize.html">screensize</a><span lang="it">, </span>*Apply (not PARAFACApply or nPLS1Apply) and *DisplayInfo for all the implemented 
+models.<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 27-Oct-2002 09:02:28<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

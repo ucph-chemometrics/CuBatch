@@ -1,0 +1,206 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Durville">
+   <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+   <title>winnpls</title>
+</head>
+<body text="#000000" bgcolor="#CCFFCC" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<font face="Verdana,Helvetica,Arial" color="#000000" size=+1><p><b><u>2- nPLS</u></b></font> </p>
+<p><font face="Verdana">nPLS1 is a regression model between the an <i>n</i>-way 
+array <u><b>X</b></u> of predictors and a predictand vector <b>y</b>.</font></p>
+<p><font face="Verdana">This model has proven particularly parsimonious and 
+robust with respect to its two-way equivalent PLS1 applied to the matricised 
+form of the array (also referred to as &quot;unfoldPLS&quot; or &quot;multiwayPLS&quot;) when 
+modelling multilinear data especially for analytical purposes.</font></p>
+<p><font face="Verdana">No preliminary steps are required apart from having 
+loaded or imported an <b>X</b> array and a matrix <b>Y</b>.</font></p>
+<p><font face="Verdana">For a scientific overview of the method, click
+<a href="../file/filenpls.html">here</a>. </font> </p>
+<p style="line-height: 150%"><font face="Verdana"><b>Compute an nPLS1 model, an 
+example</b></font><ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Load the desired data set 
+(e.g. Fluorescence). Both X and Y are necessary.</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Select only one of the 
+variables of Y (e.g. <font color="#800000">'DOPA'</font>). <br>
+<b>NB</b>. If more than one Y variable is selected when starting the 
+computations, separate models will be computed for the different variables.</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Select the menu <font color="#800000">'Regression'</font> -&gt; <font color="#800000">'nPLS'</font>. <br>
+The following window appears:<br>
+<img border="0" src="../../pics/winnPLS1.jpg" align="center" hspace="10" vspace="10" width="391" height="284"></font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Insert the desired number of 
+LV 
+in the marked field.<br>
+With the Fluorescence data set the rank is known and it is equal to 4 (i.e. the 
+chemical rank). Yet, it is good practice to compute a number of LV that exceed 
+the chemical rank. <br>
+In this case input '1,6'. <br>
+This will have CuBatch compute all the models from 1 LV to 6. If one wants only 
+one model it is sufficient to insert that number (e.g. '1', '2', etc)<br>
+Remember to press 'Enter' after having typed the new value or the selection will 
+not be effective.<br>
+&nbsp;</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">No preprocessing is necessary 
+for the Fluorescence data set, so this part can be skipped.<br>
+&nbsp;</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">
+Now CuBatch is ready to compute síx nPLS1 models using up to six components. Press then <font color="#800000">
+'Start'</font>.</font></li>
+</ul>
+<table border="0" cellspacing="1" width="91%" id="AutoNumber2">
+  <tr>
+    <td width="50%" align="left" valign="top">
+    <ul>
+      <li><font face="Verdana">
+      A waitbar appears and is updated at each model computed. <br>
+After a few seconds, the waitbar and the &quot;nPLS Model&quot; window disappear and only 
+the main CuBatch window remains.<br>
+In the InfoBox are now visible some information on the computed nPLS model.<br>
+Note that both the <font color="#800000">'Use model'</font> and the
+<font color="#800000">'Results'</font> menus are now active.</font></li>
+    </ul>
+    </td>
+    <td width="50%"><font face="Verdana">
+    <img border="0" src="../../pics/winnPLS1InfoBox.jpg" align="center" hspace="10" vspace="10" width="471" height="488"></font></td>
+  </tr>
+</table>
+<p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#nPLS1">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr>
+<p style="line-height: 150%"><b><font face="Verdana">Compute and full cross-validate 
+an nPLS1 model</font></b><p style="line-height: 150%">
+<font face="Verdana">
+<img border="0" src="../../pics/winnPLS1Validate.jpg" align="left" hspace="20" vspace="10" width="391" height="284"></font><ul>
+  <li><p style="line-height: 150%">
+<font face="Verdana">
+To 
+activate full-cross validation, check on 
+the Validate button (marked in red) in the &quot;nPLS Model&quot; window; the validation options will be activated.<br>
+<b>NB</b>
+Unless a test set was selected, the 'Test set' validation check-box is non 
+active.<br>
+&nbsp;</font></li>
+  <li><p style="line-height: 150%">
+<font face="Verdana">Check the 
+'Leave one out' (marked in green) option, if not checked.<br>
+<br>
+&nbsp;</font></li>
+</ul>
+<p style="line-height: 150%"><font face="Verdana">&nbsp;</font><p style="line-height: 150%"><font face="Verdana">&nbsp; &nbsp;&nbsp; </font>
+<ul>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">Press <font color="#800000">'Start'</font>. 
+A waitbar appears shows the increments (one increment = one model)<br>
+&nbsp;</font></li>
+  <li>
+<p style="line-height: 150%"><font face="Verdana">After 1 or 2 minutes the waitbar 
+disappears and the &quot;nPLS Model&quot; window is closed; 
+only the main CuBatch window remains open<br>
+In the InfoBox are now visible, besides those relative to the nPLS1 model, some 
+information on the validation.<br>
+The <font color="#800000">'Results'</font> menu is active and allows to <b>
+<a href="../res/resnpls.html">display the results</a></b>.<br>
+<img border="0" src="../../pics/winnPLS1ValidateInfoBox.jpg" align="center" hspace="10" vspace="10" width="484" height="549"></font></li>
+</ul>
+<p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#nPLS1">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr color="#000000" align="left">
+<p><font face="Verdana"><b>Apply to a new set of data</b></font></p>
+<p><font face="Verdana">Applying the model to new data is relatively simple and 
+straightforward:</font></p>
+<ol>
+  <li><font face="Verdana">Click on the Use Model -&gt; Projection menu</font></li>
+  <li><font face="Verdana">If more than one model is present the rank to be used 
+  is asked in a requester.<br>
+  As the subsequent warning says <br>
+  <img border="0" src="../../pics/windowparafacapplycont.jpg" hspace="10" vspace="10" width="413" height="129"><br>
+  the choice affects the models present in memory: only the selected one is 
+  kept, the others are lost. Before proceeding, it may be a good idea to make 
+  sure that the results so far are saved (unless otherwise decided).<br>
+  In case the model is to be used later in the <font color="#800000">'plant'</font> 
+  mode this step is necessary, as only one model shall be present in such 
+  operational mode.</font></li>
+  <li><font face="Verdana">Select the file with the external set (in case if 
+  have none, you can create one by exporting one or two samples from the 
+  fluorescence data set).</font></li>
+  <li><font face="Verdana">After a few seconds a the calculations are completed 
+  and the explained variation plot appears.<br>
+  The InfoBox shows some basic information on the new data and on the applied 
+  model:<br>
+  <img border="0" src="../../pics/windownplsapplyexpv.jpg" hspace="10" vspace="10" width="913" height="580"><br>
+  <br>
+&nbsp;</font></li>
+  <li><font face="Verdana">At this point the plots are available for the new set 
+  of data. See <b><a href="../res/resnpls.html">Display results</a></b></font></li>
+</ol>
+<p><b><font face="Verdana">Some additional notes for on-line applications</font></b></p>
+<p><font face="Verdana">It is possible to apply nPLS1 for batch process 
+monitoring: in such case it is possible that the imported sample is not 
+complete (that is to say: the last mode dimension is smaller than for the 
+calibration/NOC data set). The user is then asked the user is asked (only in the <font color="#800000">
+'advanced'</font> mode, the <font color="#800000">'plant'</font> user is not 
+given access to this option) which fill-in mode is desired.
+<font color="#800000">'Current variation'</font> is the default.<br>
+<img border="0" src="../../pics/windowparafacapplyfillin.jpg" hspace="10" vspace="10" width="449" height="129"><br>
+After the computations are over the InfoBox shows also the fill-in method 
+employed for this external set.<br>
+<img border="0" src="../../pics/windownparafacapplyonline.jpg" hspace="10" vspace="10" width="195" height="100"><br>
+This option is not available unless the last mode is given name
+<font color="#800000">'time'</font> (case insensitive)</font></p>
+<p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#nPLS1">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr>
+<p style="line-height: 150%"><font face="Verdana"><b>Bootstrap options<br>
+</b>In 
+case one wants to employ bootstrapping, after having checked the Validation 
+button, the <font color="#800000">'Bootstrap'</font> check-box needs be 
+selected.
+<img border="0" src="../../pics/winnPLS1BootstrapOptions.jpg" align="right" width="393" height="286"></font><p style="line-height: 150%"><font face="Verdana">The <font color="#800000">'Preferences'</font> -&gt; <font color="#800000">
+'Bootstrap'</font> menu will then be active (in green) and on the &quot;nPLS Model&quot; window a new 
+object asking for the number of bootstrap replicates appears (marked in red).</font><p style="line-height: 150%">
+<font face="Verdana">Two types of bootstrap are implemented, the na<span lang="da">ï</span>ve 
+bootstrap and the residual bootstrap (see the literature for more details on the 
+methods).</font><p style="line-height: 150%"><font face="Verdana">The 'Start' 
+button does not become active until the number of replicates is defined.</font><p style="line-height: 150%">
+<font face="Verdana">
+After the model has been computed and validated the
+<font color="#800000">'Results'</font> menu is updated.</font><p style="line-height: 150%" align="center"><font face="Verdana">
+<a href="#nPLS1">
+<img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><hr color="#000000" align="left"><p style="line-height: 150%">
+<font face="Verdana">
+<b>Preprocessing<br>
+</b>To preprocess the data click on the <font color="#800000">'Preprocessing'</font> 
+button. The following window will appear:<br>
+<img border="0" src="../../pics/winnPLS1Preprocess.jpg" hspace="10" vspace="10" width="441" height="237"><br>
+Three types of scaling are available: using the <i>Standard Deviation</i>, using the
+<i>Root Mean Squared</i> value or using the <i>Frobenius norm</i>.<br>
+As the nPLS1 uses only vectors as predictands it is possible to centre and scale
+<b>Y</b> only in one mode.<br>
+Note that the preprocessing 
+is handled according to the nprocess function. For details on preprocessing of 
+multiway array check the literature. In brief, remember that the centring is made 'across' the 
+specified mode while the scaling is done 'within' a certain mode.<br>
+<b>NB</b> using nprocess it is not possible to achieve columnwise autoscale as 
+the scaling is performed slabwise.</font><p align="center"><font face="Verdana">&nbsp;<a href="#nPLS1"><img border="0" src="../../pics/Up24b.gif" width="24" height="24"></a></font><p><font face="Verdana"><a href="winpls.html"><img src="../../pics/back24b.gif" alt="Back to PLS" width="24" height="24" border="0"></a> 
+  <a href="winivpca.html"><img src="../../pics/forward24b.gif" alt="Go to IV-PCA" width="24" height="24" border="0"></a>
+</font> 
+<p><font face="Verdana"><a href="../regression.html"><img src="../../pics/Rewind24.gif" alt="Back to regression" width="24" height="24" border="0"></a>
+</font> 
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana">&nbsp; </font> 
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana">&nbsp; </font>
+<p><font face="Verdana">&nbsp; </font>
+</body>
+</html>

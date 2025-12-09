@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>private\PFLoss.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PFLoss</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..\cubatch\Model_PARAFAC</span>\private\PFLoss.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Fit</i> = PFLoss (<i>X</i>,<i>Present</i>,<i>Delta</i>,<i>A</i><span lang="it">,</span><i>B</i><span lang="it">,</span><i>C<span lang="it">,</span>dA</i><span lang="it">,d</span><i>B</i><span lang="it">,d</span><i>C</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Compute the value of the loss function for a three way PARAFAC 
+after taking a step of length <i>Delta</i> along </span>
+<i>dA</i><span lang="it">,<i>d</i></span><i>B</i><span lang="it"> and <i>d</i></span><i>C</i><br>
+<br>
+<u>Inputs</u>: <br>
+<i>X</i>:
+<span lang="it"><i>I</i> x <i>J</i> x <i>K</i> array</span><br>
+<i>Present</i>:
+<span lang="it">values in <i>X</i> to consider in estimating the loss function</span><br>
+<i>Delta</i>: <span lang="it">step length</span><br>
+<i>A</i><span lang="it">,</span><i>B</i><span lang="it">,</span><i>C</i>:
+<span lang="it">current loading matrices<br>
+</span>
+<i>dA</i><span lang="it">,<i>d</i></span><i>B</i><span lang="it">,<i>d</i></span><i>C</i>:<span lang="it"> 
+updates for the</span>
+<span lang="it">loading matrices<br>
+&nbsp;</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Fit</i>: <span lang="it">fit value with the updated loading matrices</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_GNLineSearch.html">Model_PARAFAC\GNLineSearch</a>,
+<a href="prog_Model_PARAFAC_GNParafac.html">Model_PARAFAC\GNParafac</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: nmodel<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 09-May-2002 22:08:12<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

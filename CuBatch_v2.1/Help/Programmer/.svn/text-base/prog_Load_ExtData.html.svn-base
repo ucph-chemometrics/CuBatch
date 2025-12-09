@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\Load_ExtData.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Load_ExtData</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\Load_ExtData.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<span lang="it">[</span><i>Stat</i><span lang="it">,<i>ModelOut</i>]</span> = Load_ExtData (<i>MO</i>,<i>MainFig</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">It loads new data for a model to be applied on. It checks that 
+the dimensions are compatible with the model: if any of the dimensions apart 
+from the first is not compatible, the procedure is not completed. An exception is 
+made when the last mode has name </span></font><span lang="it">
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'Time'</font><font face="Verdana,Helvetica,Arial" color="#000000">
+(case insensitive), when the array is filled in (i.e. when the model is applied, 
+not upon loading, because of the preprocessing that is sometimes required) with 
+NaN. The original dimensions are then stored in <i>ModelOut.info.initialsize</i> 
+(possibly this will be moved to <i>ModelOut.prediction</i>). In case the </font>
+</span><span lang="it">
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>ModelOut.info.fillin</i> field is empty or non-existing and the operational 
+mode is </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'advanced'</font><font face="Verdana,Helvetica,Arial" color="#000000">, a requester appears 
+to establish the desired method.<br>
+When the data is loaded as a double array (i.e. not a cbdataset object), the 
+labels in the first mode are set by default 
+to: </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'Proj. #'</font><font face="Verdana,Helvetica,Arial" color="#000000">)<br>
+NB. This function can be significantly simplified as part of the code is no 
+longer in use. This will be done in subsequent releases.<br>
+</font></span>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<br>
+<br>
+<u>Inputs</u>: <br>
+<i>MO</i>: <span lang="it">ModelOut structure (necessary as the function access
+<i>ModelOut.info.content</i> (to check the dimensions of the original array, in 
+case they are not compatible) and <i>ModelOut.info.fillin</i> (in case it is 
+necessary and it is empty the suitable requester appears).</span><br>
+<i>MainFig</i>: <span lang="it">main figure handle (this second parameter is to 
+be removed in the next revision of this file).</span></font></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Stat</i>:<span lang="it"> 0 if an error occurred when attempting to load new 
+data, 1 if the operation is successfully completed<br>
+<i>ModelOut</i>: ModelOut data structure with suitable values in the
+</font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'prediction'</font><font face="Verdana,Helvetica,Arial" color="#000000">
+field</font></span></p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<span lang="it"><a href="prog_nPLS1Apply.html">nPLS1Apply</a>,
+<a href="prog_PARAFACApply.html">PARAFACApply</a></span><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_DefineModelOut.html">definemodelout</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: <span lang="it">19</span>-<span lang="it">Nov</span>-2002 
+<span lang="it">16</span>:<span lang="it">50</span>:<span lang="it">14</span><br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

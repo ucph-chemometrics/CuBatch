@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_PARAFAC\PARAFACConstraints.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PARAFACConstraints</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: <span lang="it">..\cub</span>atch\Model_PARAFAC\PARAFACConstraints.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>ModelIn</i> = PARAFACConstraints (<i>ModelIn</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">It opens a window for setting the constraints for fitting a 
+PARAFAC model (this window is available only if compression is not applied and 
+not for the LM algorithm).<br>
+The constraints currently available for PARAFAC are: </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'none'</font><font face="Verdana,Helvetica,Arial" color="#000000">, </font>
+<font face="Verdana,Helvetica,Arial" color="#800000">
+'orthogonality'</font><font face="Verdana,Helvetica,Arial" color="#000000">,</font><font face="Verdana,Helvetica,Arial" color="#800000"> 
+'nonnegativity'</font><font face="Verdana,Helvetica,Arial" color="#000000">,</font><font face="Verdana,Helvetica,Arial" color="#800000"> 
+'unimodality' </font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+(see the NWay/PARAFAC help).<br>
+Only one type of constraint is possible per mode. The selections are stored in 
+ModelIn.constraints.</font></span></p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Inputs</u>: <br>
+<i>ModelIn</i>: <span lang="it"><a href="prog_modelinstructure.html">ModelIn</a> 
+structure</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana" color="#000000">
+<u>Outputs</u>:<br>
+<i>ModelIn</i>: <span lang="it"><a href="prog_modelinstructure.html">ModelIn</a> 
+structure, if the button 'OK' is not pressed and the figure is closed otherwise, <i>ModelIn</i> is returned empty.</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Model_PARAFAC_PARAFACModel.html">Model_PARAFAC\PARAFACModel</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_setcvdata.html">setcvdata</a>,
+<a href="prog_cenwindow.html">cenwindow</a>,
+<a href="prog_ctag.html">ctag</a>,
+<a href="prog_cval.html">cval</a>,
+<a href="prog_getcvdata.html">getcvdata</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 26-Oct-2002 17:34:20<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

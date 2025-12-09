@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_tuckerVI\naiftuckervi.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>naiftuckervi</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: CuBatch\Model_tuckerVI\naiftuckervi.m</font>
+</p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana,Helvetica,Arial" color="#000000"> 
+  [<i>Fyb</i>,<i>Gyb</i>,<i>Fyvib</i>,<i>Gyvib</i>,<i>Fyviob</i>,<i>Gyviob</i>,<i>B</i>,<i>loadixb</i>,<i>loadiyb</i>,<i>Ypred</i>] 
+  = naiftuckervi (<i>X</i>,<i>Y</i>,<i>Wx</i>,<i>Wy</i>,<i>k</i>);<br>
+  <br>
+  <u>Description</u>:<br>
+  IV-Tucker on bootstrapped data of X ( naive bootstrap)</font><font face="Verdana,Helvetica,Arial" color="#000000">.<br>
+  <br>
+  <u>Inputs</u>: <br>
+  <i>X</i>: X data (tensor)<br>
+  <i>Y</i>: Y data (tensor)<br>
+  <i>Wx</i>: Number of PC (X), vector.<br>
+  <i>Wy</i>: Number of PC (Y), vector.<br>
+  <i>k</i>: Number of common modes<br>
+  </font> </p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Outputs</u>:<br>
+  <i>Fyb</i>: Bootstrapped loadings Tucker(Y)<br>
+  <i>Gyb</i>: Bootstrapped core Tucker(Y)<br>
+  <i>Fyvib</i>: Bootstrapped loadings Tucker(PxY)<br>
+  <i>Gyvib</i>: Bootstrapped core Tucker(PxY)<br>
+  <i>Fyviob</i>: Bootstrapped loadings Tucker(QxY)<br>
+  <i>Gyviob</i>: Bootstrapped core Tucker(QxY)<br>
+  <i>B</i>: Regression coefficient <br>
+  <i>loadixb</i>: Bootstrapped loadings Tucker(X) (normed)<br>
+  <i>loadiyb</i>: Bootstrapped loadings Tucker(Y) (normed)<br>
+  <i>Ypred</i>: Y predicted<br>
+  </font> </p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_.html"></a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+None<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Christophe Durville <br>
+TOTALFINAELF (CReS) <br>
+Université Marne-La-Vallée <br>
+France <br>
+<br>
+<u>Last modified</u>: 20-Sep-2002 13:49:54<br>
+<br>
+<u>Contact</u>: Christophe Durville, <a href="mailto:cdurpp@ifrance.com?subject=Cubatch"> cdurpp@ifrance.com</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

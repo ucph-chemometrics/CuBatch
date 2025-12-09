@@ -1,0 +1,95 @@
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker
+END
+tuckerplotwindow.m
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerplotwindow.m
+END
+tuckerwindow.m
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerwindow.m
+END
+tuckerconstraints.m
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerconstraints.m
+END
+tuckerproj.m
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerproj.m
+END
+tuckerreport.m
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerreport.m
+END
+residueltucker.m
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/residueltucker.m
+END
+naiftucker.m
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/naiftucker.m
+END
+tuckerplot.m
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerplot.m
+END
+tuckerdisplayInfo.m
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerdisplayInfo.m
+END
+tuckerb.m
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerb.m
+END
+bootcomptucker.m
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/bootcomptucker.m
+END
+TuckerActivatePlots.m
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/TuckerActivatePlots.m
+END
+tuckerapply.m
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerapply.m
+END
+tuckerweight.m
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckerweight.m
+END
+tuckeroptions.m
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_Tucker/tuckeroptions.m
+END

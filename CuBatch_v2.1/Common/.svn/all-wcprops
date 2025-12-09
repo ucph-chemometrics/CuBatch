@@ -1,0 +1,329 @@
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common
+END
+matprojec.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/matprojec.m
+END
+PreProcess.m
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/PreProcess.m
+END
+cval.m
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/cval.m
+END
+nkron.m
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/nkron.m
+END
+decomp1.m
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/decomp1.m
+END
+PlotValidation.m
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/PlotValidation.m
+END
+cenwindow.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/cenwindow.m
+END
+ellipse.m
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/ellipse.m
+END
+PlotConvex.m
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/PlotConvex.m
+END
+getcvdata.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/getcvdata.m
+END
+qual.m
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/qual.m
+END
+unfoldcbdataset.m
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/unfoldcbdataset.m
+END
+DefineModelOut.m
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/DefineModelOut.m
+END
+potentiel.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/potentiel.m
+END
+ApplyModel.m
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/ApplyModel.m
+END
+regression2D.m
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/regression2D.m
+END
+DLims.m
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/DLims.m
+END
+postproc.m
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/postproc.m
+END
+bootstrpregression.m
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/bootstrpregression.m
+END
+SkCell.m
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/SkCell.m
+END
+FacPerm.m
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/FacPerm.m
+END
+couleur.m
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/couleur.m
+END
+setcvdata.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/setcvdata.m
+END
+regression.m
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/regression.m
+END
+canonique.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/canonique.m
+END
+defaultplot.m
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/defaultplot.m
+END
+clearusemodel.m
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/clearusemodel.m
+END
+produitgeneral.m
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/produitgeneral.m
+END
+Psc.m
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/Psc.m
+END
+DefineArray.m
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/DefineArray.m
+END
+Load_ExtData.m
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/Load_ExtData.m
+END
+fnbboot.m
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/fnbboot.m
+END
+qualitecubepredic.m
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/qualitecubepredic.m
+END
+ResamplingExtract.m
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/ResamplingExtract.m
+END
+bootstrpanadon.m
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/bootstrpanadon.m
+END
+PlotTargetLine.m
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/PlotTargetLine.m
+END
+CheckAxes.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/CheckAxes.m
+END
+OnLineRes.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/OnLineRes.m
+END
+PlotModel.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/PlotModel.m
+END
+PlotLabels.m
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/PlotLabels.m
+END
+regression2.m
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/regression2.m
+END
+FitModel.m
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/FitModel.m
+END
+qualitecube.m
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/qualitecube.m
+END
+GuiNames.m
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/GuiNames.m
+END
+Residuals_CL.m
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/Residuals_CL.m
+END
+ValidateModel.m
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/ValidateModel.m
+END
+screensize.m
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/screensize.m
+END
+unfoldlabels.m
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/unfoldlabels.m
+END
+DispInfo.m
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/DispInfo.m
+END
+hotel.m
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/hotel.m
+END
+displayinfoproj.m
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/displayinfoproj.m
+END
+charwidth.m
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/charwidth.m
+END
+ctag.m
+K 25
+svn:wc:ra_dav:version-url
+V 66
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/ctag.m
+END
+RecFac.m
+K 25
+svn:wc:ra_dav:version-url
+V 68
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Common/RecFac.m
+END

@@ -1,0 +1,59 @@
+<html>
+<HEAD>
+<TITLE>The Cubatch help : Frames definition for Menu-browsing</TITLE>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<META NAME="generator" CONTENT="Programmer's File Editor">
+<META NAME="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+<META NAME="Description" CONTENT="Cubatch Help">
+<META NAME="Keywords" CONTENT="Cubatch Help"
+<META NAME="Author" CONTENT="Sébastien Gourvénec">
+<META http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+</HEAD>
+
+<body bgcolor="#FFFFFF" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+<font size ='+2' face="Verdana,Helvetica,Arial" color="#000000"><U><B>Closure</B></font></U><br>
+<br>
+<font face="Verdana,Helvetica,Arial" color="#000000">Closure constraint of Multivariate Curve Resolution (MCR)<br>
+<br>
+This function can be considered as a subroutine of alslight. During Multivariate Curve Resolution, it is indeed possible to apply constraints.
+One of them is closure, meaning that the total concentration of all species is kept constant during the evolution in time.
+In the case of batch process data this constraint is useful to have the total concentration constant in the batch.
+It normalises the total concentration at each time to a fixed value (unity) by dividing each element of a row of C by the sum of the elements of the row
+
+Only one closure constant is available.
+<br>
+<br>function (conc)=closure(conc,iclos,sclos1,iclos1,tclos1,vclos1)
+<br>
+<br><U>Inputs</U>:
+<br>conc  : concentration values before closure
+<br>iclos : =1 for one closure constant
+<br>sclos1: species that are concerned with closure constraint.
+<br>iclos1: condition of the closure constant ("lower or equal than" condition)
+<br>tclos1: closure constant.
+<br>vclos1: vector of variable closure constants for conc profiles.
+<br>
+<br><U>Output</U>:
+<br>conc: concentration values after closure
+<br>
+<br><U>Authors</U>: 
+<br>Roma Tauler & Anna de Juan
+<br>Chemometrics and Solution Equilibria group / University of Barcelona
+<br>Department of Analytical Chemistry
+<br>Diagonal 647, Barcelona 08028
+<br>Date: 1999
+<br>e-mail roma@quimio.qui.ub.es  
+<br>    
+<br><U>Contact</U>: Sébastien Gourvénec: <A HREF="mailto:sebastien.gourvenec@vub.ac.be">sebastien.gourvenec@vub.ac.be</a>
+<br>
+<br><U>References</U>
+<br>A. de Juan, Y. Vander Heyden, R. Tauler, D.L. Massart - Assessment of new constraints applied to the ALS method - Analytica Chimica Acta 1997, 346, 307 - 18 
+<br>
+<br><U>Adress of the file</U>
+<br>Cubatch's main directory
+
+
+
+</font>
+</body>
+</html>

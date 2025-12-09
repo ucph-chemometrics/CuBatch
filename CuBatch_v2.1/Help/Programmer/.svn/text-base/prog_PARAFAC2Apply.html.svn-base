@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Programmer's File Editor">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta name="Copyright" CONTENT="Copyright © FABI-VUB ChemoAC">
+  <meta name="Description" CONTENT="Cubatch Help">
+  <meta name="Keywords" CONTENT="Cubatch Help">
+  <meta name="Author" CONTENT="Sébastien Gourvénec">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>D:\SEB\NWAY_PROJECT\CUBATCH\Cubatch126\Model_parafac2\PARAFAC2Apply.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>PARAFAC2Apply</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\CuBatch\Model_parafac2</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function </font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>ModelIn, ModelOut</i> = PARAFAC2Apply (<i>ModelIn</i>,<i> ModelOut</i>);<br>
+<br>
+<u>Description</u>:<br>
+ First necessary m-file when applying a PARAFAC2 model to another new matrix<br>
+<br>
+This m-file allows the user to load new data, and displays some informations about the existing PARAFAC2 model.
+Since different models are implemented in CuBatch, differents functions "name_of_the_method_apply" exist.
+</font>
+<font face="Verdana,Helvetica,Arial" color="#000000"><br>
+<br>
+<u>Inputs</u>: <br>
+<i>ModelIn</i>: Structure for inputs (before modelling step)<br>
+<i>ModelOut</i>: Structure for outputs (after modelling step)<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>ModelIn</i>: Structure for inputs (before modelling step)<br>
+<i>ModelOut</i>: Structure for outputs (after modelling step)<br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_Dispatch_Apply.html">Dispatch_Apply</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: 
+<a href="prog_GuiNames.html">guinames</a>,
+<a href="prog_PARAFAC2ACTIVATEPLOTS.html">parafac2activateplots</a>,
+<a href="prog_parafac2app.html">parafac2app</a>,
+<a href="prog_parafac2_PARAFAC2DisplayInfo.html">parafac2displayinfo</a>,
+<a href="prog_parafac2_PARAFAC2Pred.html">parafac2pred</a><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Sébastien Gourvénec <br>
+ChemoAC, V.U.B.<br>
+Laarbeeklaan 103 <br>
+B-1090 Brussels<br>
+Belgium <br>
+<br>
+<u>Last modified</u>: 05-Nov-2002 15:35:56<br>
+<br>
+<u>Contact</u>: Sébastien Gourvénec, <a href="mailto:sebastien.gourvenec@vub.ac.be?subject=Cubatch"> sebastien.gourvenec@vub.ac.be</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="it">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>New Page 0</title>
+</head>
+
+<body>
+
+<p><font face="Verdana">&nbsp;<u><b><font size="5">CBDataSet object</font></b></u></font></p>
+<p><font face="Verdana"><u>File</u>: cbdataset.m<br>
+<u>Location</u>: ..\cubatch\@cbdatset<br>
+<br>
+<font color="#0000FF">function</font> <i>DataSet</i> = cbdataset(<i>data</i>,[<font color="#800000">'propertyname'</font>,value1[,<font color="#800000">'propertyname'</font>,value2,[...]]])</font></p>
+<p><font face="Verdana">or, alternatively<br>
+<font color="#0000FF"><br>
+function</font> <i>DataSet</i> = cbdataset(<i>data</i>,<i>Content</i>)<br>
+<br>
+<u>Inputs</u><br>
+<i>data</i>: <i>n-</i>way array of doubles<br>
+<i>Content</i>: <a href="../Content%20Object/prog_Content.htm">Content</a> 
+object relative to <i>data</i></font></p>
+<p><font face="Verdana"><u>Outputs<br>
+</u><i>DataSet</i>: cbdataset object</font></p>
+<p><font face="Verdana"><a name="Properties and values"><u>Properties and values</u></a></font></p>
+<div align="left">
+  <table border="1" width="846" height="63" id="AutoNumber1">
+    <tr>
+      <td width="171" height="8" valign="top">
+      <p align="center"><font face="Verdana" size="4">Property</font></td>
+      <td width="338" height="8" valign="top">
+      <p align="center"><font face="Verdana" size="4">Assignment</font></td>
+      <td width="337" height="8" valign="top">
+      <p align="center"><font size="4">Reference</font></td>
+    </tr>
+    <tr>
+      <td width="171" height="8" align="center"><font color="#800000" face="Verdana">'name'</font></td>
+      <td width="338" height="8" valign="top"><font face="Verdana">string of char.<br>
+      If it not 
+      inserted the name of the array containing the data is used.</font></td>
+      <td width="337" height="8" valign="top">string of chars</td>
+    </tr>
+    <tr>
+      <td width="171" height="5" align="center"><font color="#800000" face="Verdana">'type'</font></td>
+      <td width="338" height="5" valign="top"><font face="Verdana">can either be 
+      <font color="#800000">'data'</font>, <font color="#800000">'batch'</font> 
+      or <font color="#800000">'image'</font> (the latter is not implemented)</font></td>
+      <td width="337" height="5" valign="top"><font face="Verdana">string of 
+      chars</font></td>
+    </tr>
+    <tr>
+      <td width="171" height="5" align="center"><font color="#800000" face="Verdana">'author'</font></td>
+      <td width="338" height="5" valign="top"><font face="Verdana">either matrix of chars or 
+      cell of strings (the cell is vectorised)</font></td>
+      <td width="337" height="5" valign="top"><font face="Verdana">cell vector 
+      of strings</font></td>
+    </tr>
+    <tr>
+      <td width="171" height="5" align="center"><font color="#800000" face="Verdana">'description'</font></td>
+      <td width="338" height="5" valign="top"><font face="Verdana">either matrix of chars or 
+      cell of strings (the cell is vectorised</font></td>
+      <td width="337" height="5" valign="top"><font face="Verdana">cell vector 
+      of strings</font></td>
+    </tr>
+    <tr>
+      <td width="171" height="3" align="center"><font color="#800000" face="Verdana">'labels'</font></td>
+      <td width="338" height="3" valign="top"><font face="Verdana">cell vector.<br>
+      Its length equal to ndims(<i>data</i>).<br>
+      It can contain
+      <a href="file:///D:/MatLab/CuBatch/help/Programmer/Label%20Object/prog_Label.htm">
+      label</a> objects, cell vectors of strings, char arrays, vectors of 
+      doubles or be empty (see the <a href="../Label%20Object/prog_Label.htm">
+      label object</a> for more details).<br>
+&nbsp;</font></td>
+      <td width="337" height="3" valign="top"><font face="Verdana">cell vector 
+      of strings<br>
+      Its length equal to ndims(<i>data</i>).<br>
+      <br>
+&nbsp;</font></td>
+    </tr>
+    <tr>
+      <td width="171" height="6" align="center"><font color="#800000" face="Verdana">
+      'userdata'</font></td>
+      <td width="338" height="6" valign="top"><font face="Verdana">empty box where 
+      everything can be saved. <br>
+      May be used for adding features to the object 
+      (such as multiple sets support in Cubatch). <br>
+      The display method gives only
+      <font color="#800000">'yes'</font> or<font color="#800000"> 'no'</font> to 
+      indicates the presence of data in this field.</font></td>
+      <td width="337" height="6" valign="top"><font face="Verdana">the class is 
+      identical to that of what is saved here.</font></td>
+    </tr>
+    <tr>
+      <td width="171" height="6" align="center">
+      <font face="Verdana" color="#800000">'labobj'</font></td>
+      <td width="338" height="6" valign="top"><font face="Verdana">Not available 
+      for the creator funtion cbdataset.m<br>
+      <span lang="da">In assignment it must be a cell vector of label objects.<br>
+      Its length must be equal to ndims(<i>data</i>)</span></font></td>
+      <td width="337" height="6" valign="top"><font face="Verdana">cell vector 
+      of label objects<br>
+      Its length equal to ndims(<i>data</i>).</font></td>
+    </tr>
+    <tr>
+      <td width="171" height="6" align="center">
+      <font face="Verdana" color="#800000">'data'</font></td>
+      <td width="338" height="6" valign="top"><font face="Verdana">it is not 
+      available for the creator function</font></td>
+      <td width="337" height="6" valign="top"><font face="Verdana">
+      <span lang="da">the same rule of arrays of double apply </span></font></td>
+    </tr>
+    <tr>
+      <td width="171" height="6" align="center">
+      <font face="Verdana" color="#800000">'modified'</font></td>
+      <td width="338" height="6" valign="top"><font face="Verdana">
+      <span lang="da">read only property</span></font></td>
+      <td width="337" height="6" valign="top"><span lang="da">
+      <font face="Verdana">date and time of the last modification of the 
+      CBDataSet</font></span></td>
+    </tr>
+    <tr>
+      <td width="171" height="6" align="center">
+      <font face="Verdana" color="#800000">'dims'</font></td>
+      <td width="338" height="6" valign="top"><span lang="da">read only property</span></td>
+      <td width="337" height="6" valign="top"><font face="Verdana">
+      <span lang="da">dimensions of the CBDataSet.<br>
+      Method 'size' uses this function</span></font></td>
+    </tr>
+  </table>
+</div>
+<p><font face="Verdana"><br>
+<u>Description<br>
+</u>Creator function for the cbdataset object.<br>
+The cbdataset object is extensively used in CuBatch but can also be used 
+separately from it.</font></p>
+<p><font face="Verdana">This object requires the existence of two other objects 
+in the path: <a href="../Label%20Object/prog_Label.htm">label</a> and
+<a href="../Content%20Object/prog_Content.htm">content</a> (which is the parent 
+object). </font></p>
+
+<p><font face="Verdana">The simplest syntax is the following (X being here a 20 x 30 x 20 array):</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Data = cbdataset(X);</font></p>
+
+  <blockquote>
+<p><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : X<br>
+Type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Data<br>
+Dimensions&nbsp;&nbsp;&nbsp; : [20 x 30 x 25]<br>
+Author&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : <br>
+Description&nbsp;&nbsp; : <br>
+Last modified : 30/01/2002, 22:00:10</font></p>
+
+  </blockquote>
+</blockquote>
+<p><font face="Verdana">The labels are generated automatically as 
+<font color="#800000">'Sam. #'</font> for the first mode and 
+<font color="#800000">'Var. #'</font> for the
+following. The different modes will also be named as <font color="#800000">'Mode 
+#'</font>.<br>
+<br>
+If one wants to use different labels it is possible to provide them at the 
+moment of the creation
+of the cbdataset object:</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Labels = {[1:2:40],[1:30],[]};<br>
+» Data = cbdataset(X,<font color="#800000">'labels'</font>,Labels)</font></p>
+
+<blockquote>
+<p><font face="Courier">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : X<br>
+Type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Data<br>
+Dimensions&nbsp;&nbsp;&nbsp; : [20 x 30 x 25]<br>
+Author&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : <br>
+Description&nbsp;&nbsp; : <br>
+Last modified : 30/01/2002, 22:20:55</font></p>
+
+</blockquote>
+</blockquote>
+<p><font face="Verdana">The Labels must be a cell vector with as many elements as modes in the array 
+otherwise an error<br>
+message will be generated. At the same time the length of each element of this 
+cell array must be<br>
+0 (i.e. an empty array) or equal to the corresponding dimension otherwise an 
+error message is<br>
+produced.</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Labels = {[1:2:60],[1:30],[]};<br>
+» Data = cbdataset(X,<font color="#800000">'labels'</font>,Labels)<br>
+??? Error using ==&gt; d:\matlab\cubatch\@cbdataset\private\checklabels<br>
+Inconsistent labels length for mode 1</font></p>
+
+</blockquote>
+<p><font face="Verdana">When the cell element is empty the default values will be used.<br>
+The labels can be provided as a vector of doubles (generating 'Var. value' 
+labels), as a char array
+holding one label per line, as a cell vector of chars with one label per 
+cell-element or as a label
+object. <br>
+In the latter case the scalars, the mode names and the other feature of 
+the label object will
+be saved in the cbdataset object without being automatically generated.<br>
+<br>
+e.g. the cell Labs generated as</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Labs{1}=label(1:30,<font color="#800000">'Sam.'</font>,[],<font color="#800000">'Samples'</font>,<font color="#800000">'Samples'</font>);<br>
+» Labs{2}=label([],<font color="#800000">'Var.'</font>,273.15:20:373.15,<font color="#800000">'T (K)'</font>,<font color="#800000">'Temperature'</font>,<font color="#800000">'K'</font>);<br>
+» Labs{3}=label([],<font color="#800000">'Var.'</font>,100:150:700,<font color="#800000">'P (mB)'</font>,<font color="#800000">'Pressure'</font>,<font color="#800000">'mB'</font>);<br>
+» Labs{4}=label([],<font color="#800000">'Var.'</font>,2:0.4:5,<font color="#800000">'pH'</font>,<font color="#800000">'pH'</font>);</font></p>
+
+</blockquote>
+<p><font face="Verdana">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+can be used as labels for an X array of dimensions 30 x 6 x 5 x 8.<br>
+<br>
+The labels can be extracted using the subreference <font color="#800000">
+'.labels'</font>:</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Data.labels</font></p>
+
+  <blockquote>
+<p><font face="Courier">ans = <br>
+<br>
+{20x1 cell} {30x1 cell} {25x1 cell}</font></p>
+
+  </blockquote>
+</blockquote>
+<p><font face="Verdana">The <font color="#800000">'.labels'</font> property is a cell row vector 
+where the <i>n</i><sup>th</sup> element holds the labels  for the <i>n</i><sup>th</sup> mode as cell 
+vectors of chars. <br>
+Complex subreference is also allowed, hence to access the 
+labels for the 2<sup>nd</sup>
+mode one just has to type:</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Lab = Data.labels{2};</font></p>
+
+</blockquote>
+<p>All the properties <font face="Verdana">(e.g.</font><font color="#800000" face="Verdana"> 
+'.modenames'</font><font face="Verdana">,</font><font color="#800000" face="Verdana">'.axislabels'</font><font face="Verdana">,</font><font color="#800000" face="Verdana">'.measunits'</font><font face="Verdana">) available for the
+<a href="../Label%20Object/prog_Label.htm">label</a> object can also be directly accessed. 
+For instance, the scalars are extracted by adding <font color="#800000">'.scalars'</font> to the cbdataset 
+object name:</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Data.scalars</font></p>
+
+  <blockquote>
+<p><font face="Courier">ans = <br>
+<br>
+[20x1 double]&nbsp;&nbsp;&nbsp;&nbsp; [30x1 double]&nbsp;&nbsp;&nbsp;&nbsp; [25x1 double]</font></p>
+
+  </blockquote>
+</blockquote>
+<p><font face="Verdana">
+<br>
+Unless further reference is provided this construction will yield a cell row 
+vector with as many
+elements as the number of modes (dimension) of the data set.<br>
+<br>
+The labels of an existing cbdataset object can be modified using an analogous 
+syntax:</font></p>
+
+<blockquote>
+<p><font face="Verdana">» Data.labels{1} = label(1:3:60,'Sam.');<br>
+» Data.labels{1}<br>
+<br>
+</font><font face="Courier">&nbsp;&nbsp;&nbsp;
+ans = <br>
+&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+'Sam. 1'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+'Sam. 4'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</font><font face="Verdana">(the actual list is displayed on MatLab</font><sup><font face="Times New Roman">®</font></sup><font face="Verdana"> 
+)</font><font face="Courier"><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+'Sam. 55'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+'Sam. 58'</font></p>
+
+</blockquote>
+<p><font face="Verdana">The properties that CBDataset objects inherit from the
+<a href="../Content%20Object/prog_Content.htm">Content</a> objects (
+<font color="#800000">'author'</font>,<font color="#800000">'description'</font>,<font color="#800000"> 
+'name'</font>,<font color="#800000"> 'dims'</font> and<font color="#800000"> 
+'labobj'</font>), as well as its own (<font color="#800000">'data'</font>,<font color="#800000">'modified'</font>,<font color="#800000"> 
+'userdata'</font>) can be modified and referred to using the same syntax used 
+for the labels<span lang="da">, i.e. the CBDataSet name followed by a dot and 
+the property name: </span>Data.author<span lang="da">,</span>
+Data.description<span lang="da"> etc</span><br>
+<br>
+Data.dims and Data.modified can be used only to read the values and cannot be 
+set.<br>
+<br>
+A very important feature of the cbdataset object is that it can essentially be 
+treated as a standard array<br>
+apart from a significant exception that will be explained below.<br>
+<br>
+Hence, defined a cbdataset object Data of dimensions 20 x 30 x 25 as above, one 
+can write:<br>
+<br>
+» Data2 = Data(1:2:end,:,:)<br>
+<br>
+yielding a data set with one every second horizontal slab:<br>
+<br>
+Name : X<br>
+Type : Data<br>
+Dimensions : [10 x 30 x 25]<br>
+Author : <br>
+Description : <br>
+Last modified : 30/01/2002, 22:45:54<br>
+<br>
+The labels, scalars and all the other features are preserved and modified 
+accordingly with the<br>
+advantage of not requiring separate commands.<br>
+A significant difference is that if an incomplete reference is given, e.g. if an 
+index is<br>
+given only for the first mode, it will be completed so that the whole slabs are 
+included:<br>
+the previous line can then be simplified as:<br>
+<br>
+» Data2 = Data(1:2:end);<br>
+<br>
+This means that Data(:) does not vectorise the cbdataset as for normal arrays 
+but simply yields<br>
+the whole data set. <br>
+This syntax can be used in combination with the previous ones referring labels.
+<br>
+F.i.<br>
+<br>
+» Data(1:2:end).labels{1}<br>
+<br>
+ans = <br>
+<br>
+'Sam. 1'<br>
+'Sam. 3'<br>
+'Sam. 5'<br>
+'Sam. 7'<br>
+'Sam. 9'<br>
+'Sam. 11'<br>
+'Sam. 13'<br>
+'Sam. 15'<br>
+'Sam. 17'<br>
+'Sam. 19'<br>
+<br>
+<u>Author</u>:<u><br>
+</u></font>
+<font face="Verdana,Helvetica,Arial" color="#000000">Giorgio Tomasi
+<br>Royal Agricultural and Veterinary University
+<br>MLI, LMT, Chemometrics group
+<br>Rolighedsvej 30
+<br>DK-1958 Frederiksberg C
+<br>Danmark
+<br>
+<br><U>Last modified</U>: 05 Oct. 2002   
+<br>
+<br><U>Contact</U>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch">
+gt@kvl.dk</a>
+<br>
+<br><U>References</U>&nbsp; </font></p>
+
+</body>
+
+</html>

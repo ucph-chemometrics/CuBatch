@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Model_PCA\Acpf.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Acpf</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: CuBatch\Model_PCA\Acpf.m</font>
+</p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#0000ff">function</font> <font face="Verdana,Helvetica,Arial" color="#000000"> 
+  [<i>U</i>,<i>S</i>,<i>V</i>,<i>vexp</i>,<i>Xm</i>] = Acpf (<i>X</i>,<i>f</i>,<i>algo</i>,<i>optio</i>);<br>
+  <br>
+  <u>Description</u>:<br>
+  Calculates the PCA model.If there is no missing data, PCA can be calculated 
+  by 'svds' built-in function (algo='Nipals') or by 'svd' built-in function (algo='SVD').</font></p>
+<p><font face="Verdana,Helvetica,Arial" color="#000000">If there are missing data 
+  (represented by NaN), PCA is fit by '<a href="prog_msvd.html">msvd</a>' function.<br>
+  <br>
+  <u>Inputs</u>: <br>
+  <i>X</i>: data (matrix)<br>
+  <i>f</i>: number of pricipal components<br>
+  <i>algo</i>: 'SVD' or 'Nipals'<br>
+  <i>optio</i>: see Matlab help for svds built-in function.<br>
+  </font> </p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Outputs</u>:<br>
+  <i>U</i>: left singular vectors<br>
+  <i>S</i>: diagonal matrix filled with singular values.<br>
+  <i>V</i>: right singular vectors<br>
+  <i>vexp</i>: vector (size f) of Explained variances (%).<br>
+  <i>Xm</i>: Modelised data (matrix)<br>
+  </font> </p>
+
+<p> <font face="Verdana,Helvetica,Arial" color="#000000"> <u>Called by</u>:<br>
+  <a href="prog_.html"></a><a href="prog_acp.html">acp</a><br>
+  <br>
+  <u>Subroutines</u>:<br>
+  <i>Internal</i>: None<br>
+  <i>External</i>: <a href="prog_.html">msvd</a>,<a href="../Model_PCAVI/prog_svd2.html">svd2</a><br>
+  </font> </p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Christophe Durville <br>
+TOTALFINAELF (CReS) <br>
+Université Marne-La-Vallée <br>
+France <br>
+<br>
+<u>Last modified</u>: 15-Nov-2002 13:04:44<br>
+<br>
+<u>Contact</u>: Christophe Durville, <a href="mailto:cdurpp@ifrance.com?subject=Cubatch"> cdurpp@ifrance.com</a> <br>
+<br>
+<u>References</u><br>
+</font>
+</p>
+</body>
+</html>

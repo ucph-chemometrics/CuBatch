@@ -1,0 +1,71 @@
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1
+END
+nPLSPred.m
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLSPred.m
+END
+PLSPred.m
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/PLSPred.m
+END
+nPLS1Report.m
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLS1Report.m
+END
+nPLS1Plot.m
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLS1Plot.m
+END
+nPLS1Model.m
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLS1Model.m
+END
+nPLS1DisplayInfo.m
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLS1DisplayInfo.m
+END
+nPLSFit.m
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLSFit.m
+END
+nPLS1ActivatePlots.m
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLS1ActivatePlots.m
+END
+nPLS1PlotControls.m
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLS1PlotControls.m
+END
+PLSFit.m
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/PLSFit.m
+END
+nPLS1Apply.m
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/svn/testrepo/!svn/ver/204/trunk/lib/CuBatch/CuBatch/Model_nPLS1/nPLS1Apply.m
+END

@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+  <meta http-equiv="Content-Language" content="en-gb">
+  <meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Common\Residuals_CL.m</title>
+
+</head>
+
+<body bgcolor="#ffffff" text="#000000" link="#000000" vlink="#000000" alink="#000000">
+
+<p>
+<font face="Verdana" size="5"><u><b>Residuals_CL</b></u></font><br>
+<br>
+<font face="Verdana"><u>Location</u>: ..\cubatch\Common\Residuals_CL.m</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#0000ff">function</font>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<i>Qlim</i> = Residuals_CL (<i>Res</i>,<i>ConfLim</i>);<br>
+<br>
+<u>Description</u>:<br>
+  <span lang="it">Computes the residuals confidence limits relative to the 
+matrix <i>Res</i> according to Jackson and Mudholkar.</span><br>
+<br>
+<u>Inputs</u>: <br>
+<i>Res</i>: <span lang="it">matrix of the residuals</span><br>
+<i>ConfLim</i><span lang="it"> (optional): vector with the desired &quot;alpha&quot;s 
+(default [.95 .99]) </span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Outputs</u>:<br>
+<i>Qlim</i>: <span lang="it">vector with the confidence limits the number of 
+elements correspond to the number of thresholds specified in <i>ConfLim</i></span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Called by</u>:<br>
+<a href="prog_OnLineRes.html">OnLineRes</a><br>
+<br>
+<u>Subroutines</u>:<br>
+<i>Internal</i>: None<br>
+<i>External</i>: <span lang="it">norminv (Statistical Toolbox)</span><br>
+</font>
+</p>
+
+<p>
+<font face="Verdana,Helvetica,Arial" color="#000000">
+<u>Author</u>: <br>
+Giorgio Tomasi <br>
+Royal Agricultural and Veterinary University <br>
+MLI, LMT, Chemometrics group <br>
+Rolighedsvej 30 <br>
+DK-1958 Frederiksberg C <br>
+Danmark <br>
+<br>
+<u>Last modified</u>: 11-Oct-2002 14:35:28<br>
+<br>
+<u>Contact</u>: Giorgio Tomasi, <a href="mailto:gt@kvl.dk?subject=Cubatch"> gt@kvl.dk</a> <br>
+<br>
+<u>References</u><span lang="it"> <br>
+[1] Jackson, J.E., Mudholkar, G.S., &quot;Control Procedures for Residuals associated 
+with Principal Components Analysis&quot;, Technometrics, 21, (1979), 341</span><br>
+<span lang="it">[2] </span></font><span lang="it">
+<font face="Verdana,Helvetica,Arial">Nomikos P., Mac Gregor J.F., &quot;Monitoring 
+batch process using multiway principal component analysis&quot;, AIChE journal, Vol 
+40, n°8, 1994, 1361-1373</font></span></p>
+</body>
+</html>
